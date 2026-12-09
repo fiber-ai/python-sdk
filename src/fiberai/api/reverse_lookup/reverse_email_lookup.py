@@ -165,8 +165,8 @@ def sync_detailed(
     bursting them all at once.
 
     Billing: you are charged for one lookup operation per request — a hit bills `emailToLinkedinUrl`, a
-    completed miss that queried providers bills `emailToLinkedinMiss`. Cached not-found results and
-    rejected inputs are not billed.
+    completed miss bills `emailToLinkedinMiss` (including a not-found served from cache). Inputs
+    rejected as invalid or flagged are not billed.
 
     <span>⚡ <strong>Rate limit:</strong> 600 requests per 1 minute</span>
 
@@ -225,8 +225,8 @@ def sync(
     bursting them all at once.
 
     Billing: you are charged for one lookup operation per request — a hit bills `emailToLinkedinUrl`, a
-    completed miss that queried providers bills `emailToLinkedinMiss`. Cached not-found results and
-    rejected inputs are not billed.
+    completed miss bills `emailToLinkedinMiss` (including a not-found served from cache). Inputs
+    rejected as invalid or flagged are not billed.
 
     <span>⚡ <strong>Rate limit:</strong> 600 requests per 1 minute</span>
 
@@ -279,8 +279,8 @@ async def asyncio_detailed(
     bursting them all at once.
 
     Billing: you are charged for one lookup operation per request — a hit bills `emailToLinkedinUrl`, a
-    completed miss that queried providers bills `emailToLinkedinMiss`. Cached not-found results and
-    rejected inputs are not billed.
+    completed miss bills `emailToLinkedinMiss` (including a not-found served from cache). Inputs
+    rejected as invalid or flagged are not billed.
 
     <span>⚡ <strong>Rate limit:</strong> 600 requests per 1 minute</span>
 
@@ -337,8 +337,8 @@ async def asyncio(
     bursting them all at once.
 
     Billing: you are charged for one lookup operation per request — a hit bills `emailToLinkedinUrl`, a
-    completed miss that queried providers bills `emailToLinkedinMiss`. Cached not-found results and
-    rejected inputs are not billed.
+    completed miss bills `emailToLinkedinMiss` (including a not-found served from cache). Inputs
+    rejected as invalid or flagged are not billed.
 
     <span>⚡ <strong>Rate limit:</strong> 600 requests per 1 minute</span>
 
