@@ -22,7 +22,8 @@ T = TypeVar("T", bound="CombinedSearchCountBodyProfileParamsTagsType0")
 
 @_attrs_define
 class CombinedSearchCountBodyProfileParamsTagsType0:
-    """
+    """Filter by Fiber-assigned person tags (e.g. student, c-suite, phd, second-time-founder).
+
     Attributes:
         any_of (list[CombinedSearchCountBodyProfileParamsTagsType0AnyOfType0Item] | None | Unset):
         all_of (list[CombinedSearchCountBodyProfileParamsTagsType0AllOfType0Item] | None | Unset):

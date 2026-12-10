@@ -27,6 +27,12 @@ if TYPE_CHECKING:
     from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_company_type_4 import (
         PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemCompanyType4,
     )
+    from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_ended_within_type_0 import (
+        PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType0,
+    )
+    from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_ended_within_type_1 import (
+        PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType1,
+    )
     from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_job_categories_type_0 import (
         PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemJobCategoriesType0,
     )
@@ -38,6 +44,12 @@ if TYPE_CHECKING:
     )
     from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_seniority_type_0 import (
         PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemSeniorityType0,
+    )
+    from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_started_within_type_0 import (
+        PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType0,
+    )
+    from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_started_within_type_1 import (
+        PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType1,
     )
 
 
@@ -63,6 +75,12 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfTyp
             PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemJobCategoriesType0 | Unset):
         seniority (None | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemSeniorityType0
             | Unset):
+        started_within (None |
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType0 |
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType1 | Unset):
+        ended_within (None |
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType0 |
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType1 | Unset):
     """
 
     status: PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStatus
@@ -89,6 +107,18 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfTyp
     seniority: (
         None | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemSeniorityType0 | Unset
     ) = UNSET
+    started_within: (
+        None
+        | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType0
+        | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType1
+        | Unset
+    ) = UNSET
+    ended_within: (
+        None
+        | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType0
+        | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType1
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -107,6 +137,12 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfTyp
         from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_company_type_4 import (
             PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemCompanyType4,  # noqa: PLC0415
         )
+        from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_ended_within_type_0 import (
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType0,  # noqa: PLC0415
+        )
+        from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_ended_within_type_1 import (
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType1,  # noqa: PLC0415
+        )
         from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_job_categories_type_0 import (
             PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemJobCategoriesType0,  # noqa: PLC0415
         )
@@ -118,6 +154,12 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfTyp
         )
         from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_seniority_type_0 import (
             PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemSeniorityType0,  # noqa: PLC0415
+        )
+        from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_started_within_type_0 import (
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType0,  # noqa: PLC0415
+        )
+        from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_started_within_type_1 import (
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType1,  # noqa: PLC0415
         )
 
         status = self.status.value
@@ -192,6 +234,38 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfTyp
         else:
             seniority = self.seniority
 
+        started_within: dict[str, Any] | None | Unset
+        if isinstance(self.started_within, Unset):
+            started_within = UNSET
+        elif isinstance(
+            self.started_within,
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType0,
+        ):
+            started_within = self.started_within.to_dict()
+        elif isinstance(
+            self.started_within,
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType1,
+        ):
+            started_within = self.started_within.to_dict()
+        else:
+            started_within = self.started_within
+
+        ended_within: dict[str, Any] | None | Unset
+        if isinstance(self.ended_within, Unset):
+            ended_within = UNSET
+        elif isinstance(
+            self.ended_within,
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType0,
+        ):
+            ended_within = self.ended_within.to_dict()
+        elif isinstance(
+            self.ended_within,
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType1,
+        ):
+            ended_within = self.ended_within.to_dict()
+        else:
+            ended_within = self.ended_within
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -209,6 +283,10 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfTyp
             field_dict["jobCategories"] = job_categories
         if seniority is not UNSET:
             field_dict["seniority"] = seniority
+        if started_within is not UNSET:
+            field_dict["startedWithin"] = started_within
+        if ended_within is not UNSET:
+            field_dict["endedWithin"] = ended_within
 
         return field_dict
 
@@ -229,6 +307,12 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfTyp
         from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_company_type_4 import (
             PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemCompanyType4,  # noqa: PLC0415
         )
+        from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_ended_within_type_0 import (
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType0,  # noqa: PLC0415
+        )
+        from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_ended_within_type_1 import (
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType1,  # noqa: PLC0415
+        )
         from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_job_categories_type_0 import (
             PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemJobCategoriesType0,  # noqa: PLC0415
         )
@@ -240,6 +324,12 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfTyp
         )
         from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_seniority_type_0 import (
             PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemSeniorityType0,  # noqa: PLC0415
+        )
+        from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_started_within_type_0 import (
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType0,  # noqa: PLC0415
+        )
+        from ..models.paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item_started_within_type_1 import (
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType1,  # noqa: PLC0415
         )
 
         d = dict(src_dict)
@@ -441,6 +531,90 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfTyp
 
         seniority = _parse_seniority(d.pop("seniority", UNSET))
 
+        def _parse_started_within(
+            data: object,
+        ) -> (
+            None
+            | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType0
+            | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType1
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                started_within_type_0 = PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType0.from_dict(
+                    data
+                )
+
+                return started_within_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                started_within_type_1 = PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType1.from_dict(
+                    data
+                )
+
+                return started_within_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType0
+                | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemStartedWithinType1
+                | Unset,
+                data,
+            )
+
+        started_within = _parse_started_within(d.pop("startedWithin", UNSET))
+
+        def _parse_ended_within(
+            data: object,
+        ) -> (
+            None
+            | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType0
+            | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType1
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                ended_within_type_0 = PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType0.from_dict(
+                    data
+                )
+
+                return ended_within_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                ended_within_type_1 = PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType1.from_dict(
+                    data
+                )
+
+                return ended_within_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType0
+                | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfType0ItemEndedWithinType1
+                | Unset,
+                data,
+            )
+
+        ended_within = _parse_ended_within(d.pop("endedWithin", UNSET))
+
         paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item = cls(
             status=status,
             company=company,
@@ -448,6 +622,8 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobsType0AllOfTyp
             job_function=job_function,
             job_categories=job_categories,
             seniority=seniority,
+            started_within=started_within,
+            ended_within=ended_within,
         )
 
         paginated_combined_search_body_profile_config_type_0_search_params_jobs_type_0_all_of_type_0_item.additional_properties = d

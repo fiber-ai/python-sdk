@@ -22,10 +22,14 @@ T = TypeVar("T", bound="PeopleSearchBodySearchParamsEducationType0")
 
 @_attrs_define
 class PeopleSearchBodySearchParamsEducationType0:
-    """
-    Attributes:
-        any_of (list[PeopleSearchBodySearchParamsEducationType0AnyOfType0Item] | None | Unset):
-        all_of (list[PeopleSearchBodySearchParamsEducationType0AllOfType0Item] | None | Unset):
+    """Filter by education. Every condition in an entry — school (LinkedIn ID, URL, or domain), degree, keywords (free text
+    over degree, field of study, activities, and notes), school-name keywords, start and finish dates, and student
+    status — must hold on the same education record. `isCurrentlyStudent: false` excludes anyone currently studying
+    anywhere, not just at the entry's school.
+
+        Attributes:
+            any_of (list[PeopleSearchBodySearchParamsEducationType0AnyOfType0Item] | None | Unset):
+            all_of (list[PeopleSearchBodySearchParamsEducationType0AllOfType0Item] | None | Unset):
     """
 
     any_of: list[PeopleSearchBodySearchParamsEducationType0AnyOfType0Item] | None | Unset = UNSET

@@ -171,8 +171,10 @@ class LookalikesBulkStartBodyFiltersType0:
             funding_rounds_v2 (LookalikesBulkStartBodyFiltersType0FundingRoundsV2Type0 | None | Unset):
             revenue_range_usd (LookalikesBulkStartBodyFiltersType0RevenueRangeUSDType0 | None | Unset):
             revenue_ranges_usd (LookalikesBulkStartBodyFiltersType0RevenueRangesUSDType0 | None | Unset):
+            revenue_is_projection (bool | None | Unset):
             employee_trends_v2 (LookalikesBulkStartBodyFiltersType0EmployeeTrendsV2Type0 | None | Unset):
-            tags (LookalikesBulkStartBodyFiltersType0TagsType0 | None | Unset):
+            tags (LookalikesBulkStartBodyFiltersType0TagsType0 | None | Unset): Filter by Fiber-assigned company tags (e.g.
+                raised-from-top-vc, is-government, is-school, venture-backed-startup).
             linkedin_industries (LookalikesBulkStartBodyFiltersType0LinkedinIndustriesType0 | None | Unset): Filter
                 companies by the industries they are tagged with on LinkedIn. To get the list of valid values, each with its
                 company count, use the `getIndustries` endpoint (`GET /v1/enums/industries`), and hide values with very small
@@ -226,6 +228,7 @@ class LookalikesBulkStartBodyFiltersType0:
     funding_rounds_v2: LookalikesBulkStartBodyFiltersType0FundingRoundsV2Type0 | None | Unset = UNSET
     revenue_range_usd: LookalikesBulkStartBodyFiltersType0RevenueRangeUSDType0 | None | Unset = UNSET
     revenue_ranges_usd: LookalikesBulkStartBodyFiltersType0RevenueRangesUSDType0 | None | Unset = UNSET
+    revenue_is_projection: bool | None | Unset = UNSET
     employee_trends_v2: LookalikesBulkStartBodyFiltersType0EmployeeTrendsV2Type0 | None | Unset = UNSET
     tags: LookalikesBulkStartBodyFiltersType0TagsType0 | None | Unset = UNSET
     linkedin_industries: LookalikesBulkStartBodyFiltersType0LinkedinIndustriesType0 | None | Unset = UNSET
@@ -619,6 +622,12 @@ class LookalikesBulkStartBodyFiltersType0:
         else:
             revenue_ranges_usd = self.revenue_ranges_usd
 
+        revenue_is_projection: bool | None | Unset
+        if isinstance(self.revenue_is_projection, Unset):
+            revenue_is_projection = UNSET
+        else:
+            revenue_is_projection = self.revenue_is_projection
+
         employee_trends_v2: dict[str, Any] | None | Unset
         if isinstance(self.employee_trends_v2, Unset):
             employee_trends_v2 = UNSET
@@ -712,6 +721,8 @@ class LookalikesBulkStartBodyFiltersType0:
             field_dict["revenueRangeUSD"] = revenue_range_usd
         if revenue_ranges_usd is not UNSET:
             field_dict["revenueRangesUSD"] = revenue_ranges_usd
+        if revenue_is_projection is not UNSET:
+            field_dict["revenueIsProjection"] = revenue_is_projection
         if employee_trends_v2 is not UNSET:
             field_dict["employeeTrendsV2"] = employee_trends_v2
         if tags is not UNSET:
@@ -1495,6 +1506,15 @@ class LookalikesBulkStartBodyFiltersType0:
 
         revenue_ranges_usd = _parse_revenue_ranges_usd(d.pop("revenueRangesUSD", UNSET))
 
+        def _parse_revenue_is_projection(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        revenue_is_projection = _parse_revenue_is_projection(d.pop("revenueIsProjection", UNSET))
+
         def _parse_employee_trends_v2(
             data: object,
         ) -> LookalikesBulkStartBodyFiltersType0EmployeeTrendsV2Type0 | None | Unset:
@@ -1584,6 +1604,7 @@ class LookalikesBulkStartBodyFiltersType0:
             funding_rounds_v2=funding_rounds_v2,
             revenue_range_usd=revenue_range_usd,
             revenue_ranges_usd=revenue_ranges_usd,
+            revenue_is_projection=revenue_is_projection,
             employee_trends_v2=employee_trends_v2,
             tags=tags,
             linkedin_industries=linkedin_industries,

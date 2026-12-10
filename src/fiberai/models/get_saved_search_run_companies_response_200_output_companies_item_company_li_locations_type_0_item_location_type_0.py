@@ -24,6 +24,7 @@ class GetSavedSearchRunCompaniesResponse200OutputCompaniesItemCompanyLiLocations
     """
     Attributes:
         street_address (None | str | Unset):
+        street_address_line_2 (None | str | Unset):
         neighborhood (None | str | Unset):
         city (None | str | Unset):
         state_name (None | str | Unset):
@@ -40,6 +41,7 @@ class GetSavedSearchRunCompaniesResponse200OutputCompaniesItemCompanyLiLocations
     """
 
     street_address: None | str | Unset = UNSET
+    street_address_line_2: None | str | Unset = UNSET
     neighborhood: None | str | Unset = UNSET
     city: None | str | Unset = UNSET
     state_name: None | str | Unset = UNSET
@@ -68,6 +70,12 @@ class GetSavedSearchRunCompaniesResponse200OutputCompaniesItemCompanyLiLocations
             street_address = UNSET
         else:
             street_address = self.street_address
+
+        street_address_line_2: None | str | Unset
+        if isinstance(self.street_address_line_2, Unset):
+            street_address_line_2 = UNSET
+        else:
+            street_address_line_2 = self.street_address_line_2
 
         neighborhood: None | str | Unset
         if isinstance(self.neighborhood, Unset):
@@ -151,6 +159,8 @@ class GetSavedSearchRunCompaniesResponse200OutputCompaniesItemCompanyLiLocations
         field_dict.update({})
         if street_address is not UNSET:
             field_dict["street_address"] = street_address
+        if street_address_line_2 is not UNSET:
+            field_dict["street_address_line_2"] = street_address_line_2
         if neighborhood is not UNSET:
             field_dict["neighborhood"] = neighborhood
         if city is not UNSET:
@@ -194,6 +204,15 @@ class GetSavedSearchRunCompaniesResponse200OutputCompaniesItemCompanyLiLocations
             return cast(None | str | Unset, data)
 
         street_address = _parse_street_address(d.pop("street_address", UNSET))
+
+        def _parse_street_address_line_2(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        street_address_line_2 = _parse_street_address_line_2(d.pop("street_address_line_2", UNSET))
 
         def _parse_neighborhood(data: object) -> None | str | Unset:
             if data is None:
@@ -326,6 +345,7 @@ class GetSavedSearchRunCompaniesResponse200OutputCompaniesItemCompanyLiLocations
 
         get_saved_search_run_companies_response_200_output_companies_item_company_li_locations_type_0_item_location_type_0 = cls(
             street_address=street_address,
+            street_address_line_2=street_address_line_2,
             neighborhood=neighborhood,
             city=city,
             state_name=state_name,

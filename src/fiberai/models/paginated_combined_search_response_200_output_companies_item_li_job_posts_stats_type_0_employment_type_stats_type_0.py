@@ -8,8 +8,14 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_apprenticeship import (
+        PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship,
+    )
     from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_contract import (
         PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Contract,
+    )
+    from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_freelance import (
+        PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance,
     )
     from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_full_time import (
         PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0FullTime,
@@ -22,6 +28,12 @@ if TYPE_CHECKING:
     )
     from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_part_time import (
         PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0PartTime,
+    )
+    from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_seasonal import (
+        PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal,
+    )
+    from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_self_employed import (
+        PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed,
     )
     from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_temporary import (
         PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Temporary,
@@ -60,6 +72,18 @@ class PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0E
             Unset):
         other (PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Other |
             Unset):
+        self_employed
+            (PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed |
+            Unset):
+        freelance
+            (PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance |
+            Unset):
+        apprenticeship
+            (PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship
+            | Unset):
+        seasonal
+            (PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal |
+            Unset):
     """
 
     full_time: (
@@ -88,6 +112,22 @@ class PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0E
     ) = UNSET
     other: (
         PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Other | Unset
+    ) = UNSET
+    self_employed: (
+        PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed
+        | Unset
+    ) = UNSET
+    freelance: (
+        PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance
+        | Unset
+    ) = UNSET
+    apprenticeship: (
+        PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship
+        | Unset
+    ) = UNSET
+    seasonal: (
+        PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal
+        | Unset
     ) = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -119,6 +159,22 @@ class PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0E
         if not isinstance(self.other, Unset):
             other = self.other.to_dict()
 
+        self_employed: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.self_employed, Unset):
+            self_employed = self.self_employed.to_dict()
+
+        freelance: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.freelance, Unset):
+            freelance = self.freelance.to_dict()
+
+        apprenticeship: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.apprenticeship, Unset):
+            apprenticeship = self.apprenticeship.to_dict()
+
+        seasonal: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.seasonal, Unset):
+            seasonal = self.seasonal.to_dict()
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -136,13 +192,27 @@ class PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0E
             field_dict["Volunteer"] = volunteer
         if other is not UNSET:
             field_dict["Other"] = other
+        if self_employed is not UNSET:
+            field_dict["Self-employed"] = self_employed
+        if freelance is not UNSET:
+            field_dict["Freelance"] = freelance
+        if apprenticeship is not UNSET:
+            field_dict["Apprenticeship"] = apprenticeship
+        if seasonal is not UNSET:
+            field_dict["Seasonal"] = seasonal
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_apprenticeship import (
+            PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship,  # noqa: PLC0415
+        )
         from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_contract import (
             PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Contract,  # noqa: PLC0415
+        )
+        from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_freelance import (
+            PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance,  # noqa: PLC0415
         )
         from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_full_time import (
             PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0FullTime,  # noqa: PLC0415
@@ -155,6 +225,12 @@ class PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0E
         )
         from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_part_time import (
             PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0PartTime,  # noqa: PLC0415
+        )
+        from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_seasonal import (
+            PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal,  # noqa: PLC0415
+        )
+        from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_self_employed import (
+            PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed,  # noqa: PLC0415
         )
         from ..models.paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0_temporary import (
             PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Temporary,  # noqa: PLC0415
@@ -248,6 +324,54 @@ class PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0E
                 _other
             )
 
+        _self_employed = d.pop("Self-employed", UNSET)
+        self_employed: (
+            PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed
+            | Unset
+        )
+        if isinstance(_self_employed, Unset):
+            self_employed = UNSET
+        else:
+            self_employed = PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed.from_dict(
+                _self_employed
+            )
+
+        _freelance = d.pop("Freelance", UNSET)
+        freelance: (
+            PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance
+            | Unset
+        )
+        if isinstance(_freelance, Unset):
+            freelance = UNSET
+        else:
+            freelance = PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance.from_dict(
+                _freelance
+            )
+
+        _apprenticeship = d.pop("Apprenticeship", UNSET)
+        apprenticeship: (
+            PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship
+            | Unset
+        )
+        if isinstance(_apprenticeship, Unset):
+            apprenticeship = UNSET
+        else:
+            apprenticeship = PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship.from_dict(
+                _apprenticeship
+            )
+
+        _seasonal = d.pop("Seasonal", UNSET)
+        seasonal: (
+            PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal
+            | Unset
+        )
+        if isinstance(_seasonal, Unset):
+            seasonal = UNSET
+        else:
+            seasonal = PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal.from_dict(
+                _seasonal
+            )
+
         paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0 = cls(
             full_time=full_time,
             temporary=temporary,
@@ -256,6 +380,10 @@ class PaginatedCombinedSearchResponse200OutputCompaniesItemLiJobPostsStatsType0E
             part_time=part_time,
             volunteer=volunteer,
             other=other,
+            self_employed=self_employed,
+            freelance=freelance,
+            apprenticeship=apprenticeship,
+            seasonal=seasonal,
         )
 
         return paginated_combined_search_response_200_output_companies_item_li_job_posts_stats_type_0_employment_type_stats_type_0

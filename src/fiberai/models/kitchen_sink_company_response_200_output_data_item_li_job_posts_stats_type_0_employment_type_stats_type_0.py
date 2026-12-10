@@ -8,8 +8,14 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_apprenticeship import (
+        KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship,
+    )
     from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_contract import (
         KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Contract,
+    )
+    from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_freelance import (
+        KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance,
     )
     from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_full_time import (
         KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0FullTime,
@@ -22,6 +28,12 @@ if TYPE_CHECKING:
     )
     from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_part_time import (
         KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0PartTime,
+    )
+    from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_seasonal import (
+        KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal,
+    )
+    from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_self_employed import (
+        KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed,
     )
     from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_temporary import (
         KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Temporary,
@@ -51,6 +63,14 @@ class KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentT
         volunteer (KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Volunteer |
             Unset):
         other (KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Other | Unset):
+        self_employed
+            (KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed | Unset):
+        freelance (KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance |
+            Unset):
+        apprenticeship
+            (KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship | Unset):
+        seasonal (KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal |
+            Unset):
     """
 
     full_time: (
@@ -72,6 +92,18 @@ class KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentT
         KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Volunteer | Unset
     ) = UNSET
     other: KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Other | Unset = UNSET
+    self_employed: (
+        KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed | Unset
+    ) = UNSET
+    freelance: (
+        KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance | Unset
+    ) = UNSET
+    apprenticeship: (
+        KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship | Unset
+    ) = UNSET
+    seasonal: (
+        KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal | Unset
+    ) = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         full_time: dict[str, Any] | Unset = UNSET
@@ -102,6 +134,22 @@ class KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentT
         if not isinstance(self.other, Unset):
             other = self.other.to_dict()
 
+        self_employed: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.self_employed, Unset):
+            self_employed = self.self_employed.to_dict()
+
+        freelance: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.freelance, Unset):
+            freelance = self.freelance.to_dict()
+
+        apprenticeship: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.apprenticeship, Unset):
+            apprenticeship = self.apprenticeship.to_dict()
+
+        seasonal: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.seasonal, Unset):
+            seasonal = self.seasonal.to_dict()
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -119,13 +167,27 @@ class KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentT
             field_dict["Volunteer"] = volunteer
         if other is not UNSET:
             field_dict["Other"] = other
+        if self_employed is not UNSET:
+            field_dict["Self-employed"] = self_employed
+        if freelance is not UNSET:
+            field_dict["Freelance"] = freelance
+        if apprenticeship is not UNSET:
+            field_dict["Apprenticeship"] = apprenticeship
+        if seasonal is not UNSET:
+            field_dict["Seasonal"] = seasonal
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_apprenticeship import (
+            KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship,  # noqa: PLC0415
+        )
         from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_contract import (
             KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Contract,  # noqa: PLC0415
+        )
+        from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_freelance import (
+            KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance,  # noqa: PLC0415
         )
         from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_full_time import (
             KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0FullTime,  # noqa: PLC0415
@@ -138,6 +200,12 @@ class KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentT
         )
         from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_part_time import (
             KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0PartTime,  # noqa: PLC0415
+        )
+        from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_seasonal import (
+            KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal,  # noqa: PLC0415
+        )
+        from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_self_employed import (
+            KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed,  # noqa: PLC0415
         )
         from ..models.kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_temporary import (
             KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Temporary,  # noqa: PLC0415
@@ -224,6 +292,51 @@ class KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentT
                 )
             )
 
+        _self_employed = d.pop("Self-employed", UNSET)
+        self_employed: (
+            KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed | Unset
+        )
+        if isinstance(_self_employed, Unset):
+            self_employed = UNSET
+        else:
+            self_employed = KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed.from_dict(
+                _self_employed
+            )
+
+        _freelance = d.pop("Freelance", UNSET)
+        freelance: (
+            KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance | Unset
+        )
+        if isinstance(_freelance, Unset):
+            freelance = UNSET
+        else:
+            freelance = KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance.from_dict(
+                _freelance
+            )
+
+        _apprenticeship = d.pop("Apprenticeship", UNSET)
+        apprenticeship: (
+            KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship
+            | Unset
+        )
+        if isinstance(_apprenticeship, Unset):
+            apprenticeship = UNSET
+        else:
+            apprenticeship = KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship.from_dict(
+                _apprenticeship
+            )
+
+        _seasonal = d.pop("Seasonal", UNSET)
+        seasonal: (
+            KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal | Unset
+        )
+        if isinstance(_seasonal, Unset):
+            seasonal = UNSET
+        else:
+            seasonal = KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal.from_dict(
+                _seasonal
+            )
+
         kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0 = cls(
             full_time=full_time,
             temporary=temporary,
@@ -232,6 +345,10 @@ class KitchenSinkCompanyResponse200OutputDataItemLiJobPostsStatsType0EmploymentT
             part_time=part_time,
             volunteer=volunteer,
             other=other,
+            self_employed=self_employed,
+            freelance=freelance,
+            apprenticeship=apprenticeship,
+            seasonal=seasonal,
         )
 
         return kitchen_sink_company_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0

@@ -22,7 +22,8 @@ T = TypeVar("T", bound="CompanyCountBodySearchParamsTagsType0")
 
 @_attrs_define
 class CompanyCountBodySearchParamsTagsType0:
-    """
+    """Filter by Fiber-assigned company tags (e.g. raised-from-top-vc, is-government, is-school, venture-backed-startup).
+
     Attributes:
         any_of (list[CompanyCountBodySearchParamsTagsType0AnyOfType0Item] | None | Unset):
         all_of (list[CompanyCountBodySearchParamsTagsType0AllOfType0Item] | None | Unset):

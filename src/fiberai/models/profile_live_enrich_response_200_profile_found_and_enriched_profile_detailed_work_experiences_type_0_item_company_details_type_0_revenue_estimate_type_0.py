@@ -28,11 +28,13 @@ class ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileDetailedWorkExpe
             ilsType0RevenueEstimateType0ValueUsd):
         sources (list[str] | None | Unset):
         fiscal_year (int | None | Unset):
+        is_projection (bool | None | Unset):
     """
 
     value_usd: ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileDetailedWorkExperiencesType0ItemCompanyDetailsType0RevenueEstimateType0ValueUsd
     sources: list[str] | None | Unset = UNSET
     fiscal_year: int | None | Unset = UNSET
+    is_projection: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -53,6 +55,12 @@ class ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileDetailedWorkExpe
         else:
             fiscal_year = self.fiscal_year
 
+        is_projection: bool | None | Unset
+        if isinstance(self.is_projection, Unset):
+            is_projection = UNSET
+        else:
+            is_projection = self.is_projection
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -64,6 +72,8 @@ class ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileDetailedWorkExpe
             field_dict["sources"] = sources
         if fiscal_year is not UNSET:
             field_dict["fiscal_year"] = fiscal_year
+        if is_projection is not UNSET:
+            field_dict["is_projection"] = is_projection
 
         return field_dict
 
@@ -104,10 +114,20 @@ class ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileDetailedWorkExpe
 
         fiscal_year = _parse_fiscal_year(d.pop("fiscal_year", UNSET))
 
+        def _parse_is_projection(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_projection = _parse_is_projection(d.pop("is_projection", UNSET))
+
         profile_live_enrich_response_200_profile_found_and_enriched_profile_detailed_work_experiences_type_0_item_company_details_type_0_revenue_estimate_type_0 = cls(
             value_usd=value_usd,
             sources=sources,
             fiscal_year=fiscal_year,
+            is_projection=is_projection,
         )
 
         profile_live_enrich_response_200_profile_found_and_enriched_profile_detailed_work_experiences_type_0_item_company_details_type_0_revenue_estimate_type_0.additional_properties = d

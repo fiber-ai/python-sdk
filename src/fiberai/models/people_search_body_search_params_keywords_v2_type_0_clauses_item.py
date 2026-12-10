@@ -6,6 +6,15 @@ from typing import Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.people_search_body_search_params_keywords_v2_type_0_clauses_item_match_mode_type_1 import (
+    PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType1,
+)
+from ..models.people_search_body_search_params_keywords_v2_type_0_clauses_item_match_mode_type_2_type_1 import (
+    PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType2Type1,
+)
+from ..models.people_search_body_search_params_keywords_v2_type_0_clauses_item_match_mode_type_3_type_1 import (
+    PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType3Type1,
+)
 from ..models.people_search_body_search_params_keywords_v2_type_0_clauses_item_operator import (
     PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemOperator,
 )
@@ -22,6 +31,9 @@ class PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItem:
         operator (PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemOperator | Unset):  Default:
             PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemOperator.OR.
         negate (bool | Unset):  Default: False.
+        match_mode (None | PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType1 |
+            PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType2Type1 |
+            PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType3Type1 | Unset):
     """
 
     terms: list[str]
@@ -29,6 +41,13 @@ class PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItem:
         PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemOperator.OR
     )
     negate: bool | Unset = False
+    match_mode: (
+        None
+        | PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType1
+        | PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType2Type1
+        | PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType3Type1
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +58,18 @@ class PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItem:
             operator = self.operator.value
 
         negate = self.negate
+
+        match_mode: None | str | Unset
+        if isinstance(self.match_mode, Unset):
+            match_mode = UNSET
+        elif isinstance(self.match_mode, PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType1):
+            match_mode = self.match_mode.value
+        elif isinstance(self.match_mode, PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType2Type1):
+            match_mode = self.match_mode.value
+        elif isinstance(self.match_mode, PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType3Type1):
+            match_mode = self.match_mode.value
+        else:
+            match_mode = self.match_mode
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -51,6 +82,8 @@ class PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItem:
             field_dict["operator"] = operator
         if negate is not UNSET:
             field_dict["negate"] = negate
+        if match_mode is not UNSET:
+            field_dict["matchMode"] = match_mode
 
         return field_dict
 
@@ -68,10 +101,63 @@ class PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItem:
 
         negate = d.pop("negate", UNSET)
 
+        def _parse_match_mode(
+            data: object,
+        ) -> (
+            None
+            | PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType1
+            | PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType2Type1
+            | PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType3Type1
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_mode_type_1 = PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType1(data)
+
+                return match_mode_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_mode_type_2_type_1 = PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType2Type1(
+                    data
+                )
+
+                return match_mode_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_mode_type_3_type_1 = PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType3Type1(
+                    data
+                )
+
+                return match_mode_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType1
+                | PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType2Type1
+                | PeopleSearchBodySearchParamsKeywordsV2Type0ClausesItemMatchModeType3Type1
+                | Unset,
+                data,
+            )
+
+        match_mode = _parse_match_mode(d.pop("matchMode", UNSET))
+
         people_search_body_search_params_keywords_v2_type_0_clauses_item = cls(
             terms=terms,
             operator=operator,
             negate=negate,
+            match_mode=match_mode,
         )
 
         people_search_body_search_params_keywords_v2_type_0_clauses_item.additional_properties = d

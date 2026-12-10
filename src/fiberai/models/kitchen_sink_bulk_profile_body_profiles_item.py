@@ -39,6 +39,9 @@ if TYPE_CHECKING:
     from ..models.kitchen_sink_bulk_profile_body_profiles_item_profile_identifier_type_2 import (
         KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType2,
     )
+    from ..models.kitchen_sink_bulk_profile_body_profiles_item_profile_identifier_type_3 import (
+        KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType3,
+    )
 
 
 T = TypeVar("T", bound="KitchenSinkBulkProfileBodyProfilesItem")
@@ -58,8 +61,10 @@ class KitchenSinkBulkProfileBodyProfilesItem:
         num_profiles (int | Unset): Maximum number of profile results to return per lookup. Defaults to 1. Default: 1.
         profile_identifier (KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType0 |
             KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType1 |
-            KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType2 | None | Unset): LinkedIn profile identifier (slug
-            or URL). Provides the best match accuracy.
+            KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType2 |
+            KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType3 | None | Unset): A unique identifier for the
+            person: their LinkedIn slug, URL or user ID, or their Crunchbase person slug or URL. Provides the best match
+            accuracy.
         company_identifier (KitchenSinkBulkProfileBodyProfilesItemCompanyIdentifierType0 |
             KitchenSinkBulkProfileBodyProfilesItemCompanyIdentifierType1 |
             KitchenSinkBulkProfileBodyProfilesItemCompanyIdentifierType2 | None | Unset): LinkedIn identifier for the
@@ -76,6 +81,7 @@ class KitchenSinkBulkProfileBodyProfilesItem:
         KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType0
         | KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType1
         | KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType2
+        | KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType3
         | None
         | Unset
     ) = UNSET
@@ -120,6 +126,9 @@ class KitchenSinkBulkProfileBodyProfilesItem:
         from ..models.kitchen_sink_bulk_profile_body_profiles_item_profile_identifier_type_2 import (
             KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType2,  # noqa: PLC0415
         )
+        from ..models.kitchen_sink_bulk_profile_body_profiles_item_profile_identifier_type_3 import (
+            KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType3,  # noqa: PLC0415
+        )
 
         company_domain: dict[str, Any] | None | Unset
         if isinstance(self.company_domain, Unset):
@@ -163,6 +172,8 @@ class KitchenSinkBulkProfileBodyProfilesItem:
         elif isinstance(self.profile_identifier, KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType1):
             profile_identifier = self.profile_identifier.to_dict()
         elif isinstance(self.profile_identifier, KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType2):
+            profile_identifier = self.profile_identifier.to_dict()
+        elif isinstance(self.profile_identifier, KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType3):
             profile_identifier = self.profile_identifier.to_dict()
         else:
             profile_identifier = self.profile_identifier
@@ -238,6 +249,9 @@ class KitchenSinkBulkProfileBodyProfilesItem:
         )
         from ..models.kitchen_sink_bulk_profile_body_profiles_item_profile_identifier_type_2 import (
             KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType2,  # noqa: PLC0415
+        )
+        from ..models.kitchen_sink_bulk_profile_body_profiles_item_profile_identifier_type_3 import (
+            KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType3,  # noqa: PLC0415
         )
 
         d = dict(src_dict)
@@ -320,6 +334,7 @@ class KitchenSinkBulkProfileBodyProfilesItem:
             KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType0
             | KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType1
             | KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType2
+            | KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType3
             | None
             | Unset
         ):
@@ -351,10 +366,19 @@ class KitchenSinkBulkProfileBodyProfilesItem:
                 return profile_identifier_type_2
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                profile_identifier_type_3 = KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType3.from_dict(data)
+
+                return profile_identifier_type_3
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
             return cast(
                 KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType0
                 | KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType1
                 | KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType2
+                | KitchenSinkBulkProfileBodyProfilesItemProfileIdentifierType3
                 | None
                 | Unset,
                 data,

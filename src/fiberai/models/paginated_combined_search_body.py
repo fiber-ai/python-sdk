@@ -27,11 +27,15 @@ class PaginatedCombinedSearchBody:
         api_key (str): Your Fiber API key
         company_config (None | PaginatedCombinedSearchBodyCompanyConfigType0 | Unset):
         profile_config (None | PaginatedCombinedSearchBodyProfileConfigType0 | Unset):
+        strict (bool | None | Unset): When true, the request is rejected with a 400 if it contains fields that are not
+            part of this endpoint's schema, at any nesting depth. Use this to catch typos and misplaced fields that would
+            otherwise be ignored.
     """
 
     api_key: str
     company_config: None | PaginatedCombinedSearchBodyCompanyConfigType0 | Unset = UNSET
     profile_config: None | PaginatedCombinedSearchBodyProfileConfigType0 | Unset = UNSET
+    strict: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -60,6 +64,12 @@ class PaginatedCombinedSearchBody:
         else:
             profile_config = self.profile_config
 
+        strict: bool | None | Unset
+        if isinstance(self.strict, Unset):
+            strict = UNSET
+        else:
+            strict = self.strict
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -71,6 +81,8 @@ class PaginatedCombinedSearchBody:
             field_dict["companyConfig"] = company_config
         if profile_config is not UNSET:
             field_dict["profileConfig"] = profile_config
+        if strict is not UNSET:
+            field_dict["strict"] = strict
 
         return field_dict
 
@@ -120,10 +132,20 @@ class PaginatedCombinedSearchBody:
 
         profile_config = _parse_profile_config(d.pop("profileConfig", UNSET))
 
+        def _parse_strict(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        strict = _parse_strict(d.pop("strict", UNSET))
+
         paginated_combined_search_body = cls(
             api_key=api_key,
             company_config=company_config,
             profile_config=profile_config,
+            strict=strict,
         )
 
         paginated_combined_search_body.additional_properties = d

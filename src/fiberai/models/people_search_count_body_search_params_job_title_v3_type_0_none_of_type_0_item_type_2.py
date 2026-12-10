@@ -6,9 +6,19 @@ from typing import Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.people_search_count_body_search_params_job_title_v3_type_0_none_of_type_0_item_type_2_match_on_type_1 import (
+    PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType1,
+)
+from ..models.people_search_count_body_search_params_job_title_v3_type_0_none_of_type_0_item_type_2_match_on_type_2_type_1 import (
+    PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType2Type1,
+)
+from ..models.people_search_count_body_search_params_job_title_v3_type_0_none_of_type_0_item_type_2_match_on_type_3_type_1 import (
+    PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType3Type1,
+)
 from ..models.people_search_count_body_search_params_job_title_v3_type_0_none_of_type_0_item_type_2_type import (
     PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2Type,
 )
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2")
 
@@ -19,10 +29,20 @@ class PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2:
     Attributes:
         type_ (PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2Type):
         keyword_arrays (list[list[str]]):
+        match_on (None | PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType1 |
+            PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType2Type1 |
+            PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType3Type1 | Unset):
     """
 
     type_: PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2Type
     keyword_arrays: list[list[str]]
+    match_on: (
+        None
+        | PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType1
+        | PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType2Type1
+        | PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType3Type1
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -34,6 +54,24 @@ class PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2:
 
             keyword_arrays.append(keyword_arrays_item)
 
+        match_on: None | str | Unset
+        if isinstance(self.match_on, Unset):
+            match_on = UNSET
+        elif isinstance(
+            self.match_on, PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType1
+        ):
+            match_on = self.match_on.value
+        elif isinstance(
+            self.match_on, PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType2Type1
+        ):
+            match_on = self.match_on.value
+        elif isinstance(
+            self.match_on, PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType3Type1
+        ):
+            match_on = self.match_on.value
+        else:
+            match_on = self.match_on
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -42,6 +80,8 @@ class PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2:
                 "keywordArrays": keyword_arrays,
             }
         )
+        if match_on is not UNSET:
+            field_dict["matchOn"] = match_on
 
         return field_dict
 
@@ -57,9 +97,62 @@ class PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2:
 
             keyword_arrays.append(keyword_arrays_item)
 
+        def _parse_match_on(
+            data: object,
+        ) -> (
+            None
+            | PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType1
+            | PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType2Type1
+            | PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType3Type1
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_on_type_1 = PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType1(data)
+
+                return match_on_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_on_type_2_type_1 = (
+                    PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType2Type1(data)
+                )
+
+                return match_on_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_on_type_3_type_1 = (
+                    PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType3Type1(data)
+                )
+
+                return match_on_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType1
+                | PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType2Type1
+                | PeopleSearchCountBodySearchParamsJobTitleV3Type0NoneOfType0ItemType2MatchOnType3Type1
+                | Unset,
+                data,
+            )
+
+        match_on = _parse_match_on(d.pop("matchOn", UNSET))
+
         people_search_count_body_search_params_job_title_v3_type_0_none_of_type_0_item_type_2 = cls(
             type_=type_,
             keyword_arrays=keyword_arrays,
+            match_on=match_on,
         )
 
         people_search_count_body_search_params_job_title_v3_type_0_none_of_type_0_item_type_2.additional_properties = d

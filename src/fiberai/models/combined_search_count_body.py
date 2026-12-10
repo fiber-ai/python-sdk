@@ -31,6 +31,9 @@ class CombinedSearchCountBody:
             matching people.
         get_fast_estimate (bool | Unset): When true, the people count is estimated rather than counted exactly — much
             faster, but not perfectly accurate. Set to false if you need the exact count (slower). Default: True.
+        strict (bool | None | Unset): When true, the request is rejected with a 400 if it contains fields that are not
+            part of this endpoint's schema, at any nesting depth. Use this to catch typos and misplaced fields that would
+            otherwise be ignored.
     """
 
     api_key: str
@@ -39,6 +42,7 @@ class CombinedSearchCountBody:
     company_exclusion_list_i_ds: list[str] | None | Unset = UNSET
     prospect_exclusion_list_i_ds: list[str] | None | Unset = UNSET
     get_fast_estimate: bool | Unset = True
+    strict: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -70,6 +74,12 @@ class CombinedSearchCountBody:
 
         get_fast_estimate = self.get_fast_estimate
 
+        strict: bool | None | Unset
+        if isinstance(self.strict, Unset):
+            strict = UNSET
+        else:
+            strict = self.strict
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -86,6 +96,8 @@ class CombinedSearchCountBody:
             field_dict["prospectExclusionListIDs"] = prospect_exclusion_list_i_ds
         if get_fast_estimate is not UNSET:
             field_dict["getFastEstimate"] = get_fast_estimate
+        if strict is not UNSET:
+            field_dict["strict"] = strict
 
         return field_dict
 
@@ -142,6 +154,15 @@ class CombinedSearchCountBody:
 
         get_fast_estimate = d.pop("getFastEstimate", UNSET)
 
+        def _parse_strict(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        strict = _parse_strict(d.pop("strict", UNSET))
+
         combined_search_count_body = cls(
             api_key=api_key,
             company_params=company_params,
@@ -149,6 +170,7 @@ class CombinedSearchCountBody:
             company_exclusion_list_i_ds=company_exclusion_list_i_ds,
             prospect_exclusion_list_i_ds=prospect_exclusion_list_i_ds,
             get_fast_estimate=get_fast_estimate,
+            strict=strict,
         )
 
         combined_search_count_body.additional_properties = d

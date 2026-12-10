@@ -1,0 +1,11 @@
+from enum import StrEnum
+
+
+class CreateSavedSearchBodySearchParamsType0ProfileSearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType2Type1(
+    StrEnum
+):
+    CLEANED = "cleaned"
+    RAW = "raw"
+
+    def __str__(self) -> str:
+        return str(self.value)

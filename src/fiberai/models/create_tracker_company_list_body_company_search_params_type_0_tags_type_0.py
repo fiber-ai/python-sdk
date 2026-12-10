@@ -22,7 +22,8 @@ T = TypeVar("T", bound="CreateTrackerCompanyListBodyCompanySearchParamsType0Tags
 
 @_attrs_define
 class CreateTrackerCompanyListBodyCompanySearchParamsType0TagsType0:
-    """
+    """Filter by Fiber-assigned company tags (e.g. raised-from-top-vc, is-government, is-school, venture-backed-startup).
+
     Attributes:
         any_of (list[CreateTrackerCompanyListBodyCompanySearchParamsType0TagsType0AnyOfType0Item] | None | Unset):
         all_of (list[CreateTrackerCompanyListBodyCompanySearchParamsType0TagsType0AllOfType0Item] | None | Unset):

@@ -158,9 +158,9 @@ def sync_detailed(
 ]:
     """Kitchen sink person lookup
 
-     Search for a person using a variety of parameters such as LinkedIn slug, LinkedIn URL, email, or
-    current company information. Returns profile data for the person if found. Providing more
-    information (e.g. name + company + LinkedIn) improves match accuracy.
+     Search for a person using a variety of parameters such as LinkedIn slug, LinkedIn URL, Crunchbase
+    person slug, email, or current company information. Returns profile data for the person if found.
+    Providing more information (e.g. name + company + LinkedIn) improves match accuracy.
 
     <span>⚡ <strong>Rate limit:</strong> 120 requests per 1 minute</span>
 
@@ -213,9 +213,9 @@ def sync(
 ):
     """Kitchen sink person lookup
 
-     Search for a person using a variety of parameters such as LinkedIn slug, LinkedIn URL, email, or
-    current company information. Returns profile data for the person if found. Providing more
-    information (e.g. name + company + LinkedIn) improves match accuracy.
+     Search for a person using a variety of parameters such as LinkedIn slug, LinkedIn URL, Crunchbase
+    person slug, email, or current company information. Returns profile data for the person if found.
+    Providing more information (e.g. name + company + LinkedIn) improves match accuracy.
 
     <span>⚡ <strong>Rate limit:</strong> 120 requests per 1 minute</span>
 
@@ -262,9 +262,9 @@ async def asyncio_detailed(
 ]:
     """Kitchen sink person lookup
 
-     Search for a person using a variety of parameters such as LinkedIn slug, LinkedIn URL, email, or
-    current company information. Returns profile data for the person if found. Providing more
-    information (e.g. name + company + LinkedIn) improves match accuracy.
+     Search for a person using a variety of parameters such as LinkedIn slug, LinkedIn URL, Crunchbase
+    person slug, email, or current company information. Returns profile data for the person if found.
+    Providing more information (e.g. name + company + LinkedIn) improves match accuracy.
 
     <span>⚡ <strong>Rate limit:</strong> 120 requests per 1 minute</span>
 
@@ -315,9 +315,9 @@ async def asyncio(
 ):
     """Kitchen sink person lookup
 
-     Search for a person using a variety of parameters such as LinkedIn slug, LinkedIn URL, email, or
-    current company information. Returns profile data for the person if found. Providing more
-    information (e.g. name + company + LinkedIn) improves match accuracy.
+     Search for a person using a variety of parameters such as LinkedIn slug, LinkedIn URL, Crunchbase
+    person slug, email, or current company information. Returns profile data for the person if found.
+    Providing more information (e.g. name + company + LinkedIn) improves match accuracy.
 
     <span>⚡ <strong>Rate limit:</strong> 120 requests per 1 minute</span>
 

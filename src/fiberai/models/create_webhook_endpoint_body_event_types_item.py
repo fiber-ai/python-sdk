@@ -22,6 +22,7 @@ class CreateWebhookEndpointBodyEventTypesItem(StrEnum):
     MOSAIC_COMPLETED = "mosaic.completed"
     REVEAL_COMPLETED = "reveal.completed"
     SALES_NAV_LITE_SCRAPE_COMPLETED = "sales_nav_lite_scrape.completed"
+    SALES_NAV_SAVED_SEARCH_NEW_PEOPLE = "sales_nav_saved_search.new_people"
     SALES_NAV_SCRAPE_COMPLETED = "sales_nav_scrape.completed"
     SAVED_SEARCH_RUN_COMPLETED = "saved_search.run_completed"
     SAVED_SEARCH_RUN_UPCOMING = "saved_search.run_upcoming"

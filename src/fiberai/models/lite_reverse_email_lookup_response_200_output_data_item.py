@@ -42,6 +42,12 @@ if TYPE_CHECKING:
     from ..models.lite_reverse_email_lookup_response_200_output_data_item_experiences_type_0_item import (
         LiteReverseEmailLookupResponse200OutputDataItemExperiencesType0Item,
     )
+    from ..models.lite_reverse_email_lookup_response_200_output_data_item_featured_type_0_item import (
+        LiteReverseEmailLookupResponse200OutputDataItemFeaturedType0Item,
+    )
+    from ..models.lite_reverse_email_lookup_response_200_output_data_item_followed_interests_type_0_item import (
+        LiteReverseEmailLookupResponse200OutputDataItemFollowedInterestsType0Item,
+    )
     from ..models.lite_reverse_email_lookup_response_200_output_data_item_inferred_location_type_0 import (
         LiteReverseEmailLookupResponse200OutputDataItemInferredLocationType0,
     )
@@ -59,6 +65,12 @@ if TYPE_CHECKING:
     )
     from ..models.lite_reverse_email_lookup_response_200_output_data_item_publications_type_0_item import (
         LiteReverseEmailLookupResponse200OutputDataItemPublicationsType0Item,
+    )
+    from ..models.lite_reverse_email_lookup_response_200_output_data_item_recommendations_given_type_0_item import (
+        LiteReverseEmailLookupResponse200OutputDataItemRecommendationsGivenType0Item,
+    )
+    from ..models.lite_reverse_email_lookup_response_200_output_data_item_recommendations_type_0_item import (
+        LiteReverseEmailLookupResponse200OutputDataItemRecommendationsType0Item,
     )
     from ..models.lite_reverse_email_lookup_response_200_output_data_item_tenures_type_0_item import (
         LiteReverseEmailLookupResponse200OutputDataItemTenuresType0Item,
@@ -102,6 +114,8 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
         profile_pic (None | str | Unset):
         projects (list[LiteReverseEmailLookupResponse200OutputDataItemProjectsType0Item] | None | Unset):
         publications (list[LiteReverseEmailLookupResponse200OutputDataItemPublicationsType0Item] | None | Unset):
+        recommendations (list[LiteReverseEmailLookupResponse200OutputDataItemRecommendationsType0Item] | None | Unset):
+        recommender_count (float | None | Unset):
         skills (list[str] | None | Unset):
         slugs (list[str] | None | Unset):
         summary (None | str | Unset):
@@ -124,6 +138,17 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
         verifications (LiteReverseEmailLookupResponse200OutputDataItemVerificationsType0 | None | Unset):
         is_top_voice (bool | None | Unset):
         pronouns (None | str | Unset):
+        recommendations_given (list[LiteReverseEmailLookupResponse200OutputDataItemRecommendationsGivenType0Item] | None
+            | Unset):
+        cover_image_url (None | str | Unset):
+        is_creator (bool | None | Unset):
+        featured (list[LiteReverseEmailLookupResponse200OutputDataItemFeaturedType0Item] | None | Unset):
+        creator_hashtags (list[str] | None | Unset):
+        causes (list[str] | None | Unset):
+        is_open_profile (bool | None | Unset):
+        followed_interests (list[LiteReverseEmailLookupResponse200OutputDataItemFollowedInterestsType0Item] | None |
+            Unset):
+        top_skills (list[str] | None | Unset):
         current_job (LiteReverseEmailLookupResponse200OutputDataItemCurrentJobType0 | None | Unset):
         custom_data (LiteReverseEmailLookupResponse200OutputDataItemCustomDataType0 | None | Unset):
         relevance_score (float | None | Unset):
@@ -162,6 +187,10 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
     profile_pic: None | str | Unset = UNSET
     projects: list[LiteReverseEmailLookupResponse200OutputDataItemProjectsType0Item] | None | Unset = UNSET
     publications: list[LiteReverseEmailLookupResponse200OutputDataItemPublicationsType0Item] | None | Unset = UNSET
+    recommendations: list[LiteReverseEmailLookupResponse200OutputDataItemRecommendationsType0Item] | None | Unset = (
+        UNSET
+    )
+    recommender_count: float | None | Unset = UNSET
     skills: list[str] | None | Unset = UNSET
     slugs: list[str] | None | Unset = UNSET
     summary: None | str | Unset = UNSET
@@ -184,6 +213,19 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
     verifications: LiteReverseEmailLookupResponse200OutputDataItemVerificationsType0 | None | Unset = UNSET
     is_top_voice: bool | None | Unset = UNSET
     pronouns: None | str | Unset = UNSET
+    recommendations_given: (
+        list[LiteReverseEmailLookupResponse200OutputDataItemRecommendationsGivenType0Item] | None | Unset
+    ) = UNSET
+    cover_image_url: None | str | Unset = UNSET
+    is_creator: bool | None | Unset = UNSET
+    featured: list[LiteReverseEmailLookupResponse200OutputDataItemFeaturedType0Item] | None | Unset = UNSET
+    creator_hashtags: list[str] | None | Unset = UNSET
+    causes: list[str] | None | Unset = UNSET
+    is_open_profile: bool | None | Unset = UNSET
+    followed_interests: (
+        list[LiteReverseEmailLookupResponse200OutputDataItemFollowedInterestsType0Item] | None | Unset
+    ) = UNSET
+    top_skills: list[str] | None | Unset = UNSET
     current_job: LiteReverseEmailLookupResponse200OutputDataItemCurrentJobType0 | None | Unset = UNSET
     custom_data: LiteReverseEmailLookupResponse200OutputDataItemCustomDataType0 | None | Unset = UNSET
     relevance_score: float | None | Unset = UNSET
@@ -398,6 +440,24 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
         else:
             publications = self.publications
 
+        recommendations: list[dict[str, Any]] | None | Unset
+        if isinstance(self.recommendations, Unset):
+            recommendations = UNSET
+        elif isinstance(self.recommendations, list):
+            recommendations = []
+            for recommendations_type_0_item_data in self.recommendations:
+                recommendations_type_0_item = recommendations_type_0_item_data.to_dict()
+                recommendations.append(recommendations_type_0_item)
+
+        else:
+            recommendations = self.recommendations
+
+        recommender_count: float | None | Unset
+        if isinstance(self.recommender_count, Unset):
+            recommender_count = UNSET
+        else:
+            recommender_count = self.recommender_count
+
         skills: list[str] | None | Unset
         if isinstance(self.skills, Unset):
             skills = UNSET
@@ -574,6 +634,87 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
         else:
             pronouns = self.pronouns
 
+        recommendations_given: list[dict[str, Any]] | None | Unset
+        if isinstance(self.recommendations_given, Unset):
+            recommendations_given = UNSET
+        elif isinstance(self.recommendations_given, list):
+            recommendations_given = []
+            for recommendations_given_type_0_item_data in self.recommendations_given:
+                recommendations_given_type_0_item = recommendations_given_type_0_item_data.to_dict()
+                recommendations_given.append(recommendations_given_type_0_item)
+
+        else:
+            recommendations_given = self.recommendations_given
+
+        cover_image_url: None | str | Unset
+        if isinstance(self.cover_image_url, Unset):
+            cover_image_url = UNSET
+        else:
+            cover_image_url = self.cover_image_url
+
+        is_creator: bool | None | Unset
+        if isinstance(self.is_creator, Unset):
+            is_creator = UNSET
+        else:
+            is_creator = self.is_creator
+
+        featured: list[dict[str, Any]] | None | Unset
+        if isinstance(self.featured, Unset):
+            featured = UNSET
+        elif isinstance(self.featured, list):
+            featured = []
+            for featured_type_0_item_data in self.featured:
+                featured_type_0_item = featured_type_0_item_data.to_dict()
+                featured.append(featured_type_0_item)
+
+        else:
+            featured = self.featured
+
+        creator_hashtags: list[str] | None | Unset
+        if isinstance(self.creator_hashtags, Unset):
+            creator_hashtags = UNSET
+        elif isinstance(self.creator_hashtags, list):
+            creator_hashtags = self.creator_hashtags
+
+        else:
+            creator_hashtags = self.creator_hashtags
+
+        causes: list[str] | None | Unset
+        if isinstance(self.causes, Unset):
+            causes = UNSET
+        elif isinstance(self.causes, list):
+            causes = self.causes
+
+        else:
+            causes = self.causes
+
+        is_open_profile: bool | None | Unset
+        if isinstance(self.is_open_profile, Unset):
+            is_open_profile = UNSET
+        else:
+            is_open_profile = self.is_open_profile
+
+        followed_interests: list[dict[str, Any]] | None | Unset
+        if isinstance(self.followed_interests, Unset):
+            followed_interests = UNSET
+        elif isinstance(self.followed_interests, list):
+            followed_interests = []
+            for followed_interests_type_0_item_data in self.followed_interests:
+                followed_interests_type_0_item = followed_interests_type_0_item_data.to_dict()
+                followed_interests.append(followed_interests_type_0_item)
+
+        else:
+            followed_interests = self.followed_interests
+
+        top_skills: list[str] | None | Unset
+        if isinstance(self.top_skills, Unset):
+            top_skills = UNSET
+        elif isinstance(self.top_skills, list):
+            top_skills = self.top_skills
+
+        else:
+            top_skills = self.top_skills
+
         current_job: dict[str, Any] | None | Unset
         if isinstance(self.current_job, Unset):
             current_job = UNSET
@@ -721,6 +862,10 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
             field_dict["projects"] = projects
         if publications is not UNSET:
             field_dict["publications"] = publications
+        if recommendations is not UNSET:
+            field_dict["recommendations"] = recommendations
+        if recommender_count is not UNSET:
+            field_dict["recommender_count"] = recommender_count
         if skills is not UNSET:
             field_dict["skills"] = skills
         if slugs is not UNSET:
@@ -765,6 +910,24 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
             field_dict["is_top_voice"] = is_top_voice
         if pronouns is not UNSET:
             field_dict["pronouns"] = pronouns
+        if recommendations_given is not UNSET:
+            field_dict["recommendations_given"] = recommendations_given
+        if cover_image_url is not UNSET:
+            field_dict["cover_image_url"] = cover_image_url
+        if is_creator is not UNSET:
+            field_dict["is_creator"] = is_creator
+        if featured is not UNSET:
+            field_dict["featured"] = featured
+        if creator_hashtags is not UNSET:
+            field_dict["creator_hashtags"] = creator_hashtags
+        if causes is not UNSET:
+            field_dict["causes"] = causes
+        if is_open_profile is not UNSET:
+            field_dict["is_open_profile"] = is_open_profile
+        if followed_interests is not UNSET:
+            field_dict["followed_interests"] = followed_interests
+        if top_skills is not UNSET:
+            field_dict["top_skills"] = top_skills
         if current_job is not UNSET:
             field_dict["current_job"] = current_job
         if custom_data is not UNSET:
@@ -826,6 +989,12 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
         from ..models.lite_reverse_email_lookup_response_200_output_data_item_experiences_type_0_item import (
             LiteReverseEmailLookupResponse200OutputDataItemExperiencesType0Item,  # noqa: PLC0415
         )
+        from ..models.lite_reverse_email_lookup_response_200_output_data_item_featured_type_0_item import (
+            LiteReverseEmailLookupResponse200OutputDataItemFeaturedType0Item,  # noqa: PLC0415
+        )
+        from ..models.lite_reverse_email_lookup_response_200_output_data_item_followed_interests_type_0_item import (
+            LiteReverseEmailLookupResponse200OutputDataItemFollowedInterestsType0Item,  # noqa: PLC0415
+        )
         from ..models.lite_reverse_email_lookup_response_200_output_data_item_inferred_location_type_0 import (
             LiteReverseEmailLookupResponse200OutputDataItemInferredLocationType0,  # noqa: PLC0415
         )
@@ -843,6 +1012,12 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
         )
         from ..models.lite_reverse_email_lookup_response_200_output_data_item_publications_type_0_item import (
             LiteReverseEmailLookupResponse200OutputDataItemPublicationsType0Item,  # noqa: PLC0415
+        )
+        from ..models.lite_reverse_email_lookup_response_200_output_data_item_recommendations_given_type_0_item import (
+            LiteReverseEmailLookupResponse200OutputDataItemRecommendationsGivenType0Item,  # noqa: PLC0415
+        )
+        from ..models.lite_reverse_email_lookup_response_200_output_data_item_recommendations_type_0_item import (
+            LiteReverseEmailLookupResponse200OutputDataItemRecommendationsType0Item,  # noqa: PLC0415
         )
         from ..models.lite_reverse_email_lookup_response_200_output_data_item_tenures_type_0_item import (
             LiteReverseEmailLookupResponse200OutputDataItemTenuresType0Item,  # noqa: PLC0415
@@ -1221,6 +1396,45 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
 
         publications = _parse_publications(d.pop("publications", UNSET))
 
+        def _parse_recommendations(
+            data: object,
+        ) -> list[LiteReverseEmailLookupResponse200OutputDataItemRecommendationsType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                recommendations_type_0 = []
+                _recommendations_type_0 = data
+                for recommendations_type_0_item_data in _recommendations_type_0:
+                    recommendations_type_0_item = (
+                        LiteReverseEmailLookupResponse200OutputDataItemRecommendationsType0Item.from_dict(
+                            recommendations_type_0_item_data
+                        )
+                    )
+
+                    recommendations_type_0.append(recommendations_type_0_item)
+
+                return recommendations_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                list[LiteReverseEmailLookupResponse200OutputDataItemRecommendationsType0Item] | None | Unset, data
+            )
+
+        recommendations = _parse_recommendations(d.pop("recommendations", UNSET))
+
+        def _parse_recommender_count(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        recommender_count = _parse_recommender_count(d.pop("recommender_count", UNSET))
+
         def _parse_skills(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
@@ -1554,6 +1768,170 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
 
         pronouns = _parse_pronouns(d.pop("pronouns", UNSET))
 
+        def _parse_recommendations_given(
+            data: object,
+        ) -> list[LiteReverseEmailLookupResponse200OutputDataItemRecommendationsGivenType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                recommendations_given_type_0 = []
+                _recommendations_given_type_0 = data
+                for recommendations_given_type_0_item_data in _recommendations_given_type_0:
+                    recommendations_given_type_0_item = (
+                        LiteReverseEmailLookupResponse200OutputDataItemRecommendationsGivenType0Item.from_dict(
+                            recommendations_given_type_0_item_data
+                        )
+                    )
+
+                    recommendations_given_type_0.append(recommendations_given_type_0_item)
+
+                return recommendations_given_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                list[LiteReverseEmailLookupResponse200OutputDataItemRecommendationsGivenType0Item] | None | Unset, data
+            )
+
+        recommendations_given = _parse_recommendations_given(d.pop("recommendations_given", UNSET))
+
+        def _parse_cover_image_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        cover_image_url = _parse_cover_image_url(d.pop("cover_image_url", UNSET))
+
+        def _parse_is_creator(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_creator = _parse_is_creator(d.pop("is_creator", UNSET))
+
+        def _parse_featured(
+            data: object,
+        ) -> list[LiteReverseEmailLookupResponse200OutputDataItemFeaturedType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                featured_type_0 = []
+                _featured_type_0 = data
+                for featured_type_0_item_data in _featured_type_0:
+                    featured_type_0_item = LiteReverseEmailLookupResponse200OutputDataItemFeaturedType0Item.from_dict(
+                        featured_type_0_item_data
+                    )
+
+                    featured_type_0.append(featured_type_0_item)
+
+                return featured_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[LiteReverseEmailLookupResponse200OutputDataItemFeaturedType0Item] | None | Unset, data)
+
+        featured = _parse_featured(d.pop("featured", UNSET))
+
+        def _parse_creator_hashtags(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                creator_hashtags_type_0 = cast(list[str], data)
+
+                return creator_hashtags_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        creator_hashtags = _parse_creator_hashtags(d.pop("creator_hashtags", UNSET))
+
+        def _parse_causes(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                causes_type_0 = cast(list[str], data)
+
+                return causes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        causes = _parse_causes(d.pop("causes", UNSET))
+
+        def _parse_is_open_profile(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_open_profile = _parse_is_open_profile(d.pop("is_open_profile", UNSET))
+
+        def _parse_followed_interests(
+            data: object,
+        ) -> list[LiteReverseEmailLookupResponse200OutputDataItemFollowedInterestsType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                followed_interests_type_0 = []
+                _followed_interests_type_0 = data
+                for followed_interests_type_0_item_data in _followed_interests_type_0:
+                    followed_interests_type_0_item = (
+                        LiteReverseEmailLookupResponse200OutputDataItemFollowedInterestsType0Item.from_dict(
+                            followed_interests_type_0_item_data
+                        )
+                    )
+
+                    followed_interests_type_0.append(followed_interests_type_0_item)
+
+                return followed_interests_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                list[LiteReverseEmailLookupResponse200OutputDataItemFollowedInterestsType0Item] | None | Unset, data
+            )
+
+        followed_interests = _parse_followed_interests(d.pop("followed_interests", UNSET))
+
+        def _parse_top_skills(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                top_skills_type_0 = cast(list[str], data)
+
+                return top_skills_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        top_skills = _parse_top_skills(d.pop("top_skills", UNSET))
+
         def _parse_current_job(
             data: object,
         ) -> LiteReverseEmailLookupResponse200OutputDataItemCurrentJobType0 | None | Unset:
@@ -1773,6 +2151,8 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
             profile_pic=profile_pic,
             projects=projects,
             publications=publications,
+            recommendations=recommendations,
+            recommender_count=recommender_count,
             skills=skills,
             slugs=slugs,
             summary=summary,
@@ -1795,6 +2175,15 @@ class LiteReverseEmailLookupResponse200OutputDataItem:
             verifications=verifications,
             is_top_voice=is_top_voice,
             pronouns=pronouns,
+            recommendations_given=recommendations_given,
+            cover_image_url=cover_image_url,
+            is_creator=is_creator,
+            featured=featured,
+            creator_hashtags=creator_hashtags,
+            causes=causes,
+            is_open_profile=is_open_profile,
+            followed_interests=followed_interests,
+            top_skills=top_skills,
             current_job=current_job,
             custom_data=custom_data,
             relevance_score=relevance_score,

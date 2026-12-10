@@ -36,6 +36,8 @@ class ResetApiKeyUsageResponse200Output:
         created_at (datetime.datetime): When the key was created, as an ISO 8601 timestamp.
         is_revoked (bool): Whether the key has been revoked. Revoked keys can no longer authenticate. Only ever true in
             listings that include revoked keys.
+        allowed_routes (list[str] | None): The endpoints this key may call, as paths such as /v1/people-search. Calls to
+            any other endpoint are rejected. Null means the key can call every endpoint.
     """
 
     id: str
@@ -52,6 +54,7 @@ class ResetApiKeyUsageResponse200Output:
     weekly_resets_at: datetime.datetime | None
     created_at: datetime.datetime
     is_revoked: bool
+    allowed_routes: list[str] | None
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -100,6 +103,13 @@ class ResetApiKeyUsageResponse200Output:
 
         is_revoked = self.is_revoked
 
+        allowed_routes: list[str] | None
+        if isinstance(self.allowed_routes, list):
+            allowed_routes = self.allowed_routes
+
+        else:
+            allowed_routes = self.allowed_routes
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -118,6 +128,7 @@ class ResetApiKeyUsageResponse200Output:
                 "weeklyResetsAt": weekly_resets_at,
                 "createdAt": created_at,
                 "isRevoked": is_revoked,
+                "allowedRoutes": allowed_routes,
             }
         )
 
@@ -218,6 +229,21 @@ class ResetApiKeyUsageResponse200Output:
 
         is_revoked = d.pop("isRevoked")
 
+        def _parse_allowed_routes(data: object) -> list[str] | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                allowed_routes_type_0 = cast(list[str], data)
+
+                return allowed_routes_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None, data)
+
+        allowed_routes = _parse_allowed_routes(d.pop("allowedRoutes"))
+
         reset_api_key_usage_response_200_output = cls(
             id=id,
             name=name,
@@ -233,6 +259,7 @@ class ResetApiKeyUsageResponse200Output:
             weekly_resets_at=weekly_resets_at,
             created_at=created_at,
             is_revoked=is_revoked,
+            allowed_routes=allowed_routes,
         )
 
         reset_api_key_usage_response_200_output.additional_properties = d

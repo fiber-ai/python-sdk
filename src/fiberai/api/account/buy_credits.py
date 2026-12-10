@@ -149,9 +149,8 @@ def sync_detailed(
 ]:
     """Buy credits
 
-     Purchase additional credits for your organization. Saved-card purchases cost $20.00 per 1,000
-    credits on a subscription, or $30.00 per 1,000 credits on a pay-as-you-go plan. A one-time payment
-    authorization charges the pay-as-you-go rate. This endpoint immediately charges real money. Confirm
+     Purchase additional credits for your organization. Purchases cost $20.00 per 1,000 credits, on a
+    subscription or on a pay-as-you-go plan alike. This endpoint immediately charges real money. Confirm
     with a human operator before calling it from an agent.
 
     <span>⚡ <strong>Rate limit:</strong> 2 requests per 1 minute</span>
@@ -200,9 +199,8 @@ def sync(
 ):
     """Buy credits
 
-     Purchase additional credits for your organization. Saved-card purchases cost $20.00 per 1,000
-    credits on a subscription, or $30.00 per 1,000 credits on a pay-as-you-go plan. A one-time payment
-    authorization charges the pay-as-you-go rate. This endpoint immediately charges real money. Confirm
+     Purchase additional credits for your organization. Purchases cost $20.00 per 1,000 credits, on a
+    subscription or on a pay-as-you-go plan alike. This endpoint immediately charges real money. Confirm
     with a human operator before calling it from an agent.
 
     <span>⚡ <strong>Rate limit:</strong> 2 requests per 1 minute</span>
@@ -245,9 +243,8 @@ async def asyncio_detailed(
 ]:
     """Buy credits
 
-     Purchase additional credits for your organization. Saved-card purchases cost $20.00 per 1,000
-    credits on a subscription, or $30.00 per 1,000 credits on a pay-as-you-go plan. A one-time payment
-    authorization charges the pay-as-you-go rate. This endpoint immediately charges real money. Confirm
+     Purchase additional credits for your organization. Purchases cost $20.00 per 1,000 credits, on a
+    subscription or on a pay-as-you-go plan alike. This endpoint immediately charges real money. Confirm
     with a human operator before calling it from an agent.
 
     <span>⚡ <strong>Rate limit:</strong> 2 requests per 1 minute</span>
@@ -294,9 +291,8 @@ async def asyncio(
 ):
     """Buy credits
 
-     Purchase additional credits for your organization. Saved-card purchases cost $20.00 per 1,000
-    credits on a subscription, or $30.00 per 1,000 credits on a pay-as-you-go plan. A one-time payment
-    authorization charges the pay-as-you-go rate. This endpoint immediately charges real money. Confirm
+     Purchase additional credits for your organization. Purchases cost $20.00 per 1,000 credits, on a
+    subscription or on a pay-as-you-go plan alike. This endpoint immediately charges real money. Confirm
     with a human operator before calling it from an agent.
 
     <span>⚡ <strong>Rate limit:</strong> 2 requests per 1 minute</span>

@@ -19,33 +19,26 @@ class LookalikesBulkPollResponse200OutputBucketsItemFindingsItem:
     """
     Attributes:
         name (str): Company name.
-        similarity_score (int): How closely this company resembles the companies you asked about (1-10; higher is more
-            similar).
-        opportunity_score (int): How attractive this company is as a new target for your list (1-10; higher is better).
-        match_confidence (LookalikesBulkPollResponse200OutputBucketsItemFindingsItemMatchConfidence): How strong a match
-            this company is. 'definite' results are the strongest matches; 'stretch' results are worth a human look.
-        rationale (str): Why this company is a match for the companies you asked about.
         domain (None | str | Unset): The company's primary domain.
+        similarity_score (int | Unset): How closely this company resembles the companies you asked about (1-10; higher
+            is more similar).
+        opportunity_score (int | Unset): How attractive this company is as a new target for your list (1-10; higher is
+            better).
+        match_confidence (LookalikesBulkPollResponse200OutputBucketsItemFindingsItemMatchConfidence | Unset): How strong
+            a match this company is. 'definite' results are the strongest matches; 'stretch' results are worth a human look.
+        rationale (str | Unset): Why this company is a match for the companies you asked about.
     """
 
     name: str
-    similarity_score: int
-    opportunity_score: int
-    match_confidence: LookalikesBulkPollResponse200OutputBucketsItemFindingsItemMatchConfidence
-    rationale: str
     domain: None | str | Unset = UNSET
+    similarity_score: int | Unset = UNSET
+    opportunity_score: int | Unset = UNSET
+    match_confidence: LookalikesBulkPollResponse200OutputBucketsItemFindingsItemMatchConfidence | Unset = UNSET
+    rationale: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
-
-        similarity_score = self.similarity_score
-
-        opportunity_score = self.opportunity_score
-
-        match_confidence = self.match_confidence.value
-
-        rationale = self.rationale
 
         domain: None | str | Unset
         if isinstance(self.domain, Unset):
@@ -53,19 +46,33 @@ class LookalikesBulkPollResponse200OutputBucketsItemFindingsItem:
         else:
             domain = self.domain
 
+        similarity_score = self.similarity_score
+
+        opportunity_score = self.opportunity_score
+
+        match_confidence: str | Unset = UNSET
+        if not isinstance(self.match_confidence, Unset):
+            match_confidence = self.match_confidence.value
+
+        rationale = self.rationale
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "name": name,
-                "similarityScore": similarity_score,
-                "opportunityScore": opportunity_score,
-                "matchConfidence": match_confidence,
-                "rationale": rationale,
             }
         )
         if domain is not UNSET:
             field_dict["domain"] = domain
+        if similarity_score is not UNSET:
+            field_dict["similarityScore"] = similarity_score
+        if opportunity_score is not UNSET:
+            field_dict["opportunityScore"] = opportunity_score
+        if match_confidence is not UNSET:
+            field_dict["matchConfidence"] = match_confidence
+        if rationale is not UNSET:
+            field_dict["rationale"] = rationale
 
         return field_dict
 
@@ -73,16 +80,6 @@ class LookalikesBulkPollResponse200OutputBucketsItemFindingsItem:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         name = d.pop("name")
-
-        similarity_score = d.pop("similarityScore")
-
-        opportunity_score = d.pop("opportunityScore")
-
-        match_confidence = LookalikesBulkPollResponse200OutputBucketsItemFindingsItemMatchConfidence(
-            d.pop("matchConfidence")
-        )
-
-        rationale = d.pop("rationale")
 
         def _parse_domain(data: object) -> None | str | Unset:
             if data is None:
@@ -93,13 +90,28 @@ class LookalikesBulkPollResponse200OutputBucketsItemFindingsItem:
 
         domain = _parse_domain(d.pop("domain", UNSET))
 
+        similarity_score = d.pop("similarityScore", UNSET)
+
+        opportunity_score = d.pop("opportunityScore", UNSET)
+
+        _match_confidence = d.pop("matchConfidence", UNSET)
+        match_confidence: LookalikesBulkPollResponse200OutputBucketsItemFindingsItemMatchConfidence | Unset
+        if isinstance(_match_confidence, Unset):
+            match_confidence = UNSET
+        else:
+            match_confidence = LookalikesBulkPollResponse200OutputBucketsItemFindingsItemMatchConfidence(
+                _match_confidence
+            )
+
+        rationale = d.pop("rationale", UNSET)
+
         lookalikes_bulk_poll_response_200_output_buckets_item_findings_item = cls(
             name=name,
+            domain=domain,
             similarity_score=similarity_score,
             opportunity_score=opportunity_score,
             match_confidence=match_confidence,
             rationale=rationale,
-            domain=domain,
         )
 
         lookalikes_bulk_poll_response_200_output_buckets_item_findings_item.additional_properties = d

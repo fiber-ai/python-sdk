@@ -22,7 +22,8 @@ T = TypeVar("T", bound="CreateSavedSearchBodySearchParamsType1CompanySearchParam
 
 @_attrs_define
 class CreateSavedSearchBodySearchParamsType1CompanySearchParamsTagsType0:
-    """
+    """Filter by Fiber-assigned company tags (e.g. raised-from-top-vc, is-government, is-school, venture-backed-startup).
+
     Attributes:
         any_of (list[CreateSavedSearchBodySearchParamsType1CompanySearchParamsTagsType0AnyOfType0Item] | None | Unset):
         all_of (list[CreateSavedSearchBodySearchParamsType1CompanySearchParamsTagsType0AllOfType0Item] | None | Unset):

@@ -157,6 +157,9 @@ def sync_detailed(
     <span>💰 <strong>Cost:</strong> 2 credits per page of results&nbsp;<span title="Pricing shown is
     default pricing. Actual pricing may vary.">ⓘ</span></span>
 
+    <span>⏱ <strong>Recommended timeout:</strong> 1 minute&nbsp;<span title="Recommended timeout: set
+    your HTTP client timeout to at least 1 minute for this endpoint.">ⓘ</span></span>
+
     Args:
         body (TiktokSearchUsersBody):
 
@@ -206,6 +209,9 @@ def sync(
     <span>💰 <strong>Cost:</strong> 2 credits per page of results&nbsp;<span title="Pricing shown is
     default pricing. Actual pricing may vary.">ⓘ</span></span>
 
+    <span>⏱ <strong>Recommended timeout:</strong> 1 minute&nbsp;<span title="Recommended timeout: set
+    your HTTP client timeout to at least 1 minute for this endpoint.">ⓘ</span></span>
+
     Args:
         body (TiktokSearchUsersBody):
 
@@ -248,6 +254,9 @@ async def asyncio_detailed(
 
     <span>💰 <strong>Cost:</strong> 2 credits per page of results&nbsp;<span title="Pricing shown is
     default pricing. Actual pricing may vary.">ⓘ</span></span>
+
+    <span>⏱ <strong>Recommended timeout:</strong> 1 minute&nbsp;<span title="Recommended timeout: set
+    your HTTP client timeout to at least 1 minute for this endpoint.">ⓘ</span></span>
 
     Args:
         body (TiktokSearchUsersBody):
@@ -295,6 +304,9 @@ async def asyncio(
 
     <span>💰 <strong>Cost:</strong> 2 credits per page of results&nbsp;<span title="Pricing shown is
     default pricing. Actual pricing may vary.">ⓘ</span></span>
+
+    <span>⏱ <strong>Recommended timeout:</strong> 1 minute&nbsp;<span title="Recommended timeout: set
+    your HTTP client timeout to at least 1 minute for this endpoint.">ⓘ</span></span>
 
     Args:
         body (TiktokSearchUsersBody):

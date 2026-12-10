@@ -41,6 +41,9 @@ class KitchenSinkCompanyBody:
             Helps disambiguate companies with similar names or domains by boosting matches in the specified location.
         num_companies (int | Unset): Maximum number of company results to return. Sorted by best match. Defaults to 1.
             Default: 1.
+        strict (bool | None | Unset): When true, the request is rejected with a 400 if it contains fields that are not
+            part of this endpoint's schema, at any nesting depth. Use this to catch typos and misplaced fields that would
+            otherwise be ignored.
     """
 
     api_key: str
@@ -55,6 +58,7 @@ class KitchenSinkCompanyBody:
     company_domain: KitchenSinkCompanyBodyCompanyDomainType0 | None | Unset = UNSET
     company_location: KitchenSinkCompanyBodyCompanyLocationType0 | None | Unset = UNSET
     num_companies: int | Unset = 1
+    strict: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -113,6 +117,12 @@ class KitchenSinkCompanyBody:
 
         num_companies = self.num_companies
 
+        strict: bool | None | Unset
+        if isinstance(self.strict, Unset):
+            strict = UNSET
+        else:
+            strict = self.strict
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -130,6 +140,8 @@ class KitchenSinkCompanyBody:
             field_dict["companyLocation"] = company_location
         if num_companies is not UNSET:
             field_dict["numCompanies"] = num_companies
+        if strict is not UNSET:
+            field_dict["strict"] = strict
 
         return field_dict
 
@@ -254,6 +266,15 @@ class KitchenSinkCompanyBody:
 
         num_companies = d.pop("numCompanies", UNSET)
 
+        def _parse_strict(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        strict = _parse_strict(d.pop("strict", UNSET))
+
         kitchen_sink_company_body = cls(
             api_key=api_key,
             company_identifier=company_identifier,
@@ -261,6 +282,7 @@ class KitchenSinkCompanyBody:
             company_domain=company_domain,
             company_location=company_location,
             num_companies=num_companies,
+            strict=strict,
         )
 
         kitchen_sink_company_body.additional_properties = d

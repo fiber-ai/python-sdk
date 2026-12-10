@@ -47,6 +47,9 @@ if TYPE_CHECKING:
     from ..models.people_search_count_body_search_params_fuzzy_name_type_0 import (
         PeopleSearchCountBodySearchParamsFuzzyNameType0,
     )
+    from ..models.people_search_count_body_search_params_headline_type_0 import (
+        PeopleSearchCountBodySearchParamsHeadlineType0,
+    )
     from ..models.people_search_count_body_search_params_industry_type_0 import (
         PeopleSearchCountBodySearchParamsIndustryType0,
     )
@@ -194,6 +197,7 @@ class PeopleSearchCountBodySearchParams:
             PeopleSearchCountBodySearchParamsCompanyMatchModeType1 | Unset):
         years_of_experience (None | PeopleSearchCountBodySearchParamsYearsOfExperienceType0 | Unset):
         job_title_v3 (None | PeopleSearchCountBodySearchParamsJobTitleV3Type0 | Unset):
+        headline (None | PeopleSearchCountBodySearchParamsHeadlineType0 | Unset):
         seniority (None | PeopleSearchCountBodySearchParamsSeniorityType0 | Unset):
         job_categories (None | PeopleSearchCountBodySearchParamsJobCategoriesType0 | Unset):
         experience_industry (None | PeopleSearchCountBodySearchParamsExperienceIndustryType0 | Unset):
@@ -224,19 +228,27 @@ class PeopleSearchCountBodySearchParams:
         get_detailed_work_experience (bool | None | Unset): Whether to include deep details about each work experience
             item, like the company's LinkedIn URL, website, location, etc. That'll be put in the detailedWorkExperience
             array. This slows down the API call, so only enable this if you need it. Default: False.
-        tags (None | PeopleSearchCountBodySearchParamsTagsType0 | Unset):
-        education (None | PeopleSearchCountBodySearchParamsEducationType0 | Unset):
+        tags (None | PeopleSearchCountBodySearchParamsTagsType0 | Unset): Filter by Fiber-assigned person tags (e.g.
+            student, c-suite, phd, second-time-founder).
+        education (None | PeopleSearchCountBodySearchParamsEducationType0 | Unset): Filter by education. Every condition
+            in an entry — school (LinkedIn ID, URL, or domain), degree, keywords (free text over degree, field of study,
+            activities, and notes), school-name keywords, start and finish dates, and student status — must hold on the same
+            education record. `isCurrentlyStudent: false` excludes anyone currently studying anywhere, not just at the
+            entry's school.
         jobs (None | PeopleSearchCountBodySearchParamsJobsType0 | Unset): Filter by work experience. Each entry can name
             a company (LinkedIn org ID, URL, slug, domain, or company name), job titles, job categories (tagged function or
             specialty entries, the same shape as the top-level jobCategories filter), a job function from the older list, a
-            seniority, or any combination, all matched against the same experience, with its own tenure (status). A company
-            name that can't be matched is skipped; if that leaves nothing to match, no one matches. Because each entry has
-            its own status, allOf can combine a current role with a past one, e.g. currently in Sales AND previously in
-            Engineering: allOf [{jobCategories: {anyOf: [{type: 'function', value: 'Sales'}]}, status: 'current'},
-            {jobCategories: {anyOf: [{type: 'function', value: 'Engineering'}]}, status: 'past'}]. Coverage: job categories
-            and seniority are populated on a growing share of the index, and less often on past roles than current ones, so
-            category and seniority entries return fewer people than the population they describe. Entries AND with the top-
-            level jobCategories, jobFunction and seniority filters, which stay scoped by jobStatus. Replaces the deprecated
+            seniority, or any combination, all matched against the same experience, with its own tenure (status). Each entry
+            can also carry startedWithin / endedWithin date windows (absolute or relative, the same window format the top-
+            level date filters use) that apply to that same experience's start or end date — e.g. a current role at a named
+            company that started in the last 24 months; endedWithin requires a status of past or any. A company name that
+            can't be matched is skipped; if that leaves nothing to match, no one matches. Because each entry has its own
+            status, allOf can combine a current role with a past one, e.g. currently in Sales AND previously in Engineering:
+            allOf [{jobCategories: {anyOf: [{type: 'function', value: 'Sales'}]}, status: 'current'}, {jobCategories:
+            {anyOf: [{type: 'function', value: 'Engineering'}]}, status: 'past'}]. Coverage: job categories and seniority
+            are populated on a growing share of the index, and less often on past roles than current ones, so category and
+            seniority entries return fewer people than the population they describe. Entries AND with the top-level
+            jobCategories, jobFunction and seniority filters, which stay scoped by jobStatus. Replaces the deprecated
             pastJobs and currentJobs fields. Prefer jobs alone during migration — sending jobs together with pastJobs or
             currentJobs ANDs them as separate query clauses.
         past_jobs (None | PeopleSearchCountBodySearchParamsPastJobsType0 | Unset): Deprecated. Use jobs with status:
@@ -302,6 +314,7 @@ class PeopleSearchCountBodySearchParams:
     ) = UNSET
     years_of_experience: None | PeopleSearchCountBodySearchParamsYearsOfExperienceType0 | Unset = UNSET
     job_title_v3: None | PeopleSearchCountBodySearchParamsJobTitleV3Type0 | Unset = UNSET
+    headline: None | PeopleSearchCountBodySearchParamsHeadlineType0 | Unset = UNSET
     seniority: None | PeopleSearchCountBodySearchParamsSeniorityType0 | Unset = UNSET
     job_categories: None | PeopleSearchCountBodySearchParamsJobCategoriesType0 | Unset = UNSET
     experience_industry: None | PeopleSearchCountBodySearchParamsExperienceIndustryType0 | Unset = UNSET
@@ -378,6 +391,9 @@ class PeopleSearchCountBodySearchParams:
         )
         from ..models.people_search_count_body_search_params_fuzzy_name_type_0 import (
             PeopleSearchCountBodySearchParamsFuzzyNameType0,  # noqa: PLC0415
+        )
+        from ..models.people_search_count_body_search_params_headline_type_0 import (
+            PeopleSearchCountBodySearchParamsHeadlineType0,  # noqa: PLC0415
         )
         from ..models.people_search_count_body_search_params_industry_type_0 import (
             PeopleSearchCountBodySearchParamsIndustryType0,  # noqa: PLC0415
@@ -708,6 +724,14 @@ class PeopleSearchCountBodySearchParams:
         else:
             job_title_v3 = self.job_title_v3
 
+        headline: dict[str, Any] | None | Unset
+        if isinstance(self.headline, Unset):
+            headline = UNSET
+        elif isinstance(self.headline, PeopleSearchCountBodySearchParamsHeadlineType0):
+            headline = self.headline.to_dict()
+        else:
+            headline = self.headline
+
         seniority: dict[str, Any] | None | Unset
         if isinstance(self.seniority, Unset):
             seniority = UNSET
@@ -989,6 +1013,8 @@ class PeopleSearchCountBodySearchParams:
             field_dict["yearsOfExperience"] = years_of_experience
         if job_title_v3 is not UNSET:
             field_dict["jobTitleV3"] = job_title_v3
+        if headline is not UNSET:
+            field_dict["headline"] = headline
         if seniority is not UNSET:
             field_dict["seniority"] = seniority
         if job_categories is not UNSET:
@@ -1094,6 +1120,9 @@ class PeopleSearchCountBodySearchParams:
         )
         from ..models.people_search_count_body_search_params_fuzzy_name_type_0 import (
             PeopleSearchCountBodySearchParamsFuzzyNameType0,  # noqa: PLC0415
+        )
+        from ..models.people_search_count_body_search_params_headline_type_0 import (
+            PeopleSearchCountBodySearchParamsHeadlineType0,  # noqa: PLC0415
         )
         from ..models.people_search_count_body_search_params_industry_type_0 import (
             PeopleSearchCountBodySearchParamsIndustryType0,  # noqa: PLC0415
@@ -1789,6 +1818,23 @@ class PeopleSearchCountBodySearchParams:
 
         job_title_v3 = _parse_job_title_v3(d.pop("jobTitleV3", UNSET))
 
+        def _parse_headline(data: object) -> None | PeopleSearchCountBodySearchParamsHeadlineType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                headline_type_0 = PeopleSearchCountBodySearchParamsHeadlineType0.from_dict(data)
+
+                return headline_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PeopleSearchCountBodySearchParamsHeadlineType0 | Unset, data)
+
+        headline = _parse_headline(d.pop("headline", UNSET))
+
         def _parse_seniority(data: object) -> None | PeopleSearchCountBodySearchParamsSeniorityType0 | Unset:
             if data is None:
                 return data
@@ -2259,6 +2305,7 @@ class PeopleSearchCountBodySearchParams:
             company_match_mode=company_match_mode,
             years_of_experience=years_of_experience,
             job_title_v3=job_title_v3,
+            headline=headline,
             seniority=seniority,
             job_categories=job_categories,
             experience_industry=experience_industry,

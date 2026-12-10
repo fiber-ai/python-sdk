@@ -17,10 +17,16 @@ class CompanySearchResponse200OutputDataItemStockInfoConsensusType0:
     Attributes:
         ticker (None | str | Unset):
         exchange (None | str | Unset):
+        ipo_date (None | str | Unset):
+        ipo_valuation_usd (float | None | Unset):
+        ipo_money_raised_usd (float | None | Unset):
     """
 
     ticker: None | str | Unset = UNSET
     exchange: None | str | Unset = UNSET
+    ipo_date: None | str | Unset = UNSET
+    ipo_valuation_usd: float | None | Unset = UNSET
+    ipo_money_raised_usd: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,6 +42,24 @@ class CompanySearchResponse200OutputDataItemStockInfoConsensusType0:
         else:
             exchange = self.exchange
 
+        ipo_date: None | str | Unset
+        if isinstance(self.ipo_date, Unset):
+            ipo_date = UNSET
+        else:
+            ipo_date = self.ipo_date
+
+        ipo_valuation_usd: float | None | Unset
+        if isinstance(self.ipo_valuation_usd, Unset):
+            ipo_valuation_usd = UNSET
+        else:
+            ipo_valuation_usd = self.ipo_valuation_usd
+
+        ipo_money_raised_usd: float | None | Unset
+        if isinstance(self.ipo_money_raised_usd, Unset):
+            ipo_money_raised_usd = UNSET
+        else:
+            ipo_money_raised_usd = self.ipo_money_raised_usd
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -43,6 +67,12 @@ class CompanySearchResponse200OutputDataItemStockInfoConsensusType0:
             field_dict["ticker"] = ticker
         if exchange is not UNSET:
             field_dict["exchange"] = exchange
+        if ipo_date is not UNSET:
+            field_dict["ipo_date"] = ipo_date
+        if ipo_valuation_usd is not UNSET:
+            field_dict["ipo_valuation_usd"] = ipo_valuation_usd
+        if ipo_money_raised_usd is not UNSET:
+            field_dict["ipo_money_raised_usd"] = ipo_money_raised_usd
 
         return field_dict
 
@@ -68,9 +98,39 @@ class CompanySearchResponse200OutputDataItemStockInfoConsensusType0:
 
         exchange = _parse_exchange(d.pop("exchange", UNSET))
 
+        def _parse_ipo_date(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        ipo_date = _parse_ipo_date(d.pop("ipo_date", UNSET))
+
+        def _parse_ipo_valuation_usd(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        ipo_valuation_usd = _parse_ipo_valuation_usd(d.pop("ipo_valuation_usd", UNSET))
+
+        def _parse_ipo_money_raised_usd(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        ipo_money_raised_usd = _parse_ipo_money_raised_usd(d.pop("ipo_money_raised_usd", UNSET))
+
         company_search_response_200_output_data_item_stock_info_consensus_type_0 = cls(
             ticker=ticker,
             exchange=exchange,
+            ipo_date=ipo_date,
+            ipo_valuation_usd=ipo_valuation_usd,
+            ipo_money_raised_usd=ipo_money_raised_usd,
         )
 
         company_search_response_200_output_data_item_stock_info_consensus_type_0.additional_properties = d

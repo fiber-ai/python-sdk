@@ -274,6 +274,33 @@ if TYPE_CHECKING:
     from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_business_search import (
         GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalBusinessSearch,
     )
+    from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_person_base import (
+        GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonBase,
+    )
+    from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_person_personal_email import (
+        GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonPersonalEmail,
+    )
+    from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_person_phone import (
+        GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonPhone,
+    )
+    from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_person_social_handle import (
+        GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonSocialHandle,
+    )
+    from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_person_work_email import (
+        GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonWorkEmail,
+    )
+    from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_place_email import (
+        GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceEmail,
+    )
+    from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_place_resolve import (
+        GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceResolve,
+    )
+    from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_place_search import (
+        GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceSearch,
+    )
+    from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_place_social_handle import (
+        GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceSocialHandle,
+    )
     from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_mosaic_row import (
         GetOrgCreditsResponse200OutputItemCreditsPerOperationType0MosaicRow,
     )
@@ -526,6 +553,16 @@ class GetOrgCreditsResponse200OutputItemCreditsPerOperationType0:
             (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalBusinessResearchAgent):
         github_lookup_agent (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0GithubLookupAgent):
         local_business_search (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalBusinessSearch):
+        local_place_search (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceSearch):
+        local_place_resolve (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceResolve):
+        local_person_base (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonBase):
+        local_person_work_email (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonWorkEmail):
+        local_person_personal_email
+            (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonPersonalEmail):
+        local_person_phone (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonPhone):
+        local_person_social_handle (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonSocialHandle):
+        local_place_email (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceEmail):
+        local_place_social_handle (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceSocialHandle):
         get_li_profile_from_github_username
             (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0GetLiProfileFromGithubUsername):
         get_email_from_github_username
@@ -700,6 +737,15 @@ class GetOrgCreditsResponse200OutputItemCreditsPerOperationType0:
     local_business_research_agent: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalBusinessResearchAgent
     github_lookup_agent: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0GithubLookupAgent
     local_business_search: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalBusinessSearch
+    local_place_search: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceSearch
+    local_place_resolve: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceResolve
+    local_person_base: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonBase
+    local_person_work_email: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonWorkEmail
+    local_person_personal_email: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonPersonalEmail
+    local_person_phone: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonPhone
+    local_person_social_handle: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonSocialHandle
+    local_place_email: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceEmail
+    local_place_social_handle: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceSocialHandle
     get_li_profile_from_github_username: (
         GetOrgCreditsResponse200OutputItemCreditsPerOperationType0GetLiProfileFromGithubUsername
     )
@@ -823,6 +869,33 @@ class GetOrgCreditsResponse200OutputItemCreditsPerOperationType0:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_multi_source_person_search import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0MultiSourcePersonSearch,
+        )  # noqa: PLC0415
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_personal_email_reveal import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0PersonalEmailReveal,
+        )  # noqa: PLC0415
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_phone_reveal import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0PhoneReveal,
+        )  # noqa: PLC0415
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_place_page import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0PlacePage,
+        )  # noqa: PLC0415
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_place_reviews import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0PlaceReviews,
+        )  # noqa: PLC0415
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_place_search import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0PlaceSearch,
+        )  # noqa: PLC0415
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_premium_all_email_reveal import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0PremiumAllEmailReveal,
+        )  # noqa: PLC0415
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_premium_combined_reveal import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0PremiumCombinedReveal,
+        )  # noqa: PLC0415
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_premium_personal_email_reveal import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0PremiumPersonalEmailReveal,
+        )  # noqa: PLC0415
         from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_premium_phone_reveal import (
             GetOrgCreditsResponse200OutputItemCreditsPerOperationType0PremiumPhoneReveal,
         )  # noqa: PLC0415
@@ -1072,6 +1145,24 @@ class GetOrgCreditsResponse200OutputItemCreditsPerOperationType0:
         github_lookup_agent = self.github_lookup_agent.to_dict()
 
         local_business_search = self.local_business_search.to_dict()
+
+        local_place_search = self.local_place_search.to_dict()
+
+        local_place_resolve = self.local_place_resolve.to_dict()
+
+        local_person_base = self.local_person_base.to_dict()
+
+        local_person_work_email = self.local_person_work_email.to_dict()
+
+        local_person_personal_email = self.local_person_personal_email.to_dict()
+
+        local_person_phone = self.local_person_phone.to_dict()
+
+        local_person_social_handle = self.local_person_social_handle.to_dict()
+
+        local_place_email = self.local_place_email.to_dict()
+
+        local_place_social_handle = self.local_place_social_handle.to_dict()
 
         get_li_profile_from_github_username = self.get_li_profile_from_github_username.to_dict()
 
@@ -1338,6 +1429,15 @@ class GetOrgCreditsResponse200OutputItemCreditsPerOperationType0:
                 "localBusinessResearchAgent": local_business_research_agent,
                 "githubLookupAgent": github_lookup_agent,
                 "localBusinessSearch": local_business_search,
+                "localPlaceSearch": local_place_search,
+                "localPlaceResolve": local_place_resolve,
+                "localPersonBase": local_person_base,
+                "localPersonWorkEmail": local_person_work_email,
+                "localPersonPersonalEmail": local_person_personal_email,
+                "localPersonPhone": local_person_phone,
+                "localPersonSocialHandle": local_person_social_handle,
+                "localPlaceEmail": local_place_email,
+                "localPlaceSocialHandle": local_place_social_handle,
                 "getLiProfileFromGithubUsername": get_li_profile_from_github_username,
                 "getEmailFromGithubUsername": get_email_from_github_username,
                 "socialMediaFinderAgent": social_media_finder_agent,
@@ -1719,6 +1819,33 @@ class GetOrgCreditsResponse200OutputItemCreditsPerOperationType0:
         )
         from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_business_search import (
             GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalBusinessSearch,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_person_base import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonBase,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_person_personal_email import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonPersonalEmail,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_person_phone import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonPhone,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_person_social_handle import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonSocialHandle,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_person_work_email import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonWorkEmail,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_place_email import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceEmail,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_place_resolve import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceResolve,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_place_search import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceSearch,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_local_place_social_handle import (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceSocialHandle,  # noqa: PLC0415
         )
         from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0_mosaic_row import (
             GetOrgCreditsResponse200OutputItemCreditsPerOperationType0MosaicRow,  # noqa: PLC0415
@@ -2128,6 +2255,50 @@ class GetOrgCreditsResponse200OutputItemCreditsPerOperationType0:
 
         local_business_search = GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalBusinessSearch.from_dict(
             d.pop("localBusinessSearch")
+        )
+
+        local_place_search = GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceSearch.from_dict(
+            d.pop("localPlaceSearch")
+        )
+
+        local_place_resolve = GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceResolve.from_dict(
+            d.pop("localPlaceResolve")
+        )
+
+        local_person_base = GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonBase.from_dict(
+            d.pop("localPersonBase")
+        )
+
+        local_person_work_email = (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonWorkEmail.from_dict(
+                d.pop("localPersonWorkEmail")
+            )
+        )
+
+        local_person_personal_email = (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonPersonalEmail.from_dict(
+                d.pop("localPersonPersonalEmail")
+            )
+        )
+
+        local_person_phone = GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonPhone.from_dict(
+            d.pop("localPersonPhone")
+        )
+
+        local_person_social_handle = (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPersonSocialHandle.from_dict(
+                d.pop("localPersonSocialHandle")
+            )
+        )
+
+        local_place_email = GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceEmail.from_dict(
+            d.pop("localPlaceEmail")
+        )
+
+        local_place_social_handle = (
+            GetOrgCreditsResponse200OutputItemCreditsPerOperationType0LocalPlaceSocialHandle.from_dict(
+                d.pop("localPlaceSocialHandle")
+            )
         )
 
         get_li_profile_from_github_username = (
@@ -2700,6 +2871,15 @@ class GetOrgCreditsResponse200OutputItemCreditsPerOperationType0:
             local_business_research_agent=local_business_research_agent,
             github_lookup_agent=github_lookup_agent,
             local_business_search=local_business_search,
+            local_place_search=local_place_search,
+            local_place_resolve=local_place_resolve,
+            local_person_base=local_person_base,
+            local_person_work_email=local_person_work_email,
+            local_person_personal_email=local_person_personal_email,
+            local_person_phone=local_person_phone,
+            local_person_social_handle=local_person_social_handle,
+            local_place_email=local_place_email,
+            local_place_social_handle=local_place_social_handle,
             get_li_profile_from_github_username=get_li_profile_from_github_username,
             get_email_from_github_username=get_email_from_github_username,
             social_media_finder_agent=social_media_finder_agent,

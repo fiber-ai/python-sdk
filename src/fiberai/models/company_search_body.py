@@ -30,6 +30,9 @@ class CompanySearchBody:
             response and charges one additional count credit. The count does not account for exclusion lists.
         include_matches (bool | None | Unset): When true, each company also carries a `matches` block with a capped
             sample of the people and job postings behind its filters, plus the total count.
+        strict (bool | None | Unset): When true, the request is rejected with a 400 if it contains fields that are not
+            part of this endpoint's schema, at any nesting depth. Use this to catch typos and misplaced fields that would
+            otherwise be ignored.
     """
 
     api_key: str
@@ -39,6 +42,7 @@ class CompanySearchBody:
     company_exclusion_list_i_ds: list[str] | Unset = UNSET
     include_count: bool | None | Unset = UNSET
     include_matches: bool | None | Unset = UNSET
+    strict: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -70,6 +74,12 @@ class CompanySearchBody:
         else:
             include_matches = self.include_matches
 
+        strict: bool | None | Unset
+        if isinstance(self.strict, Unset):
+            strict = UNSET
+        else:
+            strict = self.strict
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -88,6 +98,8 @@ class CompanySearchBody:
             field_dict["includeCount"] = include_count
         if include_matches is not UNSET:
             field_dict["includeMatches"] = include_matches
+        if strict is not UNSET:
+            field_dict["strict"] = strict
 
         return field_dict
 
@@ -131,6 +143,15 @@ class CompanySearchBody:
 
         include_matches = _parse_include_matches(d.pop("includeMatches", UNSET))
 
+        def _parse_strict(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        strict = _parse_strict(d.pop("strict", UNSET))
+
         company_search_body = cls(
             api_key=api_key,
             search_params=search_params,
@@ -139,6 +160,7 @@ class CompanySearchBody:
             company_exclusion_list_i_ds=company_exclusion_list_i_ds,
             include_count=include_count,
             include_matches=include_matches,
+            strict=strict,
         )
 
         company_search_body.additional_properties = d

@@ -6,6 +6,15 @@ from typing import Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.paginated_combined_search_body_profile_config_type_0_search_params_job_title_v3_type_0_all_of_type_0_item_type_1_match_on_type_1 import (
+    PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType1,
+)
+from ..models.paginated_combined_search_body_profile_config_type_0_search_params_job_title_v3_type_0_all_of_type_0_item_type_1_match_on_type_2_type_1 import (
+    PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType2Type1,
+)
+from ..models.paginated_combined_search_body_profile_config_type_0_search_params_job_title_v3_type_0_all_of_type_0_item_type_1_match_on_type_3_type_1 import (
+    PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType3Type1,
+)
 from ..models.paginated_combined_search_body_profile_config_type_0_search_params_job_title_v3_type_0_all_of_type_0_item_type_1_seniority_item import (
     PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1SeniorityItem,
 )
@@ -25,6 +34,11 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0Al
         seniority (list[PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1Senio
             rityItem]):
         keywords (list[str] | None | Unset):
+        match_on (None |
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType1 |
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType2Type1 |
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType3Type1 |
+            Unset):
     """
 
     type_: PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1Type
@@ -32,6 +46,13 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0Al
         PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1SeniorityItem
     ]
     keywords: list[str] | None | Unset = UNSET
+    match_on: (
+        None
+        | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType1
+        | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType2Type1
+        | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType3Type1
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,6 +72,27 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0Al
         else:
             keywords = self.keywords
 
+        match_on: None | str | Unset
+        if isinstance(self.match_on, Unset):
+            match_on = UNSET
+        elif isinstance(
+            self.match_on,
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType1,
+        ):
+            match_on = self.match_on.value
+        elif isinstance(
+            self.match_on,
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType2Type1,
+        ):
+            match_on = self.match_on.value
+        elif isinstance(
+            self.match_on,
+            PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType3Type1,
+        ):
+            match_on = self.match_on.value
+        else:
+            match_on = self.match_on
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -61,6 +103,8 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0Al
         )
         if keywords is not UNSET:
             field_dict["keywords"] = keywords
+        if match_on is not UNSET:
+            field_dict["matchOn"] = match_on
 
         return field_dict
 
@@ -97,10 +141,65 @@ class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0Al
 
         keywords = _parse_keywords(d.pop("keywords", UNSET))
 
+        def _parse_match_on(
+            data: object,
+        ) -> (
+            None
+            | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType1
+            | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType2Type1
+            | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType3Type1
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_on_type_1 = PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType1(
+                    data
+                )
+
+                return match_on_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_on_type_2_type_1 = PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType2Type1(
+                    data
+                )
+
+                return match_on_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_on_type_3_type_1 = PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType3Type1(
+                    data
+                )
+
+                return match_on_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType1
+                | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType2Type1
+                | PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType3Type1
+                | Unset,
+                data,
+            )
+
+        match_on = _parse_match_on(d.pop("matchOn", UNSET))
+
         paginated_combined_search_body_profile_config_type_0_search_params_job_title_v3_type_0_all_of_type_0_item_type_1 = cls(
             type_=type_,
             seniority=seniority,
             keywords=keywords,
+            match_on=match_on,
         )
 
         paginated_combined_search_body_profile_config_type_0_search_params_job_title_v3_type_0_all_of_type_0_item_type_1.additional_properties = d

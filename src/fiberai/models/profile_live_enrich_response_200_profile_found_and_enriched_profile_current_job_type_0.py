@@ -42,6 +42,15 @@ from ..models.profile_live_enrich_response_200_profile_found_and_enriched_profil
 from ..models.profile_live_enrich_response_200_profile_found_and_enriched_profile_current_job_type_0_job_specialty_type_3_type_1 import (
     ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0JobSpecialtyType3Type1,
 )
+from ..models.profile_live_enrich_response_200_profile_found_and_enriched_profile_current_job_type_0_modality_type_1 import (
+    ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType1,
+)
+from ..models.profile_live_enrich_response_200_profile_found_and_enriched_profile_current_job_type_0_modality_type_2_type_1 import (
+    ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType2Type1,
+)
+from ..models.profile_live_enrich_response_200_profile_found_and_enriched_profile_current_job_type_0_modality_type_3_type_1 import (
+    ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType3Type1,
+)
 from ..models.profile_live_enrich_response_200_profile_found_and_enriched_profile_current_job_type_0_seniority_type_1 import (
     ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0SeniorityType1,
 )
@@ -110,6 +119,12 @@ class ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0:
         company_linkedin_ids (list[str] | None | Unset):
         industry (None | str | Unset):
         cleaned_title (None | str | Unset):
+        company_logo_url (None | str | Unset):
+        company_linkedin_url (None | str | Unset):
+        company_linkedin_slug (None | str | Unset):
+        modality (None | ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType1 |
+            ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType2Type1 |
+            ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType3Type1 | Unset):
     """
 
     linkedin_company_id: None | str | Unset = UNSET
@@ -176,6 +191,16 @@ class ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0:
     company_linkedin_ids: list[str] | None | Unset = UNSET
     industry: None | str | Unset = UNSET
     cleaned_title: None | str | Unset = UNSET
+    company_logo_url: None | str | Unset = UNSET
+    company_linkedin_url: None | str | Unset = UNSET
+    company_linkedin_slug: None | str | Unset = UNSET
+    modality: (
+        None
+        | ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType1
+        | ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType2Type1
+        | ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType3Type1
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -404,6 +429,42 @@ class ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0:
         else:
             cleaned_title = self.cleaned_title
 
+        company_logo_url: None | str | Unset
+        if isinstance(self.company_logo_url, Unset):
+            company_logo_url = UNSET
+        else:
+            company_logo_url = self.company_logo_url
+
+        company_linkedin_url: None | str | Unset
+        if isinstance(self.company_linkedin_url, Unset):
+            company_linkedin_url = UNSET
+        else:
+            company_linkedin_url = self.company_linkedin_url
+
+        company_linkedin_slug: None | str | Unset
+        if isinstance(self.company_linkedin_slug, Unset):
+            company_linkedin_slug = UNSET
+        else:
+            company_linkedin_slug = self.company_linkedin_slug
+
+        modality: None | str | Unset
+        if isinstance(self.modality, Unset):
+            modality = UNSET
+        elif isinstance(
+            self.modality, ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType1
+        ):
+            modality = self.modality.value
+        elif isinstance(
+            self.modality, ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType2Type1
+        ):
+            modality = self.modality.value
+        elif isinstance(
+            self.modality, ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType3Type1
+        ):
+            modality = self.modality.value
+        else:
+            modality = self.modality
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -451,6 +512,14 @@ class ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0:
             field_dict["industry"] = industry
         if cleaned_title is not UNSET:
             field_dict["cleaned_title"] = cleaned_title
+        if company_logo_url is not UNSET:
+            field_dict["company_logo_url"] = company_logo_url
+        if company_linkedin_url is not UNSET:
+            field_dict["company_linkedin_url"] = company_linkedin_url
+        if company_linkedin_slug is not UNSET:
+            field_dict["company_linkedin_slug"] = company_linkedin_slug
+        if modality is not UNSET:
+            field_dict["modality"] = modality
 
         return field_dict
 
@@ -987,6 +1056,87 @@ class ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0:
 
         cleaned_title = _parse_cleaned_title(d.pop("cleaned_title", UNSET))
 
+        def _parse_company_logo_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        company_logo_url = _parse_company_logo_url(d.pop("company_logo_url", UNSET))
+
+        def _parse_company_linkedin_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        company_linkedin_url = _parse_company_linkedin_url(d.pop("company_linkedin_url", UNSET))
+
+        def _parse_company_linkedin_slug(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        company_linkedin_slug = _parse_company_linkedin_slug(d.pop("company_linkedin_slug", UNSET))
+
+        def _parse_modality(
+            data: object,
+        ) -> (
+            None
+            | ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType1
+            | ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType2Type1
+            | ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType3Type1
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                modality_type_1 = (
+                    ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType1(data)
+                )
+
+                return modality_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                modality_type_2_type_1 = (
+                    ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType2Type1(data)
+                )
+
+                return modality_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                modality_type_3_type_1 = (
+                    ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType3Type1(data)
+                )
+
+                return modality_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType1
+                | ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType2Type1
+                | ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0ModalityType3Type1
+                | Unset,
+                data,
+            )
+
+        modality = _parse_modality(d.pop("modality", UNSET))
+
         profile_live_enrich_response_200_profile_found_and_enriched_profile_current_job_type_0 = cls(
             linkedin_company_id=linkedin_company_id,
             is_current=is_current,
@@ -1010,6 +1160,10 @@ class ProfileLiveEnrichResponse200ProfileFoundAndEnrichedProfileCurrentJobType0:
             company_linkedin_ids=company_linkedin_ids,
             industry=industry,
             cleaned_title=cleaned_title,
+            company_logo_url=company_logo_url,
+            company_linkedin_url=company_linkedin_url,
+            company_linkedin_slug=company_linkedin_slug,
+            modality=modality,
         )
 
         profile_live_enrich_response_200_profile_found_and_enriched_profile_current_job_type_0.additional_properties = d

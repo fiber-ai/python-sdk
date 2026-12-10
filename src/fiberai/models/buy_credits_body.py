@@ -17,7 +17,7 @@ class BuyCreditsBody:
     Attributes:
         api_key (str): Your Fiber API key
         credits_to_buy (int): Number of credits to purchase. One-time payment authorizations require at least 100
-            credits. Saved-card purchases require at least 1,000 credits.
+            credits. Saved-card purchases require at least 200 credits.
         subscription_id (None | str | Unset): The subscription to add credits to. Required when the organization has
             more than one subscription, or when charging a saved payment method. Must be omitted when paying with a one-time
             payment authorization; sending both is rejected.

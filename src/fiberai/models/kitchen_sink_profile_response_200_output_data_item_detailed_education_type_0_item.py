@@ -45,6 +45,8 @@ class KitchenSinkProfileResponse200OutputDataItemDetailedEducationType0Item:
         end_date (None | str | Unset):
         activities (None | str | Unset):
         notes (None | str | Unset):
+        school_logo_url (None | str | Unset):
+        school_linkedin_url (None | str | Unset):
     """
 
     school_details: (
@@ -67,6 +69,8 @@ class KitchenSinkProfileResponse200OutputDataItemDetailedEducationType0Item:
     end_date: None | str | Unset = UNSET
     activities: None | str | Unset = UNSET
     notes: None | str | Unset = UNSET
+    school_logo_url: None | str | Unset = UNSET
+    school_linkedin_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -164,6 +168,18 @@ class KitchenSinkProfileResponse200OutputDataItemDetailedEducationType0Item:
         else:
             notes = self.notes
 
+        school_logo_url: None | str | Unset
+        if isinstance(self.school_logo_url, Unset):
+            school_logo_url = UNSET
+        else:
+            school_logo_url = self.school_logo_url
+
+        school_linkedin_url: None | str | Unset
+        if isinstance(self.school_linkedin_url, Unset):
+            school_linkedin_url = UNSET
+        else:
+            school_linkedin_url = self.school_linkedin_url
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -191,6 +207,10 @@ class KitchenSinkProfileResponse200OutputDataItemDetailedEducationType0Item:
             field_dict["activities"] = activities
         if notes is not UNSET:
             field_dict["notes"] = notes
+        if school_logo_url is not UNSET:
+            field_dict["school_logo_url"] = school_logo_url
+        if school_linkedin_url is not UNSET:
+            field_dict["school_linkedin_url"] = school_linkedin_url
 
         return field_dict
 
@@ -372,6 +392,24 @@ class KitchenSinkProfileResponse200OutputDataItemDetailedEducationType0Item:
 
         notes = _parse_notes(d.pop("notes", UNSET))
 
+        def _parse_school_logo_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        school_logo_url = _parse_school_logo_url(d.pop("school_logo_url", UNSET))
+
+        def _parse_school_linkedin_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        school_linkedin_url = _parse_school_linkedin_url(d.pop("school_linkedin_url", UNSET))
+
         kitchen_sink_profile_response_200_output_data_item_detailed_education_type_0_item = cls(
             school_details=school_details,
             school_id=school_id,
@@ -385,6 +423,8 @@ class KitchenSinkProfileResponse200OutputDataItemDetailedEducationType0Item:
             end_date=end_date,
             activities=activities,
             notes=notes,
+            school_logo_url=school_logo_url,
+            school_linkedin_url=school_linkedin_url,
         )
 
         kitchen_sink_profile_response_200_output_data_item_detailed_education_type_0_item.additional_properties = d

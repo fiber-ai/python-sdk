@@ -24,7 +24,9 @@ class LookalikesBulkPollResponse200OutputBucketsItem:
         name (str): Short name of this company grouping.
         member_company_names (list[str]): Names of your input companies that define this grouping.
         findings (list[LookalikesBulkPollResponse200OutputBucketsItemFindingsItem]): Lookalike companies for this
-            grouping, best first.
+            grouping, best first. The best matches come first, with scores and a reason; the companies after them are ranked
+            by similarity and have no scores. The order is an overall ranking across these companies, while each company's
+            scores rate it on its own, so a company can rank above one with a higher score.
         description (None | str | Unset): What the companies in this grouping have in common. Omitted when the
             grouping's name says it all.
     """

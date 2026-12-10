@@ -87,7 +87,8 @@ class JobPostingSearchResponse200OutputDataItem:
         job_url (None | str | Unset): LinkedIn job URL
         applicant_range (JobPostingSearchResponse200OutputDataItemApplicantRangeType0 | None | Unset): Applicant count
             range
-        description (None | str | Unset): Job description text
+        description (None | str | Unset): Job description in markdown (headings, lists, emphasis, links). Postings
+            written before this format landed are flat text with the line breaks removed.
         seniority_level (None | str | Unset): Seniority level (e.g., 'Entry level', 'Senior level')
         employment_type (None | str | Unset): Employment type (e.g., 'Full-time', 'Part-time')
         job_function (list[JobPostingSearchResponse200OutputDataItemJobFunctionType0Item] | None | Unset): Job function

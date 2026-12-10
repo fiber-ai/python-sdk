@@ -161,6 +161,8 @@ def sync_detailed(
      Given an email address, find the person's LinkedIn profile.
     Lite version optimized for high-volume usage at lower cost. Skips expensive yield increasing
     operations.
+    Works best for work email addresses. For personal email addresses (such as Gmail or Outlook), the
+    standard reverse email lookup (/v1/email-to-person/single) finds a match far more often.
 
     <span>⚡ <strong>Rate limit:</strong> 3000 requests per 1 minute</span>
 
@@ -215,6 +217,8 @@ def sync(
      Given an email address, find the person's LinkedIn profile.
     Lite version optimized for high-volume usage at lower cost. Skips expensive yield increasing
     operations.
+    Works best for work email addresses. For personal email addresses (such as Gmail or Outlook), the
+    standard reverse email lookup (/v1/email-to-person/single) finds a match far more often.
 
     <span>⚡ <strong>Rate limit:</strong> 3000 requests per 1 minute</span>
 
@@ -263,6 +267,8 @@ async def asyncio_detailed(
      Given an email address, find the person's LinkedIn profile.
     Lite version optimized for high-volume usage at lower cost. Skips expensive yield increasing
     operations.
+    Works best for work email addresses. For personal email addresses (such as Gmail or Outlook), the
+    standard reverse email lookup (/v1/email-to-person/single) finds a match far more often.
 
     <span>⚡ <strong>Rate limit:</strong> 3000 requests per 1 minute</span>
 
@@ -315,6 +321,8 @@ async def asyncio(
      Given an email address, find the person's LinkedIn profile.
     Lite version optimized for high-volume usage at lower cost. Skips expensive yield increasing
     operations.
+    Works best for work email addresses. For personal email addresses (such as Gmail or Outlook), the
+    standard reverse email lookup (/v1/email-to-person/single) finds a match far more often.
 
     <span>⚡ <strong>Rate limit:</strong> 3000 requests per 1 minute</span>
 

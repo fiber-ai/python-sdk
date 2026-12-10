@@ -23,11 +23,15 @@ class CompanyCountBody:
         search_params (CompanyCountBodySearchParams): Search parameters for company search API.
         company_exclusion_list_i_ds (list[str] | Unset): The IDs of company exclusion lists to filter out matching
             companies.
+        strict (bool | None | Unset): When true, the request is rejected with a 400 if it contains fields that are not
+            part of this endpoint's schema, at any nesting depth. Use this to catch typos and misplaced fields that would
+            otherwise be ignored.
     """
 
     api_key: str
     search_params: CompanyCountBodySearchParams
     company_exclusion_list_i_ds: list[str] | Unset = UNSET
+    strict: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,6 +43,12 @@ class CompanyCountBody:
         if not isinstance(self.company_exclusion_list_i_ds, Unset):
             company_exclusion_list_i_ds = self.company_exclusion_list_i_ds
 
+        strict: bool | None | Unset
+        if isinstance(self.strict, Unset):
+            strict = UNSET
+        else:
+            strict = self.strict
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -49,6 +59,8 @@ class CompanyCountBody:
         )
         if company_exclusion_list_i_ds is not UNSET:
             field_dict["companyExclusionListIDs"] = company_exclusion_list_i_ds
+        if strict is not UNSET:
+            field_dict["strict"] = strict
 
         return field_dict
 
@@ -63,10 +75,20 @@ class CompanyCountBody:
 
         company_exclusion_list_i_ds = cast(list[str], d.pop("companyExclusionListIDs", UNSET))
 
+        def _parse_strict(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        strict = _parse_strict(d.pop("strict", UNSET))
+
         company_count_body = cls(
             api_key=api_key,
             search_params=search_params,
             company_exclusion_list_i_ds=company_exclusion_list_i_ds,
+            strict=strict,
         )
 
         company_count_body.additional_properties = d

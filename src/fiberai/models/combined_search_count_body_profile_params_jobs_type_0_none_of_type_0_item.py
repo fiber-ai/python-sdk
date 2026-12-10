@@ -27,6 +27,12 @@ if TYPE_CHECKING:
     from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_company_type_4 import (
         CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemCompanyType4,
     )
+    from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_ended_within_type_0 import (
+        CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType0,
+    )
+    from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_ended_within_type_1 import (
+        CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType1,
+    )
     from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_job_categories_type_0 import (
         CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemJobCategoriesType0,
     )
@@ -38,6 +44,12 @@ if TYPE_CHECKING:
     )
     from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_seniority_type_0 import (
         CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemSeniorityType0,
+    )
+    from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_started_within_type_0 import (
+        CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType0,
+    )
+    from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_started_within_type_1 import (
+        CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType1,
     )
 
 
@@ -59,6 +71,10 @@ class CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0Item:
         job_function (CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemJobFunctionType0 | None | Unset):
         job_categories (CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemJobCategoriesType0 | None | Unset):
         seniority (CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemSeniorityType0 | None | Unset):
+        started_within (CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType0 |
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType1 | None | Unset):
+        ended_within (CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType0 |
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType1 | None | Unset):
     """
 
     status: CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStatus
@@ -77,6 +93,18 @@ class CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0Item:
         UNSET
     )
     seniority: CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemSeniorityType0 | None | Unset = UNSET
+    started_within: (
+        CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType0
+        | CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType1
+        | None
+        | Unset
+    ) = UNSET
+    ended_within: (
+        CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType0
+        | CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType1
+        | None
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -95,6 +123,12 @@ class CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0Item:
         from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_company_type_4 import (
             CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemCompanyType4,  # noqa: PLC0415
         )
+        from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_ended_within_type_0 import (
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType0,  # noqa: PLC0415
+        )
+        from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_ended_within_type_1 import (
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType1,  # noqa: PLC0415
+        )
         from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_job_categories_type_0 import (
             CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemJobCategoriesType0,  # noqa: PLC0415
         )
@@ -106,6 +140,12 @@ class CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0Item:
         )
         from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_seniority_type_0 import (
             CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemSeniorityType0,  # noqa: PLC0415
+        )
+        from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_started_within_type_0 import (
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType0,  # noqa: PLC0415
+        )
+        from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_started_within_type_1 import (
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType1,  # noqa: PLC0415
         )
 
         status = self.status.value
@@ -162,6 +202,34 @@ class CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0Item:
         else:
             seniority = self.seniority
 
+        started_within: dict[str, Any] | None | Unset
+        if isinstance(self.started_within, Unset):
+            started_within = UNSET
+        elif isinstance(
+            self.started_within, CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType0
+        ):
+            started_within = self.started_within.to_dict()
+        elif isinstance(
+            self.started_within, CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType1
+        ):
+            started_within = self.started_within.to_dict()
+        else:
+            started_within = self.started_within
+
+        ended_within: dict[str, Any] | None | Unset
+        if isinstance(self.ended_within, Unset):
+            ended_within = UNSET
+        elif isinstance(
+            self.ended_within, CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType0
+        ):
+            ended_within = self.ended_within.to_dict()
+        elif isinstance(
+            self.ended_within, CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType1
+        ):
+            ended_within = self.ended_within.to_dict()
+        else:
+            ended_within = self.ended_within
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -179,6 +247,10 @@ class CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0Item:
             field_dict["jobCategories"] = job_categories
         if seniority is not UNSET:
             field_dict["seniority"] = seniority
+        if started_within is not UNSET:
+            field_dict["startedWithin"] = started_within
+        if ended_within is not UNSET:
+            field_dict["endedWithin"] = ended_within
 
         return field_dict
 
@@ -199,6 +271,12 @@ class CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0Item:
         from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_company_type_4 import (
             CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemCompanyType4,  # noqa: PLC0415
         )
+        from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_ended_within_type_0 import (
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType0,  # noqa: PLC0415
+        )
+        from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_ended_within_type_1 import (
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType1,  # noqa: PLC0415
+        )
         from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_job_categories_type_0 import (
             CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemJobCategoriesType0,  # noqa: PLC0415
         )
@@ -210,6 +288,12 @@ class CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0Item:
         )
         from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_seniority_type_0 import (
             CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemSeniorityType0,  # noqa: PLC0415
+        )
+        from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_started_within_type_0 import (
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType0,  # noqa: PLC0415
+        )
+        from ..models.combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item_started_within_type_1 import (
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType1,  # noqa: PLC0415
         )
 
         d = dict(src_dict)
@@ -381,6 +465,90 @@ class CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0Item:
 
         seniority = _parse_seniority(d.pop("seniority", UNSET))
 
+        def _parse_started_within(
+            data: object,
+        ) -> (
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType0
+            | CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType1
+            | None
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                started_within_type_0 = (
+                    CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType0.from_dict(data)
+                )
+
+                return started_within_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                started_within_type_1 = (
+                    CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType1.from_dict(data)
+                )
+
+                return started_within_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType0
+                | CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemStartedWithinType1
+                | None
+                | Unset,
+                data,
+            )
+
+        started_within = _parse_started_within(d.pop("startedWithin", UNSET))
+
+        def _parse_ended_within(
+            data: object,
+        ) -> (
+            CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType0
+            | CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType1
+            | None
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                ended_within_type_0 = (
+                    CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType0.from_dict(data)
+                )
+
+                return ended_within_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                ended_within_type_1 = (
+                    CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType1.from_dict(data)
+                )
+
+                return ended_within_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType0
+                | CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0ItemEndedWithinType1
+                | None
+                | Unset,
+                data,
+            )
+
+        ended_within = _parse_ended_within(d.pop("endedWithin", UNSET))
+
         combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item = cls(
             status=status,
             company=company,
@@ -388,6 +556,8 @@ class CombinedSearchCountBodyProfileParamsJobsType0NoneOfType0Item:
             job_function=job_function,
             job_categories=job_categories,
             seniority=seniority,
+            started_within=started_within,
+            ended_within=ended_within,
         )
 
         combined_search_count_body_profile_params_jobs_type_0_none_of_type_0_item.additional_properties = d

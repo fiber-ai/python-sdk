@@ -44,6 +44,9 @@ class KitchenSinkBulkProfileBody:
             company_details (domains, preferred_name, linkedin_primary_slug, li_org_id, employee_count_consensus,
             revenue_estimate) for each work experience. Use this to get company domains, size, and revenue for a person.
             Default: False.
+        strict (bool | None | Unset): When true, the request is rejected with a 400 if it contains fields that are not
+            part of this endpoint's schema, at any nesting depth. Use this to catch typos and misplaced fields that would
+            otherwise be ignored.
     """
 
     api_key: str
@@ -60,6 +63,7 @@ class KitchenSinkBulkProfileBody:
     ) = KitchenSinkBulkProfileBodyThoroughnessType1.LOW
     get_detailed_education: bool | None | Unset = False
     get_detailed_work_experience: bool | None | Unset = False
+    strict: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -112,6 +116,12 @@ class KitchenSinkBulkProfileBody:
         else:
             get_detailed_work_experience = self.get_detailed_work_experience
 
+        strict: bool | None | Unset
+        if isinstance(self.strict, Unset):
+            strict = UNSET
+        else:
+            strict = self.strict
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -132,6 +142,8 @@ class KitchenSinkBulkProfileBody:
             field_dict["getDetailedEducation"] = get_detailed_education
         if get_detailed_work_experience is not UNSET:
             field_dict["getDetailedWorkExperience"] = get_detailed_work_experience
+        if strict is not UNSET:
+            field_dict["strict"] = strict
 
         return field_dict
 
@@ -242,6 +254,15 @@ class KitchenSinkBulkProfileBody:
 
         get_detailed_work_experience = _parse_get_detailed_work_experience(d.pop("getDetailedWorkExperience", UNSET))
 
+        def _parse_strict(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        strict = _parse_strict(d.pop("strict", UNSET))
+
         kitchen_sink_bulk_profile_body = cls(
             api_key=api_key,
             profiles=profiles,
@@ -251,6 +272,7 @@ class KitchenSinkBulkProfileBody:
             thoroughness=thoroughness,
             get_detailed_education=get_detailed_education,
             get_detailed_work_experience=get_detailed_work_experience,
+            strict=strict,
         )
 
         kitchen_sink_bulk_profile_body.additional_properties = d

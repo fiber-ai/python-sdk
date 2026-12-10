@@ -12,6 +12,9 @@ if TYPE_CHECKING:
     from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0 import (
         GetOrgCreditsResponse200OutputItemCreditsPerOperationType0,
     )
+    from ..models.get_org_credits_response_200_output_item_credits_used_per_operation_type_0 import (
+        GetOrgCreditsResponse200OutputItemCreditsUsedPerOperationType0,
+    )
 
 
 T = TypeVar("T", bound="GetOrgCreditsResponse200OutputItem")
@@ -28,6 +31,9 @@ class GetOrgCreditsResponse200OutputItem:
         available (float):
         usage_period_resets_on (str):
         credits_per_operation (GetOrgCreditsResponse200OutputItemCreditsPerOperationType0 | None | Unset):
+        credits_used_per_operation (GetOrgCreditsResponse200OutputItemCreditsUsedPerOperationType0 | None | Unset):
+            Quantity and credits used per operation in this billing period, net of refunds. Only operations used in the
+            period are listed. Null when the breakdown could not be read; the balance fields above are still accurate.
     """
 
     organization_id: str
@@ -37,11 +43,15 @@ class GetOrgCreditsResponse200OutputItem:
     available: float
     usage_period_resets_on: str
     credits_per_operation: GetOrgCreditsResponse200OutputItemCreditsPerOperationType0 | None | Unset = UNSET
+    credits_used_per_operation: GetOrgCreditsResponse200OutputItemCreditsUsedPerOperationType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0 import (
             GetOrgCreditsResponse200OutputItemCreditsPerOperationType0,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_used_per_operation_type_0 import (
+            GetOrgCreditsResponse200OutputItemCreditsUsedPerOperationType0,  # noqa: PLC0415
         )
 
         organization_id = self.organization_id
@@ -64,6 +74,16 @@ class GetOrgCreditsResponse200OutputItem:
         else:
             credits_per_operation = self.credits_per_operation
 
+        credits_used_per_operation: dict[str, Any] | None | Unset
+        if isinstance(self.credits_used_per_operation, Unset):
+            credits_used_per_operation = UNSET
+        elif isinstance(
+            self.credits_used_per_operation, GetOrgCreditsResponse200OutputItemCreditsUsedPerOperationType0
+        ):
+            credits_used_per_operation = self.credits_used_per_operation.to_dict()
+        else:
+            credits_used_per_operation = self.credits_used_per_operation
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -78,6 +98,8 @@ class GetOrgCreditsResponse200OutputItem:
         )
         if credits_per_operation is not UNSET:
             field_dict["creditsPerOperation"] = credits_per_operation
+        if credits_used_per_operation is not UNSET:
+            field_dict["creditsUsedPerOperation"] = credits_used_per_operation
 
         return field_dict
 
@@ -85,6 +107,9 @@ class GetOrgCreditsResponse200OutputItem:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.get_org_credits_response_200_output_item_credits_per_operation_type_0 import (
             GetOrgCreditsResponse200OutputItemCreditsPerOperationType0,  # noqa: PLC0415
+        )
+        from ..models.get_org_credits_response_200_output_item_credits_used_per_operation_type_0 import (
+            GetOrgCreditsResponse200OutputItemCreditsUsedPerOperationType0,  # noqa: PLC0415
         )
 
         d = dict(src_dict)
@@ -121,6 +146,27 @@ class GetOrgCreditsResponse200OutputItem:
 
         credits_per_operation = _parse_credits_per_operation(d.pop("creditsPerOperation", UNSET))
 
+        def _parse_credits_used_per_operation(
+            data: object,
+        ) -> GetOrgCreditsResponse200OutputItemCreditsUsedPerOperationType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                credits_used_per_operation_type_0 = (
+                    GetOrgCreditsResponse200OutputItemCreditsUsedPerOperationType0.from_dict(data)
+                )
+
+                return credits_used_per_operation_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetOrgCreditsResponse200OutputItemCreditsUsedPerOperationType0 | None | Unset, data)
+
+        credits_used_per_operation = _parse_credits_used_per_operation(d.pop("creditsUsedPerOperation", UNSET))
+
         get_org_credits_response_200_output_item = cls(
             organization_id=organization_id,
             subscription_id=subscription_id,
@@ -129,6 +175,7 @@ class GetOrgCreditsResponse200OutputItem:
             available=available,
             usage_period_resets_on=usage_period_resets_on,
             credits_per_operation=credits_per_operation,
+            credits_used_per_operation=credits_used_per_operation,
         )
 
         get_org_credits_response_200_output_item.additional_properties = d

@@ -169,9 +169,12 @@ def sync_detailed(
 
      Returns your purchase history — top-ups, auto top-ups, and subscription billing cycles — newest
     first. Each entry reports whether the purchase succeeded: completed entries include the credits
-    added, the amount paid where available, and the payment IDs so you can reconcile against your own
-    billing records; failed entries include the amount they attempted to charge and the failure reason.
-    Use the optional date range to bound long histories; ranges are capped at two years per call.
+    added, the amount paid where available, and a receipt link (the invoice for subscription cycles) so
+    you can reconcile against your own billing records; failed entries include the amount they attempted
+    to charge and the failure reason. Without a date range it covers your 24 most recent subscription
+    cycles and the top-ups made during them. To see older history, page back with the date range: a
+    range returns the cycles that started in it (up to 24) with all their top-ups, and ranges are capped
+    at two years per call.
 
     <span>⚡ <strong>Rate limit:</strong> 120 requests per 1 minute</span>
 
@@ -227,9 +230,12 @@ def sync(
 
      Returns your purchase history — top-ups, auto top-ups, and subscription billing cycles — newest
     first. Each entry reports whether the purchase succeeded: completed entries include the credits
-    added, the amount paid where available, and the payment IDs so you can reconcile against your own
-    billing records; failed entries include the amount they attempted to charge and the failure reason.
-    Use the optional date range to bound long histories; ranges are capped at two years per call.
+    added, the amount paid where available, and a receipt link (the invoice for subscription cycles) so
+    you can reconcile against your own billing records; failed entries include the amount they attempted
+    to charge and the failure reason. Without a date range it covers your 24 most recent subscription
+    cycles and the top-ups made during them. To see older history, page back with the date range: a
+    range returns the cycles that started in it (up to 24) with all their top-ups, and ranges are capped
+    at two years per call.
 
     <span>⚡ <strong>Rate limit:</strong> 120 requests per 1 minute</span>
 
@@ -279,9 +285,12 @@ async def asyncio_detailed(
 
      Returns your purchase history — top-ups, auto top-ups, and subscription billing cycles — newest
     first. Each entry reports whether the purchase succeeded: completed entries include the credits
-    added, the amount paid where available, and the payment IDs so you can reconcile against your own
-    billing records; failed entries include the amount they attempted to charge and the failure reason.
-    Use the optional date range to bound long histories; ranges are capped at two years per call.
+    added, the amount paid where available, and a receipt link (the invoice for subscription cycles) so
+    you can reconcile against your own billing records; failed entries include the amount they attempted
+    to charge and the failure reason. Without a date range it covers your 24 most recent subscription
+    cycles and the top-ups made during them. To see older history, page back with the date range: a
+    range returns the cycles that started in it (up to 24) with all their top-ups, and ranges are capped
+    at two years per call.
 
     <span>⚡ <strong>Rate limit:</strong> 120 requests per 1 minute</span>
 
@@ -335,9 +344,12 @@ async def asyncio(
 
      Returns your purchase history — top-ups, auto top-ups, and subscription billing cycles — newest
     first. Each entry reports whether the purchase succeeded: completed entries include the credits
-    added, the amount paid where available, and the payment IDs so you can reconcile against your own
-    billing records; failed entries include the amount they attempted to charge and the failure reason.
-    Use the optional date range to bound long histories; ranges are capped at two years per call.
+    added, the amount paid where available, and a receipt link (the invoice for subscription cycles) so
+    you can reconcile against your own billing records; failed entries include the amount they attempted
+    to charge and the failure reason. Without a date range it covers your 24 most recent subscription
+    cycles and the top-ups made during them. To see older history, page back with the date range: a
+    range returns the cycles that started in it (up to 24) with all their top-ups, and ranges are capped
+    at two years per call.
 
     <span>⚡ <strong>Rate limit:</strong> 120 requests per 1 minute</span>
 

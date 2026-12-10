@@ -6,9 +6,21 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.reverse_phone_lookup_response_200_output_results_item_type_1_company_company_type_type_1 import (
+    ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType1,
+)
+from ..models.reverse_phone_lookup_response_200_output_results_item_type_1_company_company_type_type_2_type_1 import (
+    ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType2Type1,
+)
+from ..models.reverse_phone_lookup_response_200_output_results_item_type_1_company_company_type_type_3_type_1 import (
+    ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType3Type1,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.reverse_phone_lookup_response_200_output_results_item_type_1_company_headquarters_type_0 import (
+        ReversePhoneLookupResponse200OutputResultsItemType1CompanyHeadquartersType0,
+    )
     from ..models.reverse_phone_lookup_response_200_output_results_item_type_1_company_historical_headcount_type_0 import (
         ReversePhoneLookupResponse200OutputResultsItemType1CompanyHistoricalHeadcountType0,
     )
@@ -59,8 +71,26 @@ class ReversePhoneLookupResponse200OutputResultsItemType1Company:
         logo_url (None | str | Unset):
         historical_headcount (None | ReversePhoneLookupResponse200OutputResultsItemType1CompanyHistoricalHeadcountType0
             | Unset):
+        hero_image_url (None | str | Unset):
+        similar_page_ids (list[str] | None | Unset):
+        affiliated_page_ids (list[str] | None | Unset):
+        showcase_page_ids (list[str] | None | Unset):
+        is_showcase (bool | None | Unset):
+        headquarters (None | ReversePhoneLookupResponse200OutputResultsItemType1CompanyHeadquartersType0 | Unset):
+            Structured primary office. Null when no office is known.
+        button_label (None | str | Unset):
+        button_url (None | str | Unset):
+        is_auto_generated (bool | None | Unset):
+        is_claimable (bool | None | Unset):
+        is_verified (bool | None | Unset):
+        is_messaging_enabled (bool | None | Unset):
+        jobs_url (None | str | Unset):
+        phone_numbers (list[str] | None | Unset):
         revenue_usd_lower_bound (None | str | Unset):
         revenue_usd_upper_bound (None | str | Unset):
+        company_type (None | ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType1 |
+            ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType2Type1 |
+            ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType3Type1 | Unset):
     """
 
     slug: str
@@ -95,11 +125,35 @@ class ReversePhoneLookupResponse200OutputResultsItemType1Company:
     historical_headcount: (
         None | ReversePhoneLookupResponse200OutputResultsItemType1CompanyHistoricalHeadcountType0 | Unset
     ) = UNSET
+    hero_image_url: None | str | Unset = UNSET
+    similar_page_ids: list[str] | None | Unset = UNSET
+    affiliated_page_ids: list[str] | None | Unset = UNSET
+    showcase_page_ids: list[str] | None | Unset = UNSET
+    is_showcase: bool | None | Unset = UNSET
+    headquarters: None | ReversePhoneLookupResponse200OutputResultsItemType1CompanyHeadquartersType0 | Unset = UNSET
+    button_label: None | str | Unset = UNSET
+    button_url: None | str | Unset = UNSET
+    is_auto_generated: bool | None | Unset = UNSET
+    is_claimable: bool | None | Unset = UNSET
+    is_verified: bool | None | Unset = UNSET
+    is_messaging_enabled: bool | None | Unset = UNSET
+    jobs_url: None | str | Unset = UNSET
+    phone_numbers: list[str] | None | Unset = UNSET
     revenue_usd_lower_bound: None | str | Unset = UNSET
     revenue_usd_upper_bound: None | str | Unset = UNSET
+    company_type: (
+        None
+        | ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType1
+        | ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType2Type1
+        | ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType3Type1
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.reverse_phone_lookup_response_200_output_results_item_type_1_company_headquarters_type_0 import (
+            ReversePhoneLookupResponse200OutputResultsItemType1CompanyHeadquartersType0,  # noqa: PLC0415
+        )
         from ..models.reverse_phone_lookup_response_200_output_results_item_type_1_company_historical_headcount_type_0 import (
             ReversePhoneLookupResponse200OutputResultsItemType1CompanyHistoricalHeadcountType0,  # noqa: PLC0415
         )
@@ -284,6 +338,104 @@ class ReversePhoneLookupResponse200OutputResultsItemType1Company:
         else:
             historical_headcount = self.historical_headcount
 
+        hero_image_url: None | str | Unset
+        if isinstance(self.hero_image_url, Unset):
+            hero_image_url = UNSET
+        else:
+            hero_image_url = self.hero_image_url
+
+        similar_page_ids: list[str] | None | Unset
+        if isinstance(self.similar_page_ids, Unset):
+            similar_page_ids = UNSET
+        elif isinstance(self.similar_page_ids, list):
+            similar_page_ids = self.similar_page_ids
+
+        else:
+            similar_page_ids = self.similar_page_ids
+
+        affiliated_page_ids: list[str] | None | Unset
+        if isinstance(self.affiliated_page_ids, Unset):
+            affiliated_page_ids = UNSET
+        elif isinstance(self.affiliated_page_ids, list):
+            affiliated_page_ids = self.affiliated_page_ids
+
+        else:
+            affiliated_page_ids = self.affiliated_page_ids
+
+        showcase_page_ids: list[str] | None | Unset
+        if isinstance(self.showcase_page_ids, Unset):
+            showcase_page_ids = UNSET
+        elif isinstance(self.showcase_page_ids, list):
+            showcase_page_ids = self.showcase_page_ids
+
+        else:
+            showcase_page_ids = self.showcase_page_ids
+
+        is_showcase: bool | None | Unset
+        if isinstance(self.is_showcase, Unset):
+            is_showcase = UNSET
+        else:
+            is_showcase = self.is_showcase
+
+        headquarters: dict[str, Any] | None | Unset
+        if isinstance(self.headquarters, Unset):
+            headquarters = UNSET
+        elif isinstance(self.headquarters, ReversePhoneLookupResponse200OutputResultsItemType1CompanyHeadquartersType0):
+            headquarters = self.headquarters.to_dict()
+        else:
+            headquarters = self.headquarters
+
+        button_label: None | str | Unset
+        if isinstance(self.button_label, Unset):
+            button_label = UNSET
+        else:
+            button_label = self.button_label
+
+        button_url: None | str | Unset
+        if isinstance(self.button_url, Unset):
+            button_url = UNSET
+        else:
+            button_url = self.button_url
+
+        is_auto_generated: bool | None | Unset
+        if isinstance(self.is_auto_generated, Unset):
+            is_auto_generated = UNSET
+        else:
+            is_auto_generated = self.is_auto_generated
+
+        is_claimable: bool | None | Unset
+        if isinstance(self.is_claimable, Unset):
+            is_claimable = UNSET
+        else:
+            is_claimable = self.is_claimable
+
+        is_verified: bool | None | Unset
+        if isinstance(self.is_verified, Unset):
+            is_verified = UNSET
+        else:
+            is_verified = self.is_verified
+
+        is_messaging_enabled: bool | None | Unset
+        if isinstance(self.is_messaging_enabled, Unset):
+            is_messaging_enabled = UNSET
+        else:
+            is_messaging_enabled = self.is_messaging_enabled
+
+        jobs_url: None | str | Unset
+        if isinstance(self.jobs_url, Unset):
+            jobs_url = UNSET
+        else:
+            jobs_url = self.jobs_url
+
+        phone_numbers: list[str] | None | Unset
+        if isinstance(self.phone_numbers, Unset):
+            phone_numbers = UNSET
+        elif isinstance(self.phone_numbers, list):
+            phone_numbers = self.phone_numbers
+
+        else:
+            phone_numbers = self.phone_numbers
+
         revenue_usd_lower_bound: None | str | Unset
         if isinstance(self.revenue_usd_lower_bound, Unset):
             revenue_usd_lower_bound = UNSET
@@ -295,6 +447,22 @@ class ReversePhoneLookupResponse200OutputResultsItemType1Company:
             revenue_usd_upper_bound = UNSET
         else:
             revenue_usd_upper_bound = self.revenue_usd_upper_bound
+
+        company_type: None | str | Unset
+        if isinstance(self.company_type, Unset):
+            company_type = UNSET
+        elif isinstance(self.company_type, ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType1):
+            company_type = self.company_type.value
+        elif isinstance(
+            self.company_type, ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType2Type1
+        ):
+            company_type = self.company_type.value
+        elif isinstance(
+            self.company_type, ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType3Type1
+        ):
+            company_type = self.company_type.value
+        else:
+            company_type = self.company_type
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -349,15 +517,48 @@ class ReversePhoneLookupResponse200OutputResultsItemType1Company:
             field_dict["logo_url"] = logo_url
         if historical_headcount is not UNSET:
             field_dict["historical_headcount"] = historical_headcount
+        if hero_image_url is not UNSET:
+            field_dict["hero_image_url"] = hero_image_url
+        if similar_page_ids is not UNSET:
+            field_dict["similar_page_ids"] = similar_page_ids
+        if affiliated_page_ids is not UNSET:
+            field_dict["affiliated_page_ids"] = affiliated_page_ids
+        if showcase_page_ids is not UNSET:
+            field_dict["showcase_page_ids"] = showcase_page_ids
+        if is_showcase is not UNSET:
+            field_dict["is_showcase"] = is_showcase
+        if headquarters is not UNSET:
+            field_dict["headquarters"] = headquarters
+        if button_label is not UNSET:
+            field_dict["button_label"] = button_label
+        if button_url is not UNSET:
+            field_dict["button_url"] = button_url
+        if is_auto_generated is not UNSET:
+            field_dict["is_auto_generated"] = is_auto_generated
+        if is_claimable is not UNSET:
+            field_dict["is_claimable"] = is_claimable
+        if is_verified is not UNSET:
+            field_dict["is_verified"] = is_verified
+        if is_messaging_enabled is not UNSET:
+            field_dict["is_messaging_enabled"] = is_messaging_enabled
+        if jobs_url is not UNSET:
+            field_dict["jobs_url"] = jobs_url
+        if phone_numbers is not UNSET:
+            field_dict["phone_numbers"] = phone_numbers
         if revenue_usd_lower_bound is not UNSET:
             field_dict["revenue_usd_lower_bound"] = revenue_usd_lower_bound
         if revenue_usd_upper_bound is not UNSET:
             field_dict["revenue_usd_upper_bound"] = revenue_usd_upper_bound
+        if company_type is not UNSET:
+            field_dict["company_type"] = company_type
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.reverse_phone_lookup_response_200_output_results_item_type_1_company_headquarters_type_0 import (
+            ReversePhoneLookupResponse200OutputResultsItemType1CompanyHeadquartersType0,  # noqa: PLC0415
+        )
         from ..models.reverse_phone_lookup_response_200_output_results_item_type_1_company_historical_headcount_type_0 import (
             ReversePhoneLookupResponse200OutputResultsItemType1CompanyHistoricalHeadcountType0,  # noqa: PLC0415
         )
@@ -696,6 +897,178 @@ class ReversePhoneLookupResponse200OutputResultsItemType1Company:
 
         historical_headcount = _parse_historical_headcount(d.pop("historical_headcount", UNSET))
 
+        def _parse_hero_image_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        hero_image_url = _parse_hero_image_url(d.pop("hero_image_url", UNSET))
+
+        def _parse_similar_page_ids(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                similar_page_ids_type_0 = cast(list[str], data)
+
+                return similar_page_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        similar_page_ids = _parse_similar_page_ids(d.pop("similar_page_ids", UNSET))
+
+        def _parse_affiliated_page_ids(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                affiliated_page_ids_type_0 = cast(list[str], data)
+
+                return affiliated_page_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        affiliated_page_ids = _parse_affiliated_page_ids(d.pop("affiliated_page_ids", UNSET))
+
+        def _parse_showcase_page_ids(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                showcase_page_ids_type_0 = cast(list[str], data)
+
+                return showcase_page_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        showcase_page_ids = _parse_showcase_page_ids(d.pop("showcase_page_ids", UNSET))
+
+        def _parse_is_showcase(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_showcase = _parse_is_showcase(d.pop("is_showcase", UNSET))
+
+        def _parse_headquarters(
+            data: object,
+        ) -> None | ReversePhoneLookupResponse200OutputResultsItemType1CompanyHeadquartersType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                headquarters_type_0 = (
+                    ReversePhoneLookupResponse200OutputResultsItemType1CompanyHeadquartersType0.from_dict(data)
+                )
+
+                return headquarters_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None | ReversePhoneLookupResponse200OutputResultsItemType1CompanyHeadquartersType0 | Unset, data
+            )
+
+        headquarters = _parse_headquarters(d.pop("headquarters", UNSET))
+
+        def _parse_button_label(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        button_label = _parse_button_label(d.pop("button_label", UNSET))
+
+        def _parse_button_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        button_url = _parse_button_url(d.pop("button_url", UNSET))
+
+        def _parse_is_auto_generated(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_auto_generated = _parse_is_auto_generated(d.pop("is_auto_generated", UNSET))
+
+        def _parse_is_claimable(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_claimable = _parse_is_claimable(d.pop("is_claimable", UNSET))
+
+        def _parse_is_verified(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_verified = _parse_is_verified(d.pop("is_verified", UNSET))
+
+        def _parse_is_messaging_enabled(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_messaging_enabled = _parse_is_messaging_enabled(d.pop("is_messaging_enabled", UNSET))
+
+        def _parse_jobs_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        jobs_url = _parse_jobs_url(d.pop("jobs_url", UNSET))
+
+        def _parse_phone_numbers(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                phone_numbers_type_0 = cast(list[str], data)
+
+                return phone_numbers_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        phone_numbers = _parse_phone_numbers(d.pop("phone_numbers", UNSET))
+
         def _parse_revenue_usd_lower_bound(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -713,6 +1086,58 @@ class ReversePhoneLookupResponse200OutputResultsItemType1Company:
             return cast(None | str | Unset, data)
 
         revenue_usd_upper_bound = _parse_revenue_usd_upper_bound(d.pop("revenue_usd_upper_bound", UNSET))
+
+        def _parse_company_type(
+            data: object,
+        ) -> (
+            None
+            | ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType1
+            | ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType2Type1
+            | ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType3Type1
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                company_type_type_1 = ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType1(data)
+
+                return company_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                company_type_type_2_type_1 = (
+                    ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType2Type1(data)
+                )
+
+                return company_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                company_type_type_3_type_1 = (
+                    ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType3Type1(data)
+                )
+
+                return company_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType1
+                | ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType2Type1
+                | ReversePhoneLookupResponse200OutputResultsItemType1CompanyCompanyTypeType3Type1
+                | Unset,
+                data,
+            )
+
+        company_type = _parse_company_type(d.pop("company_type", UNSET))
 
         reverse_phone_lookup_response_200_output_results_item_type_1_company = cls(
             slug=slug,
@@ -739,8 +1164,23 @@ class ReversePhoneLookupResponse200OutputResultsItemType1Company:
             locations_stats=locations_stats,
             logo_url=logo_url,
             historical_headcount=historical_headcount,
+            hero_image_url=hero_image_url,
+            similar_page_ids=similar_page_ids,
+            affiliated_page_ids=affiliated_page_ids,
+            showcase_page_ids=showcase_page_ids,
+            is_showcase=is_showcase,
+            headquarters=headquarters,
+            button_label=button_label,
+            button_url=button_url,
+            is_auto_generated=is_auto_generated,
+            is_claimable=is_claimable,
+            is_verified=is_verified,
+            is_messaging_enabled=is_messaging_enabled,
+            jobs_url=jobs_url,
+            phone_numbers=phone_numbers,
             revenue_usd_lower_bound=revenue_usd_lower_bound,
             revenue_usd_upper_bound=revenue_usd_upper_bound,
+            company_type=company_type,
         )
 
         reverse_phone_lookup_response_200_output_results_item_type_1_company.additional_properties = d

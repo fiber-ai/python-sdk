@@ -1,0 +1,11 @@
+from enum import StrEnum
+
+
+class PaginatedCombinedSearchBodyProfileConfigType0SearchParamsJobTitleV3Type0AllOfType0ItemType1MatchOnType3Type1(
+    StrEnum
+):
+    CLEANED = "cleaned"
+    RAW = "raw"
+
+    def __str__(self) -> str:
+        return str(self.value)

@@ -6,6 +6,15 @@ from typing import Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.people_search_body_search_params_job_title_v3_type_0_all_of_type_0_item_type_0_match_on_type_1 import (
+    PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType1,
+)
+from ..models.people_search_body_search_params_job_title_v3_type_0_all_of_type_0_item_type_0_match_on_type_2_type_1 import (
+    PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType2Type1,
+)
+from ..models.people_search_body_search_params_job_title_v3_type_0_all_of_type_0_item_type_0_match_on_type_3_type_1 import (
+    PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType3Type1,
+)
 from ..models.people_search_body_search_params_job_title_v3_type_0_all_of_type_0_item_type_0_mode_type_1 import (
     PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0ModeType1,
 )
@@ -34,6 +43,9 @@ class PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0:
             PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0ModeType2Type1 |
             PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0ModeType3Type1 | Unset):
         stemming (bool | None | Unset):
+        match_on (None | PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType1 |
+            PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType2Type1 |
+            PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType3Type1 | Unset):
     """
 
     type_: PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0Type
@@ -47,6 +59,13 @@ class PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0:
         | Unset
     ) = UNSET
     stemming: bool | None | Unset = UNSET
+    match_on: (
+        None
+        | PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType1
+        | PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType2Type1
+        | PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType3Type1
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -78,6 +97,18 @@ class PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0:
         else:
             stemming = self.stemming
 
+        match_on: None | str | Unset
+        if isinstance(self.match_on, Unset):
+            match_on = UNSET
+        elif isinstance(self.match_on, PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType1):
+            match_on = self.match_on.value
+        elif isinstance(self.match_on, PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType2Type1):
+            match_on = self.match_on.value
+        elif isinstance(self.match_on, PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType3Type1):
+            match_on = self.match_on.value
+        else:
+            match_on = self.match_on
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -92,6 +123,8 @@ class PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0:
             field_dict["mode"] = mode
         if stemming is not UNSET:
             field_dict["stemming"] = stemming
+        if match_on is not UNSET:
+            field_dict["matchOn"] = match_on
 
         return field_dict
 
@@ -168,12 +201,65 @@ class PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0:
 
         stemming = _parse_stemming(d.pop("stemming", UNSET))
 
+        def _parse_match_on(
+            data: object,
+        ) -> (
+            None
+            | PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType1
+            | PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType2Type1
+            | PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType3Type1
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_on_type_1 = PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType1(data)
+
+                return match_on_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_on_type_2_type_1 = (
+                    PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType2Type1(data)
+                )
+
+                return match_on_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                match_on_type_3_type_1 = (
+                    PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType3Type1(data)
+                )
+
+                return match_on_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType1
+                | PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType2Type1
+                | PeopleSearchBodySearchParamsJobTitleV3Type0AllOfType0ItemType0MatchOnType3Type1
+                | Unset,
+                data,
+            )
+
+        match_on = _parse_match_on(d.pop("matchOn", UNSET))
+
         people_search_body_search_params_job_title_v3_type_0_all_of_type_0_item_type_0 = cls(
             type_=type_,
             term=term,
             exact=exact,
             mode=mode,
             stemming=stemming,
+            match_on=match_on,
         )
 
         people_search_body_search_params_job_title_v3_type_0_all_of_type_0_item_type_0.additional_properties = d

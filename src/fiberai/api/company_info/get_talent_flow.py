@@ -154,15 +154,15 @@ def sync_detailed(
     see where a company's alumni are going — which companies or startups are attracting its former
     employees. Set renderImage.enabled to also generate a shareable talent-flow graphic image covering
     both joiners and leavers, hosted at the URL returned in the graphic field. Processes up to 10,000
-    profiles per request. Large companies may take up to two minutes to analyze.
+    profiles per request. Large companies may take up to four minutes to analyze.
 
     <span>⚡ <strong>Rate limit:</strong> 30 requests per 1 minute</span>
 
     <span>💰 <strong>Cost:</strong> 5 credits per talent flow report&nbsp;<span title="Pricing shown is
     default pricing. Actual pricing may vary.">ⓘ</span></span>
 
-    <span>⏱ <strong>Recommended timeout:</strong> 2 minutes&nbsp;<span title="Recommended timeout: set
-    your HTTP client timeout to at least 2 minutes for this endpoint.">ⓘ</span></span>
+    <span>⏱ <strong>Recommended timeout:</strong> 4 minutes&nbsp;<span title="Recommended timeout: set
+    your HTTP client timeout to at least 4 minutes for this endpoint.">ⓘ</span></span>
 
     Args:
         body (GetTalentFlowBody):
@@ -210,15 +210,15 @@ def sync(
     see where a company's alumni are going — which companies or startups are attracting its former
     employees. Set renderImage.enabled to also generate a shareable talent-flow graphic image covering
     both joiners and leavers, hosted at the URL returned in the graphic field. Processes up to 10,000
-    profiles per request. Large companies may take up to two minutes to analyze.
+    profiles per request. Large companies may take up to four minutes to analyze.
 
     <span>⚡ <strong>Rate limit:</strong> 30 requests per 1 minute</span>
 
     <span>💰 <strong>Cost:</strong> 5 credits per talent flow report&nbsp;<span title="Pricing shown is
     default pricing. Actual pricing may vary.">ⓘ</span></span>
 
-    <span>⏱ <strong>Recommended timeout:</strong> 2 minutes&nbsp;<span title="Recommended timeout: set
-    your HTTP client timeout to at least 2 minutes for this endpoint.">ⓘ</span></span>
+    <span>⏱ <strong>Recommended timeout:</strong> 4 minutes&nbsp;<span title="Recommended timeout: set
+    your HTTP client timeout to at least 4 minutes for this endpoint.">ⓘ</span></span>
 
     Args:
         body (GetTalentFlowBody):
@@ -260,15 +260,15 @@ async def asyncio_detailed(
     see where a company's alumni are going — which companies or startups are attracting its former
     employees. Set renderImage.enabled to also generate a shareable talent-flow graphic image covering
     both joiners and leavers, hosted at the URL returned in the graphic field. Processes up to 10,000
-    profiles per request. Large companies may take up to two minutes to analyze.
+    profiles per request. Large companies may take up to four minutes to analyze.
 
     <span>⚡ <strong>Rate limit:</strong> 30 requests per 1 minute</span>
 
     <span>💰 <strong>Cost:</strong> 5 credits per talent flow report&nbsp;<span title="Pricing shown is
     default pricing. Actual pricing may vary.">ⓘ</span></span>
 
-    <span>⏱ <strong>Recommended timeout:</strong> 2 minutes&nbsp;<span title="Recommended timeout: set
-    your HTTP client timeout to at least 2 minutes for this endpoint.">ⓘ</span></span>
+    <span>⏱ <strong>Recommended timeout:</strong> 4 minutes&nbsp;<span title="Recommended timeout: set
+    your HTTP client timeout to at least 4 minutes for this endpoint.">ⓘ</span></span>
 
     Args:
         body (GetTalentFlowBody):
@@ -314,15 +314,15 @@ async def asyncio(
     see where a company's alumni are going — which companies or startups are attracting its former
     employees. Set renderImage.enabled to also generate a shareable talent-flow graphic image covering
     both joiners and leavers, hosted at the URL returned in the graphic field. Processes up to 10,000
-    profiles per request. Large companies may take up to two minutes to analyze.
+    profiles per request. Large companies may take up to four minutes to analyze.
 
     <span>⚡ <strong>Rate limit:</strong> 30 requests per 1 minute</span>
 
     <span>💰 <strong>Cost:</strong> 5 credits per talent flow report&nbsp;<span title="Pricing shown is
     default pricing. Actual pricing may vary.">ⓘ</span></span>
 
-    <span>⏱ <strong>Recommended timeout:</strong> 2 minutes&nbsp;<span title="Recommended timeout: set
-    your HTTP client timeout to at least 2 minutes for this endpoint.">ⓘ</span></span>
+    <span>⏱ <strong>Recommended timeout:</strong> 4 minutes&nbsp;<span title="Recommended timeout: set
+    your HTTP client timeout to at least 4 minutes for this endpoint.">ⓘ</span></span>
 
     Args:
         body (GetTalentFlowBody):

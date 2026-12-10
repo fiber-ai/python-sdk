@@ -8,8 +8,14 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_apprenticeship import (
+        CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship,
+    )
     from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_contract import (
         CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Contract,
+    )
+    from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_freelance import (
+        CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance,
     )
     from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_full_time import (
         CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0FullTime,
@@ -22,6 +28,12 @@ if TYPE_CHECKING:
     )
     from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_part_time import (
         CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0PartTime,
+    )
+    from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_seasonal import (
+        CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal,
+    )
+    from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_self_employed import (
+        CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed,
     )
     from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_temporary import (
         CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Temporary,
@@ -46,6 +58,12 @@ class CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeSt
         part_time (CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0PartTime | Unset):
         volunteer (CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Volunteer | Unset):
         other (CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Other | Unset):
+        self_employed (CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed |
+            Unset):
+        freelance (CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance | Unset):
+        apprenticeship (CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship
+            | Unset):
+        seasonal (CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal | Unset):
     """
 
     full_time: CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0FullTime | Unset = (
@@ -65,6 +83,16 @@ class CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeSt
         UNSET
     )
     other: CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Other | Unset = UNSET
+    self_employed: (
+        CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed | Unset
+    ) = UNSET
+    freelance: CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance | Unset = (
+        UNSET
+    )
+    apprenticeship: (
+        CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship | Unset
+    ) = UNSET
+    seasonal: CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         full_time: dict[str, Any] | Unset = UNSET
@@ -95,6 +123,22 @@ class CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeSt
         if not isinstance(self.other, Unset):
             other = self.other.to_dict()
 
+        self_employed: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.self_employed, Unset):
+            self_employed = self.self_employed.to_dict()
+
+        freelance: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.freelance, Unset):
+            freelance = self.freelance.to_dict()
+
+        apprenticeship: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.apprenticeship, Unset):
+            apprenticeship = self.apprenticeship.to_dict()
+
+        seasonal: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.seasonal, Unset):
+            seasonal = self.seasonal.to_dict()
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
@@ -112,13 +156,27 @@ class CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeSt
             field_dict["Volunteer"] = volunteer
         if other is not UNSET:
             field_dict["Other"] = other
+        if self_employed is not UNSET:
+            field_dict["Self-employed"] = self_employed
+        if freelance is not UNSET:
+            field_dict["Freelance"] = freelance
+        if apprenticeship is not UNSET:
+            field_dict["Apprenticeship"] = apprenticeship
+        if seasonal is not UNSET:
+            field_dict["Seasonal"] = seasonal
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_apprenticeship import (
+            CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship,  # noqa: PLC0415
+        )
         from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_contract import (
             CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Contract,  # noqa: PLC0415
+        )
+        from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_freelance import (
+            CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance,  # noqa: PLC0415
         )
         from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_full_time import (
             CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0FullTime,  # noqa: PLC0415
@@ -131,6 +189,12 @@ class CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeSt
         )
         from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_part_time import (
             CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0PartTime,  # noqa: PLC0415
+        )
+        from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_seasonal import (
+            CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal,  # noqa: PLC0415
+        )
+        from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_self_employed import (
+            CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed,  # noqa: PLC0415
         )
         from ..models.company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0_temporary import (
             CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Temporary,  # noqa: PLC0415
@@ -215,6 +279,50 @@ class CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeSt
                 _other
             )
 
+        _self_employed = d.pop("Self-employed", UNSET)
+        self_employed: (
+            CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed | Unset
+        )
+        if isinstance(_self_employed, Unset):
+            self_employed = UNSET
+        else:
+            self_employed = CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0SelfEmployed.from_dict(
+                _self_employed
+            )
+
+        _freelance = d.pop("Freelance", UNSET)
+        freelance: CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance | Unset
+        if isinstance(_freelance, Unset):
+            freelance = UNSET
+        else:
+            freelance = (
+                CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Freelance.from_dict(
+                    _freelance
+                )
+            )
+
+        _apprenticeship = d.pop("Apprenticeship", UNSET)
+        apprenticeship: (
+            CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship | Unset
+        )
+        if isinstance(_apprenticeship, Unset):
+            apprenticeship = UNSET
+        else:
+            apprenticeship = CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Apprenticeship.from_dict(
+                _apprenticeship
+            )
+
+        _seasonal = d.pop("Seasonal", UNSET)
+        seasonal: CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal | Unset
+        if isinstance(_seasonal, Unset):
+            seasonal = UNSET
+        else:
+            seasonal = (
+                CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeStatsType0Seasonal.from_dict(
+                    _seasonal
+                )
+            )
+
         company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0 = cls(
             full_time=full_time,
             temporary=temporary,
@@ -223,6 +331,10 @@ class CompanySearchResponse200OutputDataItemLiJobPostsStatsType0EmploymentTypeSt
             part_time=part_time,
             volunteer=volunteer,
             other=other,
+            self_employed=self_employed,
+            freelance=freelance,
+            apprenticeship=apprenticeship,
+            seasonal=seasonal,
         )
 
         return company_search_response_200_output_data_item_li_job_posts_stats_type_0_employment_type_stats_type_0

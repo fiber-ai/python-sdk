@@ -1,33 +1,21 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.get_billing_history_response_200_output_entries_item_type_0_credit_status_type_1 import (
-    GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType1,
-)
-from ..models.get_billing_history_response_200_output_entries_item_type_0_credit_status_type_2_type_1 import (
-    GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType2Type1,
-)
-from ..models.get_billing_history_response_200_output_entries_item_type_0_credit_status_type_3_type_1 import (
-    GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType3Type1,
-)
-from ..models.get_billing_history_response_200_output_entries_item_type_0_payment_status_type_1 import (
-    GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType1,
-)
-from ..models.get_billing_history_response_200_output_entries_item_type_0_payment_status_type_2_type_1 import (
-    GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType2Type1,
-)
-from ..models.get_billing_history_response_200_output_entries_item_type_0_payment_status_type_3_type_1 import (
-    GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType3Type1,
-)
 from ..models.get_billing_history_response_200_output_entries_item_type_0_purchase_type import (
     GetBillingHistoryResponse200OutputEntriesItemType0PurchaseType,
 )
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.get_billing_history_response_200_output_entries_item_type_0_usage_period import (
+        GetBillingHistoryResponse200OutputEntriesItemType0UsagePeriod,
+    )
+
 
 T = TypeVar("T", bound="GetBillingHistoryResponse200OutputEntriesItemType0")
 
@@ -37,50 +25,27 @@ class GetBillingHistoryResponse200OutputEntriesItemType0:
     """
     Attributes:
         success (bool): Whether the purchase succeeded. Failed purchases carry `failureReason` and the amount they
-            attempted to charge instead of the payment IDs.
+            attempted to charge instead of a receipt link.
         purchased_at (str): When the purchase was recorded (ISO 8601, UTC).
-        purchase_type (GetBillingHistoryResponse200OutputEntriesItemType0PurchaseType): What kind of purchase this was.
-        credits_added (int): The credits this purchase grants (for a subscription entry, the plan allotment for that
-            cycle). Confirm it was granted via `creditStatus`.
-        price_paid_cents (int | None | Unset): The amount actually paid, in US cents (USD). Null when the amount could
-            not be retrieved for this entry — use the payment IDs to corroborate the exact charge.
-        payment_status (GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType1 |
-            GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType2Type1 |
-            GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType3Type1 | None | Unset): Whether the charge
-            has settled ('PAID') or is still in flight ('NOT_STARTED'). Null for subscription cycles, where the charge is
-            confirmed by the invoice instead.
-        credit_status (GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType1 |
-            GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType2Type1 |
-            GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType3Type1 | None | Unset): Whether the credits
-            from this purchase were granted. Null for subscription cycles, which grant credits at period start.
-        stripe_payment_intent_id (None | str | Unset): Payment intent ID for a one-off top-up (starts with 'pi_'). Null
-            when the charge has not settled yet.
-        stripe_invoice_id (None | str | Unset): Invoice ID for a subscription cycle (starts with 'in_').
-        stripe_subscription_id (None | str | Unset): Subscription ID the cycle belongs to (starts with 'sub_').
+        purchase_type (GetBillingHistoryResponse200OutputEntriesItemType0PurchaseType): A subscription billing cycle.
+        subscription_id (str): ID of the subscription this billing cycle belongs to.
+        usage_period (GetBillingHistoryResponse200OutputEntriesItemType0UsagePeriod): The billing period this cycle
+            opened.
+        credits_added (int): The plan's credit allotment for this billing cycle.
+        price_paid_cents (int | None | Unset): The amount paid for this billing cycle, in US cents (USD). Null when it
+            could not be retrieved — open `receiptUrl` to see the exact charge.
+        receipt_url (None | str | Unset): Link to view and download the invoice for this billing cycle. Null when it
+            could not be retrieved.
     """
 
     success: bool
     purchased_at: str
     purchase_type: GetBillingHistoryResponse200OutputEntriesItemType0PurchaseType
+    subscription_id: str
+    usage_period: GetBillingHistoryResponse200OutputEntriesItemType0UsagePeriod
     credits_added: int
     price_paid_cents: int | None | Unset = UNSET
-    payment_status: (
-        GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType1
-        | GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType2Type1
-        | GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType3Type1
-        | None
-        | Unset
-    ) = UNSET
-    credit_status: (
-        GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType1
-        | GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType2Type1
-        | GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType3Type1
-        | None
-        | Unset
-    ) = UNSET
-    stripe_payment_intent_id: None | str | Unset = UNSET
-    stripe_invoice_id: None | str | Unset = UNSET
-    stripe_subscription_id: None | str | Unset = UNSET
+    receipt_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -90,6 +55,10 @@ class GetBillingHistoryResponse200OutputEntriesItemType0:
 
         purchase_type = self.purchase_type.value
 
+        subscription_id = self.subscription_id
+
+        usage_period = self.usage_period.to_dict()
+
         credits_added = self.credits_added
 
         price_paid_cents: int | None | Unset
@@ -98,47 +67,11 @@ class GetBillingHistoryResponse200OutputEntriesItemType0:
         else:
             price_paid_cents = self.price_paid_cents
 
-        payment_status: None | str | Unset
-        if isinstance(self.payment_status, Unset):
-            payment_status = UNSET
-        elif isinstance(self.payment_status, GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType1):
-            payment_status = self.payment_status.value
-        elif isinstance(self.payment_status, GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType2Type1):
-            payment_status = self.payment_status.value
-        elif isinstance(self.payment_status, GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType3Type1):
-            payment_status = self.payment_status.value
+        receipt_url: None | str | Unset
+        if isinstance(self.receipt_url, Unset):
+            receipt_url = UNSET
         else:
-            payment_status = self.payment_status
-
-        credit_status: None | str | Unset
-        if isinstance(self.credit_status, Unset):
-            credit_status = UNSET
-        elif isinstance(self.credit_status, GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType1):
-            credit_status = self.credit_status.value
-        elif isinstance(self.credit_status, GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType2Type1):
-            credit_status = self.credit_status.value
-        elif isinstance(self.credit_status, GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType3Type1):
-            credit_status = self.credit_status.value
-        else:
-            credit_status = self.credit_status
-
-        stripe_payment_intent_id: None | str | Unset
-        if isinstance(self.stripe_payment_intent_id, Unset):
-            stripe_payment_intent_id = UNSET
-        else:
-            stripe_payment_intent_id = self.stripe_payment_intent_id
-
-        stripe_invoice_id: None | str | Unset
-        if isinstance(self.stripe_invoice_id, Unset):
-            stripe_invoice_id = UNSET
-        else:
-            stripe_invoice_id = self.stripe_invoice_id
-
-        stripe_subscription_id: None | str | Unset
-        if isinstance(self.stripe_subscription_id, Unset):
-            stripe_subscription_id = UNSET
-        else:
-            stripe_subscription_id = self.stripe_subscription_id
+            receipt_url = self.receipt_url
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -147,32 +80,34 @@ class GetBillingHistoryResponse200OutputEntriesItemType0:
                 "success": success,
                 "purchasedAt": purchased_at,
                 "purchaseType": purchase_type,
+                "subscriptionId": subscription_id,
+                "usagePeriod": usage_period,
                 "creditsAdded": credits_added,
             }
         )
         if price_paid_cents is not UNSET:
             field_dict["pricePaidCents"] = price_paid_cents
-        if payment_status is not UNSET:
-            field_dict["paymentStatus"] = payment_status
-        if credit_status is not UNSET:
-            field_dict["creditStatus"] = credit_status
-        if stripe_payment_intent_id is not UNSET:
-            field_dict["stripePaymentIntentId"] = stripe_payment_intent_id
-        if stripe_invoice_id is not UNSET:
-            field_dict["stripeInvoiceId"] = stripe_invoice_id
-        if stripe_subscription_id is not UNSET:
-            field_dict["stripeSubscriptionId"] = stripe_subscription_id
+        if receipt_url is not UNSET:
+            field_dict["receiptUrl"] = receipt_url
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.get_billing_history_response_200_output_entries_item_type_0_usage_period import (
+            GetBillingHistoryResponse200OutputEntriesItemType0UsagePeriod,  # noqa: PLC0415
+        )
+
         d = dict(src_dict)
         success = d.pop("success")
 
         purchased_at = d.pop("purchasedAt")
 
         purchase_type = GetBillingHistoryResponse200OutputEntriesItemType0PurchaseType(d.pop("purchaseType"))
+
+        subscription_id = d.pop("subscriptionId")
+
+        usage_period = GetBillingHistoryResponse200OutputEntriesItemType0UsagePeriod.from_dict(d.pop("usagePeriod"))
 
         credits_added = d.pop("creditsAdded")
 
@@ -185,148 +120,24 @@ class GetBillingHistoryResponse200OutputEntriesItemType0:
 
         price_paid_cents = _parse_price_paid_cents(d.pop("pricePaidCents", UNSET))
 
-        def _parse_payment_status(
-            data: object,
-        ) -> (
-            GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType1
-            | GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType2Type1
-            | GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType3Type1
-            | None
-            | Unset
-        ):
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                payment_status_type_1 = GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType1(data)
-
-                return payment_status_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                payment_status_type_2_type_1 = (
-                    GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType2Type1(data)
-                )
-
-                return payment_status_type_2_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                payment_status_type_3_type_1 = (
-                    GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType3Type1(data)
-                )
-
-                return payment_status_type_3_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(
-                GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType1
-                | GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType2Type1
-                | GetBillingHistoryResponse200OutputEntriesItemType0PaymentStatusType3Type1
-                | None
-                | Unset,
-                data,
-            )
-
-        payment_status = _parse_payment_status(d.pop("paymentStatus", UNSET))
-
-        def _parse_credit_status(
-            data: object,
-        ) -> (
-            GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType1
-            | GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType2Type1
-            | GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType3Type1
-            | None
-            | Unset
-        ):
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                credit_status_type_1 = GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType1(data)
-
-                return credit_status_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                credit_status_type_2_type_1 = GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType2Type1(
-                    data
-                )
-
-                return credit_status_type_2_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                credit_status_type_3_type_1 = GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType3Type1(
-                    data
-                )
-
-                return credit_status_type_3_type_1
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(
-                GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType1
-                | GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType2Type1
-                | GetBillingHistoryResponse200OutputEntriesItemType0CreditStatusType3Type1
-                | None
-                | Unset,
-                data,
-            )
-
-        credit_status = _parse_credit_status(d.pop("creditStatus", UNSET))
-
-        def _parse_stripe_payment_intent_id(data: object) -> None | str | Unset:
+        def _parse_receipt_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        stripe_payment_intent_id = _parse_stripe_payment_intent_id(d.pop("stripePaymentIntentId", UNSET))
-
-        def _parse_stripe_invoice_id(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        stripe_invoice_id = _parse_stripe_invoice_id(d.pop("stripeInvoiceId", UNSET))
-
-        def _parse_stripe_subscription_id(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        stripe_subscription_id = _parse_stripe_subscription_id(d.pop("stripeSubscriptionId", UNSET))
+        receipt_url = _parse_receipt_url(d.pop("receiptUrl", UNSET))
 
         get_billing_history_response_200_output_entries_item_type_0 = cls(
             success=success,
             purchased_at=purchased_at,
             purchase_type=purchase_type,
+            subscription_id=subscription_id,
+            usage_period=usage_period,
             credits_added=credits_added,
             price_paid_cents=price_paid_cents,
-            payment_status=payment_status,
-            credit_status=credit_status,
-            stripe_payment_intent_id=stripe_payment_intent_id,
-            stripe_invoice_id=stripe_invoice_id,
-            stripe_subscription_id=stripe_subscription_id,
+            receipt_url=receipt_url,
         )
 
         get_billing_history_response_200_output_entries_item_type_0.additional_properties = d

@@ -15,6 +15,15 @@ from ..models.quick_company_resolve_response_200_output_data_item_company_type_0
 from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_li_category_type_3_type_1 import (
     QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCategoryType3Type1,
 )
+from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_li_company_type_type_1 import (
+    QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType1,
+)
+from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_li_company_type_type_2_type_1 import (
+    QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType2Type1,
+)
+from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_li_company_type_type_3_type_1 import (
+    QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType3Type1,
+)
 from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_standard_industries_type_0_item import (
     QuickCompanyResolveResponse200OutputDataItemCompanyType0StandardIndustriesType0Item,
 )
@@ -26,6 +35,9 @@ from ..types import UNSET, Unset
 if TYPE_CHECKING:
     from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_accelerators_type_0_item import (
         QuickCompanyResolveResponse200OutputDataItemCompanyType0AcceleratorsType0Item,
+    )
+    from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_acquired_by_type_0 import (
+        QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquiredByType0,
     )
     from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_acquisitions_type_0_item import (
         QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquisitionsType0Item,
@@ -54,6 +66,9 @@ if TYPE_CHECKING:
     from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_funding_rounds_type_0_item import (
         QuickCompanyResolveResponse200OutputDataItemCompanyType0FundingRoundsType0Item,
     )
+    from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_headquarters_type_0 import (
+        QuickCompanyResolveResponse200OutputDataItemCompanyType0HeadquartersType0,
+    )
     from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_historical_headcount_type_0 import (
         QuickCompanyResolveResponse200OutputDataItemCompanyType0HistoricalHeadcountType0,
     )
@@ -80,6 +95,9 @@ if TYPE_CHECKING:
     )
     from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_num_matching_locations_type_0 import (
         QuickCompanyResolveResponse200OutputDataItemCompanyType0NumMatchingLocationsType0,
+    )
+    from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_parent_company_type_0 import (
+        QuickCompanyResolveResponse200OutputDataItemCompanyType0ParentCompanyType0,
     )
     from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_platforms_type_0 import (
         QuickCompanyResolveResponse200OutputDataItemCompanyType0PlatformsType0,
@@ -151,6 +169,19 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
             Unset):
         li_locations (list[QuickCompanyResolveResponse200OutputDataItemCompanyType0LiLocationsType0Item] | None |
             Unset):
+        li_hero_image_url (None | str | Unset):
+        li_similar_page_ids (list[str] | None | Unset):
+        li_affiliated_page_ids (list[str] | None | Unset):
+        li_is_claimable (bool | None | Unset):
+        li_is_verified (bool | None | Unset):
+        li_is_auto_generated (bool | None | Unset):
+        li_button_url (None | str | Unset):
+        li_button_label (None | str | Unset):
+        li_jobs_url (None | str | Unset):
+        li_is_messaging_enabled (bool | None | Unset):
+        li_showcase_page_ids (list[str] | None | Unset):
+        employee_count_midpoint (float | None | Unset):
+        headquarters (None | QuickCompanyResolveResponse200OutputDataItemCompanyType0HeadquartersType0 | Unset):
         li_specialties (list[str] | None | Unset):
         location_consensus (None | QuickCompanyResolveResponse200OutputDataItemCompanyType0LocationConsensusType0 |
             Unset):
@@ -194,6 +225,8 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
         long_description (None | str | Unset):
         is_subsidiary (bool | None | Unset):
         parent (None | str | Unset):
+        parent_company (None | QuickCompanyResolveResponse200OutputDataItemCompanyType0ParentCompanyType0 | Unset):
+        acquired_by (None | QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquiredByType0 | Unset):
         num_funding_rounds (float | None | Unset):
         funding_rounds (list[QuickCompanyResolveResponse200OutputDataItemCompanyType0FundingRoundsType0Item] | None |
             Unset):
@@ -204,9 +237,10 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
         best_funding_round (None | QuickCompanyResolveResponse200OutputDataItemCompanyType0BestFundingRoundType0 |
             Unset):
         funding_stage (None | str | Unset):
-        alt_industries (list[str] | None | Unset):
-        alt_keywords (list[str] | None | Unset):
-        alt_description (None | str | Unset):
+        linkedin_url (None | str | Unset):
+        li_company_type (None | QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType1 |
+            QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType2Type1 |
+            QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType3Type1 | Unset):
         employee_trends (list[QuickCompanyResolveResponse200OutputDataItemCompanyType0EmployeeTrendsType0Item] | None |
             Unset):
         logo_url (None | str | Unset):
@@ -274,6 +308,19 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
     li_locations: list[QuickCompanyResolveResponse200OutputDataItemCompanyType0LiLocationsType0Item] | None | Unset = (
         UNSET
     )
+    li_hero_image_url: None | str | Unset = UNSET
+    li_similar_page_ids: list[str] | None | Unset = UNSET
+    li_affiliated_page_ids: list[str] | None | Unset = UNSET
+    li_is_claimable: bool | None | Unset = UNSET
+    li_is_verified: bool | None | Unset = UNSET
+    li_is_auto_generated: bool | None | Unset = UNSET
+    li_button_url: None | str | Unset = UNSET
+    li_button_label: None | str | Unset = UNSET
+    li_jobs_url: None | str | Unset = UNSET
+    li_is_messaging_enabled: bool | None | Unset = UNSET
+    li_showcase_page_ids: list[str] | None | Unset = UNSET
+    employee_count_midpoint: float | None | Unset = UNSET
+    headquarters: None | QuickCompanyResolveResponse200OutputDataItemCompanyType0HeadquartersType0 | Unset = UNSET
     li_specialties: list[str] | None | Unset = UNSET
     location_consensus: (
         None | QuickCompanyResolveResponse200OutputDataItemCompanyType0LocationConsensusType0 | Unset
@@ -325,6 +372,8 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
     long_description: None | str | Unset = UNSET
     is_subsidiary: bool | None | Unset = UNSET
     parent: None | str | Unset = UNSET
+    parent_company: None | QuickCompanyResolveResponse200OutputDataItemCompanyType0ParentCompanyType0 | Unset = UNSET
+    acquired_by: None | QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquiredByType0 | Unset = UNSET
     num_funding_rounds: float | None | Unset = UNSET
     funding_rounds: (
         list[QuickCompanyResolveResponse200OutputDataItemCompanyType0FundingRoundsType0Item] | None | Unset
@@ -338,9 +387,14 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
         UNSET
     )
     funding_stage: None | str | Unset = UNSET
-    alt_industries: list[str] | None | Unset = UNSET
-    alt_keywords: list[str] | None | Unset = UNSET
-    alt_description: None | str | Unset = UNSET
+    linkedin_url: None | str | Unset = UNSET
+    li_company_type: (
+        None
+        | QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType1
+        | QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType2Type1
+        | QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType3Type1
+        | Unset
+    ) = UNSET
     employee_trends: (
         list[QuickCompanyResolveResponse200OutputDataItemCompanyType0EmployeeTrendsType0Item] | None | Unset
     ) = UNSET
@@ -367,6 +421,9 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_acquired_by_type_0 import (
+            QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquiredByType0,  # noqa: PLC0415
+        )
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_best_funding_round_type_0 import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0BestFundingRoundType0,  # noqa: PLC0415
         )
@@ -378,6 +435,9 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
         )
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_funding_round_stats_type_0 import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0FundingRoundStatsType0,  # noqa: PLC0415
+        )
+        from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_headquarters_type_0 import (
+            QuickCompanyResolveResponse200OutputDataItemCompanyType0HeadquartersType0,  # noqa: PLC0415
         )
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_historical_headcount_type_0 import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0HistoricalHeadcountType0,  # noqa: PLC0415
@@ -396,6 +456,9 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
         )
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_num_matching_locations_type_0 import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0NumMatchingLocationsType0,  # noqa: PLC0415
+        )
+        from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_parent_company_type_0 import (
+            QuickCompanyResolveResponse200OutputDataItemCompanyType0ParentCompanyType0,  # noqa: PLC0415
         )
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_platforms_type_0 import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0PlatformsType0,  # noqa: PLC0415
@@ -648,6 +711,95 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
 
         else:
             li_locations = self.li_locations
+
+        li_hero_image_url: None | str | Unset
+        if isinstance(self.li_hero_image_url, Unset):
+            li_hero_image_url = UNSET
+        else:
+            li_hero_image_url = self.li_hero_image_url
+
+        li_similar_page_ids: list[str] | None | Unset
+        if isinstance(self.li_similar_page_ids, Unset):
+            li_similar_page_ids = UNSET
+        elif isinstance(self.li_similar_page_ids, list):
+            li_similar_page_ids = self.li_similar_page_ids
+
+        else:
+            li_similar_page_ids = self.li_similar_page_ids
+
+        li_affiliated_page_ids: list[str] | None | Unset
+        if isinstance(self.li_affiliated_page_ids, Unset):
+            li_affiliated_page_ids = UNSET
+        elif isinstance(self.li_affiliated_page_ids, list):
+            li_affiliated_page_ids = self.li_affiliated_page_ids
+
+        else:
+            li_affiliated_page_ids = self.li_affiliated_page_ids
+
+        li_is_claimable: bool | None | Unset
+        if isinstance(self.li_is_claimable, Unset):
+            li_is_claimable = UNSET
+        else:
+            li_is_claimable = self.li_is_claimable
+
+        li_is_verified: bool | None | Unset
+        if isinstance(self.li_is_verified, Unset):
+            li_is_verified = UNSET
+        else:
+            li_is_verified = self.li_is_verified
+
+        li_is_auto_generated: bool | None | Unset
+        if isinstance(self.li_is_auto_generated, Unset):
+            li_is_auto_generated = UNSET
+        else:
+            li_is_auto_generated = self.li_is_auto_generated
+
+        li_button_url: None | str | Unset
+        if isinstance(self.li_button_url, Unset):
+            li_button_url = UNSET
+        else:
+            li_button_url = self.li_button_url
+
+        li_button_label: None | str | Unset
+        if isinstance(self.li_button_label, Unset):
+            li_button_label = UNSET
+        else:
+            li_button_label = self.li_button_label
+
+        li_jobs_url: None | str | Unset
+        if isinstance(self.li_jobs_url, Unset):
+            li_jobs_url = UNSET
+        else:
+            li_jobs_url = self.li_jobs_url
+
+        li_is_messaging_enabled: bool | None | Unset
+        if isinstance(self.li_is_messaging_enabled, Unset):
+            li_is_messaging_enabled = UNSET
+        else:
+            li_is_messaging_enabled = self.li_is_messaging_enabled
+
+        li_showcase_page_ids: list[str] | None | Unset
+        if isinstance(self.li_showcase_page_ids, Unset):
+            li_showcase_page_ids = UNSET
+        elif isinstance(self.li_showcase_page_ids, list):
+            li_showcase_page_ids = self.li_showcase_page_ids
+
+        else:
+            li_showcase_page_ids = self.li_showcase_page_ids
+
+        employee_count_midpoint: float | None | Unset
+        if isinstance(self.employee_count_midpoint, Unset):
+            employee_count_midpoint = UNSET
+        else:
+            employee_count_midpoint = self.employee_count_midpoint
+
+        headquarters: dict[str, Any] | None | Unset
+        if isinstance(self.headquarters, Unset):
+            headquarters = UNSET
+        elif isinstance(self.headquarters, QuickCompanyResolveResponse200OutputDataItemCompanyType0HeadquartersType0):
+            headquarters = self.headquarters.to_dict()
+        else:
+            headquarters = self.headquarters
 
         li_specialties: list[str] | None | Unset
         if isinstance(self.li_specialties, Unset):
@@ -950,6 +1102,24 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
         else:
             parent = self.parent
 
+        parent_company: dict[str, Any] | None | Unset
+        if isinstance(self.parent_company, Unset):
+            parent_company = UNSET
+        elif isinstance(
+            self.parent_company, QuickCompanyResolveResponse200OutputDataItemCompanyType0ParentCompanyType0
+        ):
+            parent_company = self.parent_company.to_dict()
+        else:
+            parent_company = self.parent_company
+
+        acquired_by: dict[str, Any] | None | Unset
+        if isinstance(self.acquired_by, Unset):
+            acquired_by = UNSET
+        elif isinstance(self.acquired_by, QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquiredByType0):
+            acquired_by = self.acquired_by.to_dict()
+        else:
+            acquired_by = self.acquired_by
+
         num_funding_rounds: float | None | Unset
         if isinstance(self.num_funding_rounds, Unset):
             num_funding_rounds = UNSET
@@ -1014,29 +1184,29 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
         else:
             funding_stage = self.funding_stage
 
-        alt_industries: list[str] | None | Unset
-        if isinstance(self.alt_industries, Unset):
-            alt_industries = UNSET
-        elif isinstance(self.alt_industries, list):
-            alt_industries = self.alt_industries
-
+        linkedin_url: None | str | Unset
+        if isinstance(self.linkedin_url, Unset):
+            linkedin_url = UNSET
         else:
-            alt_industries = self.alt_industries
+            linkedin_url = self.linkedin_url
 
-        alt_keywords: list[str] | None | Unset
-        if isinstance(self.alt_keywords, Unset):
-            alt_keywords = UNSET
-        elif isinstance(self.alt_keywords, list):
-            alt_keywords = self.alt_keywords
-
+        li_company_type: None | str | Unset
+        if isinstance(self.li_company_type, Unset):
+            li_company_type = UNSET
+        elif isinstance(
+            self.li_company_type, QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType1
+        ):
+            li_company_type = self.li_company_type.value
+        elif isinstance(
+            self.li_company_type, QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType2Type1
+        ):
+            li_company_type = self.li_company_type.value
+        elif isinstance(
+            self.li_company_type, QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType3Type1
+        ):
+            li_company_type = self.li_company_type.value
         else:
-            alt_keywords = self.alt_keywords
-
-        alt_description: None | str | Unset
-        if isinstance(self.alt_description, Unset):
-            alt_description = UNSET
-        else:
-            alt_description = self.alt_description
+            li_company_type = self.li_company_type
 
         employee_trends: list[dict[str, Any]] | None | Unset
         if isinstance(self.employee_trends, Unset):
@@ -1198,6 +1368,32 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
             field_dict["li_industries"] = li_industries
         if li_locations is not UNSET:
             field_dict["li_locations"] = li_locations
+        if li_hero_image_url is not UNSET:
+            field_dict["li_hero_image_url"] = li_hero_image_url
+        if li_similar_page_ids is not UNSET:
+            field_dict["li_similar_page_ids"] = li_similar_page_ids
+        if li_affiliated_page_ids is not UNSET:
+            field_dict["li_affiliated_page_ids"] = li_affiliated_page_ids
+        if li_is_claimable is not UNSET:
+            field_dict["li_is_claimable"] = li_is_claimable
+        if li_is_verified is not UNSET:
+            field_dict["li_is_verified"] = li_is_verified
+        if li_is_auto_generated is not UNSET:
+            field_dict["li_is_auto_generated"] = li_is_auto_generated
+        if li_button_url is not UNSET:
+            field_dict["li_button_url"] = li_button_url
+        if li_button_label is not UNSET:
+            field_dict["li_button_label"] = li_button_label
+        if li_jobs_url is not UNSET:
+            field_dict["li_jobs_url"] = li_jobs_url
+        if li_is_messaging_enabled is not UNSET:
+            field_dict["li_is_messaging_enabled"] = li_is_messaging_enabled
+        if li_showcase_page_ids is not UNSET:
+            field_dict["li_showcase_page_ids"] = li_showcase_page_ids
+        if employee_count_midpoint is not UNSET:
+            field_dict["employee_count_midpoint"] = employee_count_midpoint
+        if headquarters is not UNSET:
+            field_dict["headquarters"] = headquarters
         if li_specialties is not UNSET:
             field_dict["li_specialties"] = li_specialties
         if location_consensus is not UNSET:
@@ -1272,6 +1468,10 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
             field_dict["is_subsidiary"] = is_subsidiary
         if parent is not UNSET:
             field_dict["parent"] = parent
+        if parent_company is not UNSET:
+            field_dict["parent_company"] = parent_company
+        if acquired_by is not UNSET:
+            field_dict["acquired_by"] = acquired_by
         if num_funding_rounds is not UNSET:
             field_dict["num_funding_rounds"] = num_funding_rounds
         if funding_rounds is not UNSET:
@@ -1286,12 +1486,10 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
             field_dict["best_funding_round"] = best_funding_round
         if funding_stage is not UNSET:
             field_dict["funding_stage"] = funding_stage
-        if alt_industries is not UNSET:
-            field_dict["alt_industries"] = alt_industries
-        if alt_keywords is not UNSET:
-            field_dict["alt_keywords"] = alt_keywords
-        if alt_description is not UNSET:
-            field_dict["alt_description"] = alt_description
+        if linkedin_url is not UNSET:
+            field_dict["linkedin_url"] = linkedin_url
+        if li_company_type is not UNSET:
+            field_dict["li_company_type"] = li_company_type
         if employee_trends is not UNSET:
             field_dict["employee_trends"] = employee_trends
         if logo_url is not UNSET:
@@ -1322,6 +1520,9 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_accelerators_type_0_item import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0AcceleratorsType0Item,  # noqa: PLC0415
         )
+        from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_acquired_by_type_0 import (
+            QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquiredByType0,  # noqa: PLC0415
+        )
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_acquisitions_type_0_item import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquisitionsType0Item,  # noqa: PLC0415
         )
@@ -1349,6 +1550,9 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_funding_rounds_type_0_item import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0FundingRoundsType0Item,  # noqa: PLC0415
         )
+        from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_headquarters_type_0 import (
+            QuickCompanyResolveResponse200OutputDataItemCompanyType0HeadquartersType0,  # noqa: PLC0415
+        )
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_historical_headcount_type_0 import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0HistoricalHeadcountType0,  # noqa: PLC0415
         )
@@ -1375,6 +1579,9 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
         )
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_num_matching_locations_type_0 import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0NumMatchingLocationsType0,  # noqa: PLC0415
+        )
+        from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_parent_company_type_0 import (
+            QuickCompanyResolveResponse200OutputDataItemCompanyType0ParentCompanyType0,  # noqa: PLC0415
         )
         from ..models.quick_company_resolve_response_200_output_data_item_company_type_0_platforms_type_0 import (
             QuickCompanyResolveResponse200OutputDataItemCompanyType0PlatformsType0,  # noqa: PLC0415
@@ -1928,6 +2135,159 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
             )
 
         li_locations = _parse_li_locations(d.pop("li_locations", UNSET))
+
+        def _parse_li_hero_image_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        li_hero_image_url = _parse_li_hero_image_url(d.pop("li_hero_image_url", UNSET))
+
+        def _parse_li_similar_page_ids(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                li_similar_page_ids_type_0 = cast(list[str], data)
+
+                return li_similar_page_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        li_similar_page_ids = _parse_li_similar_page_ids(d.pop("li_similar_page_ids", UNSET))
+
+        def _parse_li_affiliated_page_ids(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                li_affiliated_page_ids_type_0 = cast(list[str], data)
+
+                return li_affiliated_page_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        li_affiliated_page_ids = _parse_li_affiliated_page_ids(d.pop("li_affiliated_page_ids", UNSET))
+
+        def _parse_li_is_claimable(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        li_is_claimable = _parse_li_is_claimable(d.pop("li_is_claimable", UNSET))
+
+        def _parse_li_is_verified(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        li_is_verified = _parse_li_is_verified(d.pop("li_is_verified", UNSET))
+
+        def _parse_li_is_auto_generated(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        li_is_auto_generated = _parse_li_is_auto_generated(d.pop("li_is_auto_generated", UNSET))
+
+        def _parse_li_button_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        li_button_url = _parse_li_button_url(d.pop("li_button_url", UNSET))
+
+        def _parse_li_button_label(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        li_button_label = _parse_li_button_label(d.pop("li_button_label", UNSET))
+
+        def _parse_li_jobs_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        li_jobs_url = _parse_li_jobs_url(d.pop("li_jobs_url", UNSET))
+
+        def _parse_li_is_messaging_enabled(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        li_is_messaging_enabled = _parse_li_is_messaging_enabled(d.pop("li_is_messaging_enabled", UNSET))
+
+        def _parse_li_showcase_page_ids(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                li_showcase_page_ids_type_0 = cast(list[str], data)
+
+                return li_showcase_page_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        li_showcase_page_ids = _parse_li_showcase_page_ids(d.pop("li_showcase_page_ids", UNSET))
+
+        def _parse_employee_count_midpoint(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        employee_count_midpoint = _parse_employee_count_midpoint(d.pop("employee_count_midpoint", UNSET))
+
+        def _parse_headquarters(
+            data: object,
+        ) -> None | QuickCompanyResolveResponse200OutputDataItemCompanyType0HeadquartersType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                headquarters_type_0 = (
+                    QuickCompanyResolveResponse200OutputDataItemCompanyType0HeadquartersType0.from_dict(data)
+                )
+
+                return headquarters_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | QuickCompanyResolveResponse200OutputDataItemCompanyType0HeadquartersType0 | Unset, data)
+
+        headquarters = _parse_headquarters(d.pop("headquarters", UNSET))
 
         def _parse_li_specialties(data: object) -> list[str] | None | Unset:
             if data is None:
@@ -2507,6 +2867,48 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
 
         parent = _parse_parent(d.pop("parent", UNSET))
 
+        def _parse_parent_company(
+            data: object,
+        ) -> None | QuickCompanyResolveResponse200OutputDataItemCompanyType0ParentCompanyType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                parent_company_type_0 = (
+                    QuickCompanyResolveResponse200OutputDataItemCompanyType0ParentCompanyType0.from_dict(data)
+                )
+
+                return parent_company_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | QuickCompanyResolveResponse200OutputDataItemCompanyType0ParentCompanyType0 | Unset, data)
+
+        parent_company = _parse_parent_company(d.pop("parent_company", UNSET))
+
+        def _parse_acquired_by(
+            data: object,
+        ) -> None | QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquiredByType0 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                acquired_by_type_0 = QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquiredByType0.from_dict(
+                    data
+                )
+
+                return acquired_by_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | QuickCompanyResolveResponse200OutputDataItemCompanyType0AcquiredByType0 | Unset, data)
+
+        acquired_by = _parse_acquired_by(d.pop("acquired_by", UNSET))
+
         def _parse_num_funding_rounds(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -2648,48 +3050,68 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
 
         funding_stage = _parse_funding_stage(d.pop("funding_stage", UNSET))
 
-        def _parse_alt_industries(data: object) -> list[str] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                alt_industries_type_0 = cast(list[str], data)
-
-                return alt_industries_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[str] | None | Unset, data)
-
-        alt_industries = _parse_alt_industries(d.pop("alt_industries", UNSET))
-
-        def _parse_alt_keywords(data: object) -> list[str] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                alt_keywords_type_0 = cast(list[str], data)
-
-                return alt_keywords_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[str] | None | Unset, data)
-
-        alt_keywords = _parse_alt_keywords(d.pop("alt_keywords", UNSET))
-
-        def _parse_alt_description(data: object) -> None | str | Unset:
+        def _parse_linkedin_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        alt_description = _parse_alt_description(d.pop("alt_description", UNSET))
+        linkedin_url = _parse_linkedin_url(d.pop("linkedin_url", UNSET))
+
+        def _parse_li_company_type(
+            data: object,
+        ) -> (
+            None
+            | QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType1
+            | QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType2Type1
+            | QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType3Type1
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                li_company_type_type_1 = QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType1(
+                    data
+                )
+
+                return li_company_type_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                li_company_type_type_2_type_1 = (
+                    QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType2Type1(data)
+                )
+
+                return li_company_type_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                li_company_type_type_3_type_1 = (
+                    QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType3Type1(data)
+                )
+
+                return li_company_type_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType1
+                | QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType2Type1
+                | QuickCompanyResolveResponse200OutputDataItemCompanyType0LiCompanyTypeType3Type1
+                | Unset,
+                data,
+            )
+
+        li_company_type = _parse_li_company_type(d.pop("li_company_type", UNSET))
 
         def _parse_employee_trends(
             data: object,
@@ -2954,6 +3376,19 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
             li_headline=li_headline,
             li_industries=li_industries,
             li_locations=li_locations,
+            li_hero_image_url=li_hero_image_url,
+            li_similar_page_ids=li_similar_page_ids,
+            li_affiliated_page_ids=li_affiliated_page_ids,
+            li_is_claimable=li_is_claimable,
+            li_is_verified=li_is_verified,
+            li_is_auto_generated=li_is_auto_generated,
+            li_button_url=li_button_url,
+            li_button_label=li_button_label,
+            li_jobs_url=li_jobs_url,
+            li_is_messaging_enabled=li_is_messaging_enabled,
+            li_showcase_page_ids=li_showcase_page_ids,
+            employee_count_midpoint=employee_count_midpoint,
+            headquarters=headquarters,
             li_specialties=li_specialties,
             location_consensus=location_consensus,
             locations_stats=locations_stats,
@@ -2991,6 +3426,8 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
             long_description=long_description,
             is_subsidiary=is_subsidiary,
             parent=parent,
+            parent_company=parent_company,
+            acquired_by=acquired_by,
             num_funding_rounds=num_funding_rounds,
             funding_rounds=funding_rounds,
             num_exits=num_exits,
@@ -2998,9 +3435,8 @@ class QuickCompanyResolveResponse200OutputDataItemCompanyType0:
             acquisitions=acquisitions,
             best_funding_round=best_funding_round,
             funding_stage=funding_stage,
-            alt_industries=alt_industries,
-            alt_keywords=alt_keywords,
-            alt_description=alt_description,
+            linkedin_url=linkedin_url,
+            li_company_type=li_company_type,
             employee_trends=employee_trends,
             logo_url=logo_url,
             similar_companies=similar_companies,

@@ -1,0 +1,9 @@
+from enum import StrEnum
+
+
+class CombinedSearchCountBodyProfileParamsJobTitleV3Type0NoneOfType0ItemType1MatchOnType3Type1(StrEnum):
+    CLEANED = "cleaned"
+    RAW = "raw"
+
+    def __str__(self) -> str:
+        return str(self.value)

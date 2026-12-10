@@ -35,6 +35,9 @@ if TYPE_CHECKING:
     from ..models.kitchen_sink_profile_body_profile_identifier_type_2 import (
         KitchenSinkProfileBodyProfileIdentifierType2,
     )
+    from ..models.kitchen_sink_profile_body_profile_identifier_type_3 import (
+        KitchenSinkProfileBodyProfileIdentifierType3,
+    )
     from ..models.kitchen_sink_profile_body_profile_location_type_0 import KitchenSinkProfileBodyProfileLocationType0
     from ..models.kitchen_sink_profile_body_school_domain_type_0 import KitchenSinkProfileBodySchoolDomainType0
     from ..models.kitchen_sink_profile_body_school_identifier_type_0 import KitchenSinkProfileBodySchoolIdentifierType0
@@ -52,7 +55,8 @@ class KitchenSinkProfileBody:
     Attributes:
         api_key (str): Your Fiber API key
         profile_identifier (KitchenSinkProfileBodyProfileIdentifierType0 | KitchenSinkProfileBodyProfileIdentifierType1
-            | KitchenSinkProfileBodyProfileIdentifierType2 | None | Unset): LinkedIn profile identifier (slug or URL).
+            | KitchenSinkProfileBodyProfileIdentifierType2 | KitchenSinkProfileBodyProfileIdentifierType3 | None | Unset): A
+            unique identifier for the person: their LinkedIn slug, URL or user ID, or their Crunchbase person slug or URL.
             Provides the best match accuracy.
         email_address (None | str | Unset): Email address to look up. Second-best accuracy after profileIdentifier.
         person_name (KitchenSinkProfileBodyPersonNameType0 | None | Unset): Person's name for matching. Best used with
@@ -89,6 +93,9 @@ class KitchenSinkProfileBody:
             company_details (domains, preferred_name, linkedin_primary_slug, li_org_id, employee_count_consensus,
             revenue_estimate) for each work experience. Use this to get company domains, size, and revenue for a person.
             Default: False.
+        strict (bool | None | Unset): When true, the request is rejected with a 400 if it contains fields that are not
+            part of this endpoint's schema, at any nesting depth. Use this to catch typos and misplaced fields that would
+            otherwise be ignored.
     """
 
     api_key: str
@@ -96,6 +103,7 @@ class KitchenSinkProfileBody:
         KitchenSinkProfileBodyProfileIdentifierType0
         | KitchenSinkProfileBodyProfileIdentifierType1
         | KitchenSinkProfileBodyProfileIdentifierType2
+        | KitchenSinkProfileBodyProfileIdentifierType3
         | None
         | Unset
     ) = UNSET
@@ -135,6 +143,7 @@ class KitchenSinkProfileBody:
     ) = KitchenSinkProfileBodyThoroughnessType1.HIGH
     get_detailed_education: bool | None | Unset = False
     get_detailed_work_experience: bool | None | Unset = False
+    strict: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -163,6 +172,9 @@ class KitchenSinkProfileBody:
         from ..models.kitchen_sink_profile_body_profile_identifier_type_2 import (
             KitchenSinkProfileBodyProfileIdentifierType2,  # noqa: PLC0415
         )
+        from ..models.kitchen_sink_profile_body_profile_identifier_type_3 import (
+            KitchenSinkProfileBodyProfileIdentifierType3,  # noqa: PLC0415
+        )
         from ..models.kitchen_sink_profile_body_profile_location_type_0 import (
             KitchenSinkProfileBodyProfileLocationType0,  # noqa: PLC0415
         )
@@ -188,6 +200,8 @@ class KitchenSinkProfileBody:
         elif isinstance(self.profile_identifier, KitchenSinkProfileBodyProfileIdentifierType1):
             profile_identifier = self.profile_identifier.to_dict()
         elif isinstance(self.profile_identifier, KitchenSinkProfileBodyProfileIdentifierType2):
+            profile_identifier = self.profile_identifier.to_dict()
+        elif isinstance(self.profile_identifier, KitchenSinkProfileBodyProfileIdentifierType3):
             profile_identifier = self.profile_identifier.to_dict()
         else:
             profile_identifier = self.profile_identifier
@@ -330,6 +344,12 @@ class KitchenSinkProfileBody:
         else:
             get_detailed_work_experience = self.get_detailed_work_experience
 
+        strict: bool | None | Unset
+        if isinstance(self.strict, Unset):
+            strict = UNSET
+        else:
+            strict = self.strict
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -375,6 +395,8 @@ class KitchenSinkProfileBody:
             field_dict["getDetailedEducation"] = get_detailed_education
         if get_detailed_work_experience is not UNSET:
             field_dict["getDetailedWorkExperience"] = get_detailed_work_experience
+        if strict is not UNSET:
+            field_dict["strict"] = strict
 
         return field_dict
 
@@ -405,6 +427,9 @@ class KitchenSinkProfileBody:
         from ..models.kitchen_sink_profile_body_profile_identifier_type_2 import (
             KitchenSinkProfileBodyProfileIdentifierType2,  # noqa: PLC0415
         )
+        from ..models.kitchen_sink_profile_body_profile_identifier_type_3 import (
+            KitchenSinkProfileBodyProfileIdentifierType3,  # noqa: PLC0415
+        )
         from ..models.kitchen_sink_profile_body_profile_location_type_0 import (
             KitchenSinkProfileBodyProfileLocationType0,  # noqa: PLC0415
         )
@@ -429,6 +454,7 @@ class KitchenSinkProfileBody:
             KitchenSinkProfileBodyProfileIdentifierType0
             | KitchenSinkProfileBodyProfileIdentifierType1
             | KitchenSinkProfileBodyProfileIdentifierType2
+            | KitchenSinkProfileBodyProfileIdentifierType3
             | None
             | Unset
         ):
@@ -460,10 +486,19 @@ class KitchenSinkProfileBody:
                 return profile_identifier_type_2
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                profile_identifier_type_3 = KitchenSinkProfileBodyProfileIdentifierType3.from_dict(data)
+
+                return profile_identifier_type_3
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
             return cast(
                 KitchenSinkProfileBodyProfileIdentifierType0
                 | KitchenSinkProfileBodyProfileIdentifierType1
                 | KitchenSinkProfileBodyProfileIdentifierType2
+                | KitchenSinkProfileBodyProfileIdentifierType3
                 | None
                 | Unset,
                 data,
@@ -807,6 +842,15 @@ class KitchenSinkProfileBody:
 
         get_detailed_work_experience = _parse_get_detailed_work_experience(d.pop("getDetailedWorkExperience", UNSET))
 
+        def _parse_strict(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        strict = _parse_strict(d.pop("strict", UNSET))
+
         kitchen_sink_profile_body = cls(
             api_key=api_key,
             profile_identifier=profile_identifier,
@@ -828,6 +872,7 @@ class KitchenSinkProfileBody:
             thoroughness=thoroughness,
             get_detailed_education=get_detailed_education,
             get_detailed_work_experience=get_detailed_work_experience,
+            strict=strict,
         )
 
         kitchen_sink_profile_body.additional_properties = d
