@@ -29,6 +29,11 @@ class SyncTurboContactEnrichmentResponse200OutputProfileUnmatchedWorkEmailsItem:
         status (None | SyncTurboContactEnrichmentResponse200OutputProfileUnmatchedWorkEmailsItemStatusType1 |
             SyncTurboContactEnrichmentResponse200OutputProfileUnmatchedWorkEmailsItemStatusType2Type1 |
             SyncTurboContactEnrichmentResponse200OutputProfileUnmatchedWorkEmailsItemStatusType3Type1 | Unset):
+        deliverability_score (float | None | Unset): Confidence score ranking deliverability for this email. Higher
+            values indicate higher likelihood of delivery.
+        is_catch_all (bool | None | Unset): Whether the domain accepts email to any address (catch-all). Catch-all
+            domains make individual address verification unreliable — the address may appear valid but not actually be
+            monitored.
     """
 
     email: str
@@ -40,6 +45,8 @@ class SyncTurboContactEnrichmentResponse200OutputProfileUnmatchedWorkEmailsItem:
         | SyncTurboContactEnrichmentResponse200OutputProfileUnmatchedWorkEmailsItemStatusType3Type1
         | Unset
     ) = UNSET
+    deliverability_score: float | None | Unset = UNSET
+    is_catch_all: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,6 +72,18 @@ class SyncTurboContactEnrichmentResponse200OutputProfileUnmatchedWorkEmailsItem:
         else:
             status = self.status
 
+        deliverability_score: float | None | Unset
+        if isinstance(self.deliverability_score, Unset):
+            deliverability_score = UNSET
+        else:
+            deliverability_score = self.deliverability_score
+
+        is_catch_all: bool | None | Unset
+        if isinstance(self.is_catch_all, Unset):
+            is_catch_all = UNSET
+        else:
+            is_catch_all = self.is_catch_all
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -75,6 +94,10 @@ class SyncTurboContactEnrichmentResponse200OutputProfileUnmatchedWorkEmailsItem:
         )
         if status is not UNSET:
             field_dict["status"] = status
+        if deliverability_score is not UNSET:
+            field_dict["deliverabilityScore"] = deliverability_score
+        if is_catch_all is not UNSET:
+            field_dict["isCatchAll"] = is_catch_all
 
         return field_dict
 
@@ -139,10 +162,30 @@ class SyncTurboContactEnrichmentResponse200OutputProfileUnmatchedWorkEmailsItem:
 
         status = _parse_status(d.pop("status", UNSET))
 
+        def _parse_deliverability_score(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        deliverability_score = _parse_deliverability_score(d.pop("deliverabilityScore", UNSET))
+
+        def _parse_is_catch_all(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_catch_all = _parse_is_catch_all(d.pop("isCatchAll", UNSET))
+
         sync_turbo_contact_enrichment_response_200_output_profile_unmatched_work_emails_item = cls(
             email=email,
             type_=type_,
             status=status,
+            deliverability_score=deliverability_score,
+            is_catch_all=is_catch_all,
         )
 
         sync_turbo_contact_enrichment_response_200_output_profile_unmatched_work_emails_item.additional_properties = d

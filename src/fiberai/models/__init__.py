@@ -12456,8 +12456,20 @@ from .company_search_response_200_output_data_item_accelerators_type_0_item_foun
 from .company_search_response_200_output_data_item_acquired_by_type_0 import (
     CompanySearchResponse200OutputDataItemAcquiredByType0,
 )
+from .company_search_response_200_output_data_item_acquired_by_type_0_acquirer_location_type_0 import (
+    CompanySearchResponse200OutputDataItemAcquiredByType0AcquirerLocationType0,
+)
+from .company_search_response_200_output_data_item_acquired_by_type_0_acquirer_location_type_0_coordinates_type_0 import (
+    CompanySearchResponse200OutputDataItemAcquiredByType0AcquirerLocationType0CoordinatesType0,
+)
 from .company_search_response_200_output_data_item_acquisitions_type_0_item import (
     CompanySearchResponse200OutputDataItemAcquisitionsType0Item,
+)
+from .company_search_response_200_output_data_item_acquisitions_type_0_item_acquiree_location_type_0 import (
+    CompanySearchResponse200OutputDataItemAcquisitionsType0ItemAcquireeLocationType0,
+)
+from .company_search_response_200_output_data_item_acquisitions_type_0_item_acquiree_location_type_0_coordinates_type_0 import (
+    CompanySearchResponse200OutputDataItemAcquisitionsType0ItemAcquireeLocationType0CoordinatesType0,
 )
 from .company_search_response_200_output_data_item_best_funding_round_type_0 import (
     CompanySearchResponse200OutputDataItemBestFundingRoundType0,
@@ -12569,6 +12581,15 @@ from .company_search_response_200_output_data_item_investment_stats_type_0_inves
 )
 from .company_search_response_200_output_data_item_investors_type_0_item import (
     CompanySearchResponse200OutputDataItemInvestorsType0Item,
+)
+from .company_search_response_200_output_data_item_li_affiliated_pages_type_0_item import (
+    CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0Item,
+)
+from .company_search_response_200_output_data_item_li_affiliated_pages_type_0_item_location_type_0 import (
+    CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0ItemLocationType0,
+)
+from .company_search_response_200_output_data_item_li_affiliated_pages_type_0_item_location_type_0_coordinates_type_0 import (
+    CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0ItemLocationType0CoordinatesType0,
 )
 from .company_search_response_200_output_data_item_li_category_type_1 import (
     CompanySearchResponse200OutputDataItemLiCategoryType1,
@@ -13716,6 +13737,24 @@ from .company_search_response_200_output_data_item_li_locations_type_0_item_loca
 from .company_search_response_200_output_data_item_li_locations_type_0_item_location_type_0_coordinates_type_0 import (
     CompanySearchResponse200OutputDataItemLiLocationsType0ItemLocationType0CoordinatesType0,
 )
+from .company_search_response_200_output_data_item_li_showcase_pages_type_0_item import (
+    CompanySearchResponse200OutputDataItemLiShowcasePagesType0Item,
+)
+from .company_search_response_200_output_data_item_li_showcase_pages_type_0_item_location_type_0 import (
+    CompanySearchResponse200OutputDataItemLiShowcasePagesType0ItemLocationType0,
+)
+from .company_search_response_200_output_data_item_li_showcase_pages_type_0_item_location_type_0_coordinates_type_0 import (
+    CompanySearchResponse200OutputDataItemLiShowcasePagesType0ItemLocationType0CoordinatesType0,
+)
+from .company_search_response_200_output_data_item_li_similar_pages_type_0_item import (
+    CompanySearchResponse200OutputDataItemLiSimilarPagesType0Item,
+)
+from .company_search_response_200_output_data_item_li_similar_pages_type_0_item_location_type_0 import (
+    CompanySearchResponse200OutputDataItemLiSimilarPagesType0ItemLocationType0,
+)
+from .company_search_response_200_output_data_item_li_similar_pages_type_0_item_location_type_0_coordinates_type_0 import (
+    CompanySearchResponse200OutputDataItemLiSimilarPagesType0ItemLocationType0CoordinatesType0,
+)
 from .company_search_response_200_output_data_item_location_consensus_type_0 import (
     CompanySearchResponse200OutputDataItemLocationConsensusType0,
 )
@@ -13772,6 +13811,12 @@ from .company_search_response_200_output_data_item_num_matching_locations_type_0
 )
 from .company_search_response_200_output_data_item_parent_company_type_0 import (
     CompanySearchResponse200OutputDataItemParentCompanyType0,
+)
+from .company_search_response_200_output_data_item_parent_company_type_0_location_type_0 import (
+    CompanySearchResponse200OutputDataItemParentCompanyType0LocationType0,
+)
+from .company_search_response_200_output_data_item_parent_company_type_0_location_type_0_coordinates_type_0 import (
+    CompanySearchResponse200OutputDataItemParentCompanyType0LocationType0CoordinatesType0,
 )
 from .company_search_response_200_output_data_item_platforms_type_0 import (
     CompanySearchResponse200OutputDataItemPlatformsType0,
@@ -77427,7 +77472,11 @@ __all__ = (
     "CompanySearchResponse200OutputDataItemAcceleratorsType0Item",
     "CompanySearchResponse200OutputDataItemAcceleratorsType0ItemFoundersType0Item",
     "CompanySearchResponse200OutputDataItemAcquiredByType0",
+    "CompanySearchResponse200OutputDataItemAcquiredByType0AcquirerLocationType0",
+    "CompanySearchResponse200OutputDataItemAcquiredByType0AcquirerLocationType0CoordinatesType0",
     "CompanySearchResponse200OutputDataItemAcquisitionsType0Item",
+    "CompanySearchResponse200OutputDataItemAcquisitionsType0ItemAcquireeLocationType0",
+    "CompanySearchResponse200OutputDataItemAcquisitionsType0ItemAcquireeLocationType0CoordinatesType0",
     "CompanySearchResponse200OutputDataItemBestFundingRoundType0",
     "CompanySearchResponse200OutputDataItemBestFundingRoundType0RoundTypeType1",
     "CompanySearchResponse200OutputDataItemBestFundingRoundType0RoundTypeType2Type1",
@@ -77465,6 +77514,9 @@ __all__ = (
     "CompanySearchResponse200OutputDataItemInvestmentStatsType0",
     "CompanySearchResponse200OutputDataItemInvestmentStatsType0InvestmentsByStageType0Item",
     "CompanySearchResponse200OutputDataItemInvestorsType0Item",
+    "CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0Item",
+    "CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0ItemLocationType0",
+    "CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0ItemLocationType0CoordinatesType0",
     "CompanySearchResponse200OutputDataItemLiCategoryType1",
     "CompanySearchResponse200OutputDataItemLiCategoryType2Type1",
     "CompanySearchResponse200OutputDataItemLiCategoryType3Type1",
@@ -77847,6 +77899,12 @@ __all__ = (
     "CompanySearchResponse200OutputDataItemLiLocationsType0Item",
     "CompanySearchResponse200OutputDataItemLiLocationsType0ItemLocationType0",
     "CompanySearchResponse200OutputDataItemLiLocationsType0ItemLocationType0CoordinatesType0",
+    "CompanySearchResponse200OutputDataItemLiShowcasePagesType0Item",
+    "CompanySearchResponse200OutputDataItemLiShowcasePagesType0ItemLocationType0",
+    "CompanySearchResponse200OutputDataItemLiShowcasePagesType0ItemLocationType0CoordinatesType0",
+    "CompanySearchResponse200OutputDataItemLiSimilarPagesType0Item",
+    "CompanySearchResponse200OutputDataItemLiSimilarPagesType0ItemLocationType0",
+    "CompanySearchResponse200OutputDataItemLiSimilarPagesType0ItemLocationType0CoordinatesType0",
     "CompanySearchResponse200OutputDataItemLocationConsensusType0",
     "CompanySearchResponse200OutputDataItemLocationConsensusType0CoordinatesType0",
     "CompanySearchResponse200OutputDataItemLocationsStatsType0",
@@ -77866,6 +77924,8 @@ __all__ = (
     "CompanySearchResponse200OutputDataItemNumMatchingLocationsType0MatchedOfficesItemLocationType0",
     "CompanySearchResponse200OutputDataItemNumMatchingLocationsType0MatchedOfficesItemLocationType0CoordinatesType0",
     "CompanySearchResponse200OutputDataItemParentCompanyType0",
+    "CompanySearchResponse200OutputDataItemParentCompanyType0LocationType0",
+    "CompanySearchResponse200OutputDataItemParentCompanyType0LocationType0CoordinatesType0",
     "CompanySearchResponse200OutputDataItemPlatformsType0",
     "CompanySearchResponse200OutputDataItemRevenueEstimateType0",
     "CompanySearchResponse200OutputDataItemRevenueEstimateType0ValueUsd",

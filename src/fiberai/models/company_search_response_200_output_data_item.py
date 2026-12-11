@@ -78,6 +78,9 @@ if TYPE_CHECKING:
     from ..models.company_search_response_200_output_data_item_investors_type_0_item import (
         CompanySearchResponse200OutputDataItemInvestorsType0Item,
     )
+    from ..models.company_search_response_200_output_data_item_li_affiliated_pages_type_0_item import (
+        CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0Item,
+    )
     from ..models.company_search_response_200_output_data_item_li_industries_type_0_item import (
         CompanySearchResponse200OutputDataItemLiIndustriesType0Item,
     )
@@ -86,6 +89,12 @@ if TYPE_CHECKING:
     )
     from ..models.company_search_response_200_output_data_item_li_locations_type_0_item import (
         CompanySearchResponse200OutputDataItemLiLocationsType0Item,
+    )
+    from ..models.company_search_response_200_output_data_item_li_showcase_pages_type_0_item import (
+        CompanySearchResponse200OutputDataItemLiShowcasePagesType0Item,
+    )
+    from ..models.company_search_response_200_output_data_item_li_similar_pages_type_0_item import (
+        CompanySearchResponse200OutputDataItemLiSimilarPagesType0Item,
     )
     from ..models.company_search_response_200_output_data_item_location_consensus_type_0 import (
         CompanySearchResponse200OutputDataItemLocationConsensusType0,
@@ -214,13 +223,10 @@ class CompanySearchResponse200OutputDataItem:
         long_description (None | str | Unset):
         is_subsidiary (bool | None | Unset):
         parent (None | str | Unset):
-        parent_company (CompanySearchResponse200OutputDataItemParentCompanyType0 | None | Unset):
-        acquired_by (CompanySearchResponse200OutputDataItemAcquiredByType0 | None | Unset):
         num_funding_rounds (float | None | Unset):
         funding_rounds (list[CompanySearchResponse200OutputDataItemFundingRoundsType0Item] | None | Unset):
         num_exits (float | None | Unset):
         investors (list[CompanySearchResponse200OutputDataItemInvestorsType0Item] | None | Unset):
-        acquisitions (list[CompanySearchResponse200OutputDataItemAcquisitionsType0Item] | None | Unset):
         best_funding_round (CompanySearchResponse200OutputDataItemBestFundingRoundType0 | None | Unset):
         funding_stage (None | str | Unset):
         linkedin_url (None | str | Unset):
@@ -238,6 +244,18 @@ class CompanySearchResponse200OutputDataItem:
         investor_categories (list[str] | None | Unset):
         technologies_used (list[CompanySearchResponse200OutputDataItemTechnologiesUsedType0Item] | None | Unset):
         platforms (CompanySearchResponse200OutputDataItemPlatformsType0 | None | Unset):
+        li_similar_pages (list[CompanySearchResponse200OutputDataItemLiSimilarPagesType0Item] | None | Unset): Similar
+            company pages, with each company's details.
+        li_affiliated_pages (list[CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0Item] | None | Unset):
+            Affiliated company pages, with each company's details.
+        li_showcase_pages (list[CompanySearchResponse200OutputDataItemLiShowcasePagesType0Item] | None | Unset):
+            Showcase pages of this company, with each page's details.
+        parent_company (CompanySearchResponse200OutputDataItemParentCompanyType0 | None | Unset): Current owner of this
+            company, with its details.
+        acquired_by (CompanySearchResponse200OutputDataItemAcquiredByType0 | None | Unset): Latest deal that bought this
+            company, with the buyer's details.
+        acquisitions (list[CompanySearchResponse200OutputDataItemAcquisitionsType0Item] | None | Unset): Companies this
+            company acquired, with each one's details.
         matches (CompanySearchResponse200OutputDataItemMatchesType0 | None | Unset): The people and job postings that
             made this company match. Only returned when `includeMatches` is true.
     """
@@ -325,13 +343,10 @@ class CompanySearchResponse200OutputDataItem:
     long_description: None | str | Unset = UNSET
     is_subsidiary: bool | None | Unset = UNSET
     parent: None | str | Unset = UNSET
-    parent_company: CompanySearchResponse200OutputDataItemParentCompanyType0 | None | Unset = UNSET
-    acquired_by: CompanySearchResponse200OutputDataItemAcquiredByType0 | None | Unset = UNSET
     num_funding_rounds: float | None | Unset = UNSET
     funding_rounds: list[CompanySearchResponse200OutputDataItemFundingRoundsType0Item] | None | Unset = UNSET
     num_exits: float | None | Unset = UNSET
     investors: list[CompanySearchResponse200OutputDataItemInvestorsType0Item] | None | Unset = UNSET
-    acquisitions: list[CompanySearchResponse200OutputDataItemAcquisitionsType0Item] | None | Unset = UNSET
     best_funding_round: CompanySearchResponse200OutputDataItemBestFundingRoundType0 | None | Unset = UNSET
     funding_stage: None | str | Unset = UNSET
     linkedin_url: None | str | Unset = UNSET
@@ -353,6 +368,12 @@ class CompanySearchResponse200OutputDataItem:
     investor_categories: list[str] | None | Unset = UNSET
     technologies_used: list[CompanySearchResponse200OutputDataItemTechnologiesUsedType0Item] | None | Unset = UNSET
     platforms: CompanySearchResponse200OutputDataItemPlatformsType0 | None | Unset = UNSET
+    li_similar_pages: list[CompanySearchResponse200OutputDataItemLiSimilarPagesType0Item] | None | Unset = UNSET
+    li_affiliated_pages: list[CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0Item] | None | Unset = UNSET
+    li_showcase_pages: list[CompanySearchResponse200OutputDataItemLiShowcasePagesType0Item] | None | Unset = UNSET
+    parent_company: CompanySearchResponse200OutputDataItemParentCompanyType0 | None | Unset = UNSET
+    acquired_by: CompanySearchResponse200OutputDataItemAcquiredByType0 | None | Unset = UNSET
+    acquisitions: list[CompanySearchResponse200OutputDataItemAcquisitionsType0Item] | None | Unset = UNSET
     matches: CompanySearchResponse200OutputDataItemMatchesType0 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -1025,22 +1046,6 @@ class CompanySearchResponse200OutputDataItem:
         else:
             parent = self.parent
 
-        parent_company: dict[str, Any] | None | Unset
-        if isinstance(self.parent_company, Unset):
-            parent_company = UNSET
-        elif isinstance(self.parent_company, CompanySearchResponse200OutputDataItemParentCompanyType0):
-            parent_company = self.parent_company.to_dict()
-        else:
-            parent_company = self.parent_company
-
-        acquired_by: dict[str, Any] | None | Unset
-        if isinstance(self.acquired_by, Unset):
-            acquired_by = UNSET
-        elif isinstance(self.acquired_by, CompanySearchResponse200OutputDataItemAcquiredByType0):
-            acquired_by = self.acquired_by.to_dict()
-        else:
-            acquired_by = self.acquired_by
-
         num_funding_rounds: float | None | Unset
         if isinstance(self.num_funding_rounds, Unset):
             num_funding_rounds = UNSET
@@ -1076,18 +1081,6 @@ class CompanySearchResponse200OutputDataItem:
 
         else:
             investors = self.investors
-
-        acquisitions: list[dict[str, Any]] | None | Unset
-        if isinstance(self.acquisitions, Unset):
-            acquisitions = UNSET
-        elif isinstance(self.acquisitions, list):
-            acquisitions = []
-            for acquisitions_type_0_item_data in self.acquisitions:
-                acquisitions_type_0_item = acquisitions_type_0_item_data.to_dict()
-                acquisitions.append(acquisitions_type_0_item)
-
-        else:
-            acquisitions = self.acquisitions
 
         best_funding_round: dict[str, Any] | None | Unset
         if isinstance(self.best_funding_round, Unset):
@@ -1219,6 +1212,70 @@ class CompanySearchResponse200OutputDataItem:
             platforms = self.platforms.to_dict()
         else:
             platforms = self.platforms
+
+        li_similar_pages: list[dict[str, Any]] | None | Unset
+        if isinstance(self.li_similar_pages, Unset):
+            li_similar_pages = UNSET
+        elif isinstance(self.li_similar_pages, list):
+            li_similar_pages = []
+            for li_similar_pages_type_0_item_data in self.li_similar_pages:
+                li_similar_pages_type_0_item = li_similar_pages_type_0_item_data.to_dict()
+                li_similar_pages.append(li_similar_pages_type_0_item)
+
+        else:
+            li_similar_pages = self.li_similar_pages
+
+        li_affiliated_pages: list[dict[str, Any]] | None | Unset
+        if isinstance(self.li_affiliated_pages, Unset):
+            li_affiliated_pages = UNSET
+        elif isinstance(self.li_affiliated_pages, list):
+            li_affiliated_pages = []
+            for li_affiliated_pages_type_0_item_data in self.li_affiliated_pages:
+                li_affiliated_pages_type_0_item = li_affiliated_pages_type_0_item_data.to_dict()
+                li_affiliated_pages.append(li_affiliated_pages_type_0_item)
+
+        else:
+            li_affiliated_pages = self.li_affiliated_pages
+
+        li_showcase_pages: list[dict[str, Any]] | None | Unset
+        if isinstance(self.li_showcase_pages, Unset):
+            li_showcase_pages = UNSET
+        elif isinstance(self.li_showcase_pages, list):
+            li_showcase_pages = []
+            for li_showcase_pages_type_0_item_data in self.li_showcase_pages:
+                li_showcase_pages_type_0_item = li_showcase_pages_type_0_item_data.to_dict()
+                li_showcase_pages.append(li_showcase_pages_type_0_item)
+
+        else:
+            li_showcase_pages = self.li_showcase_pages
+
+        parent_company: dict[str, Any] | None | Unset
+        if isinstance(self.parent_company, Unset):
+            parent_company = UNSET
+        elif isinstance(self.parent_company, CompanySearchResponse200OutputDataItemParentCompanyType0):
+            parent_company = self.parent_company.to_dict()
+        else:
+            parent_company = self.parent_company
+
+        acquired_by: dict[str, Any] | None | Unset
+        if isinstance(self.acquired_by, Unset):
+            acquired_by = UNSET
+        elif isinstance(self.acquired_by, CompanySearchResponse200OutputDataItemAcquiredByType0):
+            acquired_by = self.acquired_by.to_dict()
+        else:
+            acquired_by = self.acquired_by
+
+        acquisitions: list[dict[str, Any]] | None | Unset
+        if isinstance(self.acquisitions, Unset):
+            acquisitions = UNSET
+        elif isinstance(self.acquisitions, list):
+            acquisitions = []
+            for acquisitions_type_0_item_data in self.acquisitions:
+                acquisitions_type_0_item = acquisitions_type_0_item_data.to_dict()
+                acquisitions.append(acquisitions_type_0_item)
+
+        else:
+            acquisitions = self.acquisitions
 
         matches: dict[str, Any] | None | Unset
         if isinstance(self.matches, Unset):
@@ -1385,10 +1442,6 @@ class CompanySearchResponse200OutputDataItem:
             field_dict["is_subsidiary"] = is_subsidiary
         if parent is not UNSET:
             field_dict["parent"] = parent
-        if parent_company is not UNSET:
-            field_dict["parent_company"] = parent_company
-        if acquired_by is not UNSET:
-            field_dict["acquired_by"] = acquired_by
         if num_funding_rounds is not UNSET:
             field_dict["num_funding_rounds"] = num_funding_rounds
         if funding_rounds is not UNSET:
@@ -1397,8 +1450,6 @@ class CompanySearchResponse200OutputDataItem:
             field_dict["num_exits"] = num_exits
         if investors is not UNSET:
             field_dict["investors"] = investors
-        if acquisitions is not UNSET:
-            field_dict["acquisitions"] = acquisitions
         if best_funding_round is not UNSET:
             field_dict["best_funding_round"] = best_funding_round
         if funding_stage is not UNSET:
@@ -1429,6 +1480,18 @@ class CompanySearchResponse200OutputDataItem:
             field_dict["technologies_used"] = technologies_used
         if platforms is not UNSET:
             field_dict["platforms"] = platforms
+        if li_similar_pages is not UNSET:
+            field_dict["li_similar_pages"] = li_similar_pages
+        if li_affiliated_pages is not UNSET:
+            field_dict["li_affiliated_pages"] = li_affiliated_pages
+        if li_showcase_pages is not UNSET:
+            field_dict["li_showcase_pages"] = li_showcase_pages
+        if parent_company is not UNSET:
+            field_dict["parent_company"] = parent_company
+        if acquired_by is not UNSET:
+            field_dict["acquired_by"] = acquired_by
+        if acquisitions is not UNSET:
+            field_dict["acquisitions"] = acquisitions
         if matches is not UNSET:
             field_dict["matches"] = matches
 
@@ -1481,6 +1544,9 @@ class CompanySearchResponse200OutputDataItem:
         from ..models.company_search_response_200_output_data_item_investors_type_0_item import (
             CompanySearchResponse200OutputDataItemInvestorsType0Item,  # noqa: PLC0415
         )
+        from ..models.company_search_response_200_output_data_item_li_affiliated_pages_type_0_item import (
+            CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0Item,  # noqa: PLC0415
+        )
         from ..models.company_search_response_200_output_data_item_li_industries_type_0_item import (
             CompanySearchResponse200OutputDataItemLiIndustriesType0Item,  # noqa: PLC0415
         )
@@ -1489,6 +1555,12 @@ class CompanySearchResponse200OutputDataItem:
         )
         from ..models.company_search_response_200_output_data_item_li_locations_type_0_item import (
             CompanySearchResponse200OutputDataItemLiLocationsType0Item,  # noqa: PLC0415
+        )
+        from ..models.company_search_response_200_output_data_item_li_showcase_pages_type_0_item import (
+            CompanySearchResponse200OutputDataItemLiShowcasePagesType0Item,  # noqa: PLC0415
+        )
+        from ..models.company_search_response_200_output_data_item_li_similar_pages_type_0_item import (
+            CompanySearchResponse200OutputDataItemLiSimilarPagesType0Item,  # noqa: PLC0415
         )
         from ..models.company_search_response_200_output_data_item_location_consensus_type_0 import (
             CompanySearchResponse200OutputDataItemLocationConsensusType0,  # noqa: PLC0415
@@ -2715,42 +2787,6 @@ class CompanySearchResponse200OutputDataItem:
 
         parent = _parse_parent(d.pop("parent", UNSET))
 
-        def _parse_parent_company(
-            data: object,
-        ) -> CompanySearchResponse200OutputDataItemParentCompanyType0 | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                parent_company_type_0 = CompanySearchResponse200OutputDataItemParentCompanyType0.from_dict(data)
-
-                return parent_company_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(CompanySearchResponse200OutputDataItemParentCompanyType0 | None | Unset, data)
-
-        parent_company = _parse_parent_company(d.pop("parent_company", UNSET))
-
-        def _parse_acquired_by(data: object) -> CompanySearchResponse200OutputDataItemAcquiredByType0 | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                acquired_by_type_0 = CompanySearchResponse200OutputDataItemAcquiredByType0.from_dict(data)
-
-                return acquired_by_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(CompanySearchResponse200OutputDataItemAcquiredByType0 | None | Unset, data)
-
-        acquired_by = _parse_acquired_by(d.pop("acquired_by", UNSET))
-
         def _parse_num_funding_rounds(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -2820,32 +2856,6 @@ class CompanySearchResponse200OutputDataItem:
             return cast(list[CompanySearchResponse200OutputDataItemInvestorsType0Item] | None | Unset, data)
 
         investors = _parse_investors(d.pop("investors", UNSET))
-
-        def _parse_acquisitions(
-            data: object,
-        ) -> list[CompanySearchResponse200OutputDataItemAcquisitionsType0Item] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                acquisitions_type_0 = []
-                _acquisitions_type_0 = data
-                for acquisitions_type_0_item_data in _acquisitions_type_0:
-                    acquisitions_type_0_item = CompanySearchResponse200OutputDataItemAcquisitionsType0Item.from_dict(
-                        acquisitions_type_0_item_data
-                    )
-
-                    acquisitions_type_0.append(acquisitions_type_0_item)
-
-                return acquisitions_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[CompanySearchResponse200OutputDataItemAcquisitionsType0Item] | None | Unset, data)
-
-        acquisitions = _parse_acquisitions(d.pop("acquisitions", UNSET))
 
         def _parse_best_funding_round(
             data: object,
@@ -3145,6 +3155,152 @@ class CompanySearchResponse200OutputDataItem:
 
         platforms = _parse_platforms(d.pop("platforms", UNSET))
 
+        def _parse_li_similar_pages(
+            data: object,
+        ) -> list[CompanySearchResponse200OutputDataItemLiSimilarPagesType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                li_similar_pages_type_0 = []
+                _li_similar_pages_type_0 = data
+                for li_similar_pages_type_0_item_data in _li_similar_pages_type_0:
+                    li_similar_pages_type_0_item = (
+                        CompanySearchResponse200OutputDataItemLiSimilarPagesType0Item.from_dict(
+                            li_similar_pages_type_0_item_data
+                        )
+                    )
+
+                    li_similar_pages_type_0.append(li_similar_pages_type_0_item)
+
+                return li_similar_pages_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CompanySearchResponse200OutputDataItemLiSimilarPagesType0Item] | None | Unset, data)
+
+        li_similar_pages = _parse_li_similar_pages(d.pop("li_similar_pages", UNSET))
+
+        def _parse_li_affiliated_pages(
+            data: object,
+        ) -> list[CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                li_affiliated_pages_type_0 = []
+                _li_affiliated_pages_type_0 = data
+                for li_affiliated_pages_type_0_item_data in _li_affiliated_pages_type_0:
+                    li_affiliated_pages_type_0_item = (
+                        CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0Item.from_dict(
+                            li_affiliated_pages_type_0_item_data
+                        )
+                    )
+
+                    li_affiliated_pages_type_0.append(li_affiliated_pages_type_0_item)
+
+                return li_affiliated_pages_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CompanySearchResponse200OutputDataItemLiAffiliatedPagesType0Item] | None | Unset, data)
+
+        li_affiliated_pages = _parse_li_affiliated_pages(d.pop("li_affiliated_pages", UNSET))
+
+        def _parse_li_showcase_pages(
+            data: object,
+        ) -> list[CompanySearchResponse200OutputDataItemLiShowcasePagesType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                li_showcase_pages_type_0 = []
+                _li_showcase_pages_type_0 = data
+                for li_showcase_pages_type_0_item_data in _li_showcase_pages_type_0:
+                    li_showcase_pages_type_0_item = (
+                        CompanySearchResponse200OutputDataItemLiShowcasePagesType0Item.from_dict(
+                            li_showcase_pages_type_0_item_data
+                        )
+                    )
+
+                    li_showcase_pages_type_0.append(li_showcase_pages_type_0_item)
+
+                return li_showcase_pages_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CompanySearchResponse200OutputDataItemLiShowcasePagesType0Item] | None | Unset, data)
+
+        li_showcase_pages = _parse_li_showcase_pages(d.pop("li_showcase_pages", UNSET))
+
+        def _parse_parent_company(
+            data: object,
+        ) -> CompanySearchResponse200OutputDataItemParentCompanyType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                parent_company_type_0 = CompanySearchResponse200OutputDataItemParentCompanyType0.from_dict(data)
+
+                return parent_company_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CompanySearchResponse200OutputDataItemParentCompanyType0 | None | Unset, data)
+
+        parent_company = _parse_parent_company(d.pop("parent_company", UNSET))
+
+        def _parse_acquired_by(data: object) -> CompanySearchResponse200OutputDataItemAcquiredByType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                acquired_by_type_0 = CompanySearchResponse200OutputDataItemAcquiredByType0.from_dict(data)
+
+                return acquired_by_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CompanySearchResponse200OutputDataItemAcquiredByType0 | None | Unset, data)
+
+        acquired_by = _parse_acquired_by(d.pop("acquired_by", UNSET))
+
+        def _parse_acquisitions(
+            data: object,
+        ) -> list[CompanySearchResponse200OutputDataItemAcquisitionsType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                acquisitions_type_0 = []
+                _acquisitions_type_0 = data
+                for acquisitions_type_0_item_data in _acquisitions_type_0:
+                    acquisitions_type_0_item = CompanySearchResponse200OutputDataItemAcquisitionsType0Item.from_dict(
+                        acquisitions_type_0_item_data
+                    )
+
+                    acquisitions_type_0.append(acquisitions_type_0_item)
+
+                return acquisitions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[CompanySearchResponse200OutputDataItemAcquisitionsType0Item] | None | Unset, data)
+
+        acquisitions = _parse_acquisitions(d.pop("acquisitions", UNSET))
+
         def _parse_matches(data: object) -> CompanySearchResponse200OutputDataItemMatchesType0 | None | Unset:
             if data is None:
                 return data
@@ -3240,13 +3396,10 @@ class CompanySearchResponse200OutputDataItem:
             long_description=long_description,
             is_subsidiary=is_subsidiary,
             parent=parent,
-            parent_company=parent_company,
-            acquired_by=acquired_by,
             num_funding_rounds=num_funding_rounds,
             funding_rounds=funding_rounds,
             num_exits=num_exits,
             investors=investors,
-            acquisitions=acquisitions,
             best_funding_round=best_funding_round,
             funding_stage=funding_stage,
             linkedin_url=linkedin_url,
@@ -3262,6 +3415,12 @@ class CompanySearchResponse200OutputDataItem:
             investor_categories=investor_categories,
             technologies_used=technologies_used,
             platforms=platforms,
+            li_similar_pages=li_similar_pages,
+            li_affiliated_pages=li_affiliated_pages,
+            li_showcase_pages=li_showcase_pages,
+            parent_company=parent_company,
+            acquired_by=acquired_by,
+            acquisitions=acquisitions,
             matches=matches,
         )
 
